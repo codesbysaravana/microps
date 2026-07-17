@@ -2,6 +2,7 @@ import express, { Express } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import rateLimit from 'express-rate-limit';
 import v1Routes from './routes/v1';
 import webhookRoutes from './routes/v1/webhook.routes';
 
@@ -14,12 +15,40 @@ app.set('trust proxy', 1);
 app.use(helmet());
 app.use(cors());
 
+// Rate limiting (application-level, backup to nginx rate limiting)
+// General API rate limit: 100 requests per 15 minutes per IP
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100, // Limit each IP to 100 requests per windowMs
+  message: 'Too many requests from this IP, please try again later.',
+  standardHeaders: true, // Return rate limit info in `RateLimit-*` headers
+  legacyHeaders: false, // Disable `X-RateLimit-*` headers
+  // Skip rate limiting for health check endpoint
+  skip: (req) => req.path === '/api/v1/health',
+});
+
+// Stricter rate limit for auth endpoints: 10 requests per 15 minutes per IP
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: 'Too many authentication attempts, please try again later.',
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
 // Mount Stripe webhook route BEFORE express.json() so raw body buffer is preserved for HMAC verification
 app.use('/api/v1/webhooks', express.raw({ type: 'application/json' }), webhookRoutes);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));
+
+// Apply rate limiting to all API routes
+app.use('/api/v1', apiLimiter);
+
+// Apply stricter rate limiting to auth routes
+app.use('/api/v1/auth/login', authLimiter);
+app.use('/api/v1/auth/signup', authLimiter);
 
 // API Routes
 app.use('/api/v1', v1Routes);

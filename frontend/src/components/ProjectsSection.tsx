@@ -3,6 +3,7 @@ import { projectService, type Project } from '../services/projectService';
 import { useAuthStore } from '../store/useAuthStore';
 import { BASE_URL } from '../lib/api';
 import { Toast, EmptyState, ConfirmModal } from './ui/primitives';
+import { BYOCSetupModal } from './byoc/BYOCSetupModal';
 
 export interface ProjectsSectionProps {
   onNewProject?: () => void;
@@ -54,12 +55,15 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
   const [editForm, setEditForm] = useState({ branch: '', buildCommand: '', installCommand: '' });
   const [saving, setSaving] = useState(false);
 
-  // Link Repo BYOC Modal States
+  // Link Repo BYOC Modal States (old modal - kept for backward compatibility)
   const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
-  const [githubRepos, setGithubRepos] = useState<any[]>([]);
+  const [githubRepos, _setGithubRepos] = useState<any[]>([]);
   const [linkingRepo, setLinkingRepo] = useState(false);
   const [linkForm, setLinkForm] = useState({ projectId: '', repoFullName: '' });
-  const [fetchReposError, setFetchReposError] = useState('');
+  const [fetchReposError, _setFetchReposError] = useState('');
+
+  // New BYOC Setup Modal
+  const [isBYOCModalOpen, setIsBYOCModalOpen] = useState(false);
 
   const fetchProjects = async () => {
     setLoading(true);
@@ -82,30 +86,32 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
     fetchProjects();
   }, []);
 
-  const fetchGithubRepos = async () => {
-    setFetchReposError('');
-    try {
-      const token = useAuthStore.getState().token;
-      const res = await fetch(`${BASE_URL}/github/repos`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      const data = await res.json();
-      if (res.ok && data.repos) {
-        setGithubRepos(data.repos);
-      } else {
-        setFetchReposError(data.message || 'Failed to fetch repositories.');
-      }
-    } catch (err: any) {
-      setFetchReposError(err.message || 'Failed to connect to GitHub.');
-    }
-  };
+  // Old fetch function - keeping for backward compatibility with old modal
+  // const fetchGithubRepos = async () => {
+  //   setFetchReposError('');
+  //   try {
+  //     const token = useAuthStore.getState().token;
+  //     const res = await fetch(`${BASE_URL}/github/repos`, {
+  //       headers: { Authorization: `Bearer ${token}` }
+  //     });
+  //     const data = await res.json();
+  //     if (res.ok && data.repos) {
+  //       setGithubRepos(data.repos);
+  //     } else {
+  //       setFetchReposError(data.message || 'Failed to fetch repositories.');
+  //     }
+  //   } catch (err: any) {
+  //     setFetchReposError(err.message || 'Failed to connect to GitHub.');
+  //   }
+  // };
 
-  const handleOpenLinkModal = () => {
-    setIsLinkModalOpen(true);
-    if (githubRepos.length === 0) {
-      fetchGithubRepos();
-    }
-  };
+  // Old link modal handler - keeping for backward compatibility
+  // const handleOpenLinkModal = () => {
+  //   setIsLinkModalOpen(true);
+  //   if (githubRepos.length === 0) {
+  //     fetchGithubRepos();
+  //   }
+  // };
 
   const handleLinkRepo = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -258,7 +264,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
 
           {/* Link BYOC Button */}
           <button
-            onClick={handleOpenLinkModal}
+            onClick={() => setIsBYOCModalOpen(true)}
             className="px-4 py-2 bg-surface-tertiary hover:bg-surface-elevated text-ivory border border-border-subtle hover:border-gold/30 font-mono text-xs font-bold uppercase tracking-wider rounded-lg transition-all flex items-center gap-1.5 shrink-0"
           >
             <svg className="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -587,6 +593,17 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
           </div>
         </div>
       )}
+
+      {/* New BYOC Setup Modal */}
+      <BYOCSetupModal
+        isOpen={isBYOCModalOpen}
+        onClose={() => setIsBYOCModalOpen(false)}
+        projects={projects}
+        onSuccess={() => {
+          setToastMessage({ msg: 'BYOC workflow installed successfully!', type: 'success' });
+          fetchProjects();
+        }}
+      />
     </div>
   );
 };

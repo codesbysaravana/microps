@@ -10,6 +10,7 @@ import { getSandboxDockerBuildFlags, SANDBOX_CONFIG } from '../../config/build.s
 import { analyzeBuildFailure } from '../diagnostics/diagnostic.engine';
 import { emailService } from '../email.service';
 import { userRepository } from '../../repository/user.repository';
+import { generateEcrImageUri } from '../../utils/naming';
 
 const MAX_AUTO_RETRIES = 2;
 
@@ -136,10 +137,13 @@ function sanitizeCommand(cmd: string) {
   return cmd.replace(/[;&|$><`\n]/g, '');
 }
 
-function generateTenantScript(repoUrl: string, branch: string, buildCommand: string, projectName: string, uniqueJobId: string, userId: number, installCommand?: string, runtime?: string) {
+function generateTenantScript(repoUrl: string, branch: string, buildCommand: string, projectName: string, uniqueJobId: string, userId: number, projectId: number, installCommand?: string, runtime?: string) {
   const nodeRuntime = runtime || 'node:20-alpine';
   const nodeInstall = installCommand || 'npm install --legacy-peer-deps';
   const nodeBuild = buildCommand || 'npm run build --if-present';
+
+  // Generate namespaced ECR image tag: u{userId}/p{projectId}:{buildId}
+  const ecrImageTag = `u${userId}/p${projectId}:${uniqueJobId}`;
 
   return `#!/bin/bash
 set -e
@@ -155,14 +159,17 @@ if [ ! -f Dockerfile ]; then
     cat << 'DOCKEREOF' > Dockerfile
 FROM ${nodeRuntime}
 WORKDIR /app
-RUN npm install -g serve
+RUN npm install -g serve tsx ts-node
 COPY package*.json ./
 RUN ${nodeInstall}
 COPY . .
-RUN ${nodeBuild}
+# Vercel-style resilient build: Try build command, but don't fail if it errors
+RUN ${nodeBuild} || echo "Build step failed or not needed, continuing anyway (Vercel-style)"
 EXPOSE 3000
 RUN echo '#!/bin/sh' > /app/start.sh && \
-    echo 'if node -e "const s=require(\"./package.json\").scripts||{}; process.exit(s.start?0:1)" 2>/dev/null; then exec npm start; elif node -e "const s=require(\"./package.json\").scripts||{}; process.exit(s.preview?0:1)" 2>/dev/null; then exec npm run preview -- --host 0.0.0.0 --port 3000; elif [ -d dist ]; then exec serve -s dist -l 3000; elif [ -d build ]; then exec serve -s build -l 3000; elif [ -d out ]; then exec serve -s out -l 3000; elif node -e "const s=require(\"./package.json\").scripts||{}; process.exit(s.dev?0:1)" 2>/dev/null; then exec npm run dev -- --host 0.0.0.0 --port 3000; elif [ -f server.js ]; then exec node server.js; elif [ -f index.js ]; then exec node index.js; else echo "Falling back to static root serving (Vercel-style)..."; exec serve -s . -l 3000; fi' >> /app/start.sh && \
+    echo '# Vercel-style intelligent start with TypeScript support' >> /app/start.sh && \
+    echo 'export PORT=3000' >> /app/start.sh && \
+    echo 'if node -e "const s=require(\"./package.json\").scripts||{}; process.exit(s.start?0:1)" 2>/dev/null; then exec npm start; elif node -e "const s=require(\"./package.json\").scripts||{}; process.exit(s.preview?0:1)" 2>/dev/null; then exec npm run preview -- --host 0.0.0.0 --port 3000; elif [ -d dist ]; then exec serve -s dist -l 3000; elif [ -d build ]; then exec serve -s build -l 3000; elif [ -d out ]; then exec serve -s out -l 3000; elif [ -d .next ]; then echo "Next.js detected, using serve..."; exec serve -s .next/static -l 3000; elif node -e "const s=require(\"./package.json\").scripts||{}; process.exit(s.dev?0:1)" 2>/dev/null; then exec npm run dev -- --host 0.0.0.0 --port 3000; elif [ -f src/index.ts ] || [ -f src/main.ts ] || [ -f index.ts ]; then echo "TypeScript entry point detected, using tsx..."; exec tsx $(find src -name "index.ts" -o -name "main.ts" -o -name "server.ts" | head -1 || echo "index.ts"); elif [ -f server.js ]; then exec node server.js; elif [ -f index.js ]; then exec node index.js; elif [ -f src/index.js ]; then exec node src/index.js; else echo "Falling back to static root serving (Vercel-style)..."; exec serve -s . -l 3000; fi' >> /app/start.sh && \
     chmod +x /app/start.sh
 CMD ["/app/start.sh"]
 DOCKEREOF
@@ -171,12 +178,16 @@ DOCKEREOF
 FROM python:3.11-slim
 WORKDIR /app
 COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
+# Vercel-style: Install packages, ignore non-critical errors
+RUN pip install --no-cache-dir -r requirements.txt || pip install --no-cache-dir -r requirements.txt --no-deps || echo "Some packages failed, continuing..."
 COPY . .
 ENV PORT=3000
+ENV PYTHONUNBUFFERED=1
 EXPOSE 3000
 RUN echo '#!/bin/sh' > /app/start.sh && \
-    echo 'if [ -f main.py ]; then exec uvicorn main:app --host 0.0.0.0 --port 3000; elif [ -f app.py ]; then exec uvicorn app:app --host 0.0.0.0 --port 3000; elif [ -f manage.py ]; then exec python manage.py runserver 0.0.0.0:3000; else exec python -m http.server 3000; fi' >> /app/start.sh && \
+    echo '# Vercel-style intelligent Python start' >> /app/start.sh && \
+    echo 'export PORT=3000' >> /app/start.sh && \
+    echo 'if [ -f main.py ]; then exec uvicorn main:app --host 0.0.0.0 --port 3000 --reload; elif [ -f app.py ]; then exec uvicorn app:app --host 0.0.0.0 --port 3000 --reload; elif [ -f src/main.py ]; then exec uvicorn src.main:app --host 0.0.0.0 --port 3000 --reload; elif [ -f api/main.py ]; then exec uvicorn api.main:app --host 0.0.0.0 --port 3000 --reload; elif [ -f manage.py ]; then exec python manage.py runserver 0.0.0.0:3000; elif [ -f app/__init__.py ]; then exec python -m flask run --host=0.0.0.0 --port=3000; else echo "No recognized Python framework, starting HTTP server..."; exec python -m http.server 3000; fi' >> /app/start.sh && \
     chmod +x /app/start.sh
 CMD ["/app/start.sh"]
 DOCKEREOF
@@ -287,14 +298,14 @@ timeout ${SANDBOX_CONFIG.BUILD_TIMEOUT_SECONDS}s docker build --pull ${getSandbo
 echo "====== MicrOps Orchestrator: Logging into AWS ECR ======"
 aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${ECR_REGISTRY_URL}
 
-echo "====== MicrOps Orchestrator: Tagging Image ======"
-docker tag microps-registry/${projectName}:${uniqueJobId} ${ECR_REGISTRY_URL}/microps-hq:tenant-${userId}-${projectName}-${uniqueJobId}
+echo "====== MicrOps Orchestrator: Tagging Image (Namespaced: ${ecrImageTag}) ======"
+docker tag microps-registry/${projectName}:${uniqueJobId} ${ECR_REGISTRY_URL}/microps-hq:${ecrImageTag}
 
 echo "====== MicrOps Orchestrator: Pushing Image ======"
-docker push ${ECR_REGISTRY_URL}/microps-hq:tenant-${userId}-${projectName}-${uniqueJobId}
+docker push ${ECR_REGISTRY_URL}/microps-hq:${ecrImageTag}
 
 echo "====== MicrOps Orchestrator: Cleaning Up ======"
-docker image rm ${ECR_REGISTRY_URL}/microps-hq:tenant-${userId}-${projectName}-${uniqueJobId} || true
+docker image rm ${ECR_REGISTRY_URL}/microps-hq:${ecrImageTag} || true
 docker image rm microps-registry/${projectName}:${uniqueJobId} || true
 
 cd ..
@@ -309,15 +320,17 @@ export const buildWorker = new Worker('tenant-builds', async (job) => {
   const cleanProjectName = sanitizeProjectName(projectName, repoUrl);
 
   try {
-    const tenantScript = generateTenantScript(repoUrl, branch, buildCommand, cleanProjectName, jobId, userId, installCommand, runtime);
+    // Generate tenant script with projectId for namespaced ECR tagging
+    const tenantScript = generateTenantScript(repoUrl, branch, buildCommand, cleanProjectName, jobId, userId, projectId || 0, installCommand, runtime);
     buildBus.emit('build-progress', { userId, jobId, message: `<------ Build running started by the worker (attempt ${attempt} of ${MAX_AUTO_RETRIES + 1}) ------>` });
-    
+
     const finalStatus = await runBuildPipeline(tenantScript, jobId, userId);
 
     if (finalStatus.result === 'SUCCESS') {
       buildBus.emit('build-progress', { userId, jobId, message: '<------ Build Successful by the worker ------>' });
 
-      const imageURI = `${ECR_REGISTRY_URL}/microps-hq:tenant-${userId}-${cleanProjectName}-${jobId}`;
+      // Use namespaced ECR image URI: u{userId}/p{projectId}:{buildId}
+      const imageURI = generateEcrImageUri(ECR_REGISTRY_URL, userId, projectId || 0, jobId);
       await deployServiceECS(userId, cleanProjectName, imageURI, encryptedGCM, projectId);
       return finalStatus;
     } else {

@@ -44,18 +44,30 @@ export const githubController = {
   installRunner: async (req: Request, res: Response) => {
     try {
       const userId = (req as any).user.id;
-      const { owner, repoName, projectId } = req.body;
-      
+      const { owner, repoName, projectId, awsRoleArn } = req.body;
+
       if (!owner || !repoName || !projectId) {
-        res.status(400).json({ message: 'Missing required fields' });
+        res.status(400).json({ success: false, message: 'Missing required fields' });
         return;
       }
 
-      const result = await githubService.injectBYOCWorkflow(userId, projectId, owner, repoName);
-      res.json(result);
-    } catch (error) {
+      // Validate AWS Role ARN format if provided
+      if (awsRoleArn && !awsRoleArn.match(/^arn:aws:iam::\d{12}:role\/.+$/)) {
+        res.status(400).json({
+          success: false,
+          message: 'Invalid AWS Role ARN format. Expected: arn:aws:iam::ACCOUNT_ID:role/ROLE_NAME'
+        });
+        return;
+      }
+
+      const result = await githubService.injectBYOCWorkflow(userId, projectId, owner, repoName, awsRoleArn);
+      res.json({ ...result, success: true });
+    } catch (error: any) {
       console.error('[GitHub API] Install Runner Error:', error);
-      res.status(500).json({ message: 'Failed to install GitHub Actions Runner' });
+      res.status(500).json({
+        success: false,
+        message: error.message || 'Failed to install GitHub Actions Runner'
+      });
     }
   }
 };

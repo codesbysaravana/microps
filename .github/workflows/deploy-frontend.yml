@@ -5,6 +5,7 @@ on:
     branches: [ main ]
     paths:
       - 'frontend/**'
+      - 'infra/nginx/**'
       - '.github/workflows/deploy-frontend.yml'
 
 jobs:
@@ -54,15 +55,49 @@ jobs:
           source: "frontend-deploy.tar.gz"
           target: "/home/ubuntu"
 
-      - name: Update EC2 Nginx Web Root
+      - name: Deploy Nginx Configuration
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ubuntu
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "infra/nginx/microps.conf"
+          target: "/home/ubuntu/nginx-staging"
+          strip_components: 2
+
+      - name: Update EC2 Nginx Web Root & Configuration
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ubuntu
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
+            # Update frontend web root
             sudo mkdir -p /var/www/microps-frontend
             sudo rm -rf /var/www/microps-frontend/*
             sudo tar -xvf /home/ubuntu/frontend-deploy.tar.gz -C /var/www/microps-frontend
             rm -f /home/ubuntu/frontend-deploy.tar.gz
-            sudo systemctl reload nginx
+
+            # Apply nginx configuration with validation
+            if [ -f /home/ubuntu/nginx-staging/microps.conf ]; then
+              echo "Applying nginx configuration..."
+              sudo cp /home/ubuntu/nginx-staging/microps.conf /etc/nginx/sites-available/microps
+
+              # Ensure site is enabled
+              sudo ln -sf /etc/nginx/sites-available/microps /etc/nginx/sites-enabled/microps
+
+              # Test configuration before reloading
+              if sudo nginx -t; then
+                echo "✅ Nginx config test passed, reloading..."
+                sudo systemctl reload nginx
+              else
+                echo "❌ Nginx config test failed, NOT applying changes"
+                exit 1
+              fi
+
+              # Cleanup staging
+              rm -rf /home/ubuntu/nginx-staging
+            else
+              echo "⚠️ Nginx config not found in staging, skipping config update"
+              sudo systemctl reload nginx
+            fi

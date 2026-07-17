@@ -1,4 +1,10 @@
-import { generateTargetGroupName, generateServiceName, generateTaskFamilyName } from '../utils/naming';
+import {
+  generateTargetGroupName,
+  generateServiceName,
+  generateTaskFamilyName,
+  generateEcrImageTag,
+  generateEcrImageUri
+} from '../utils/naming';
 
 describe('naming utilities', () => {
   describe('generateTargetGroupName', () => {
@@ -73,6 +79,63 @@ describe('naming utilities', () => {
     it('should use task- prefix', () => {
       const name = generateTaskFamilyName(123, 'my-app');
       expect(name).toMatch(/^task-u/);
+    });
+  });
+
+  describe('generateEcrImageTag', () => {
+    it('should generate namespaced tags with userId and projectId', () => {
+      const tag = generateEcrImageTag(123, 456, 'build-123456789');
+      expect(tag).toBe('u123/p456:build-123456789');
+    });
+
+    it('should handle retry build IDs', () => {
+      const tag = generateEcrImageTag(123, 456, 'retry-2-987654321');
+      expect(tag).toBe('u123/p456:retry-2-987654321');
+    });
+
+    it('should reject invalid buildId characters', () => {
+      expect(() => generateEcrImageTag(123, 456, 'build@123!')).toThrow('Invalid buildId format');
+    });
+
+    it('should allow underscores and hyphens in buildId', () => {
+      const tag = generateEcrImageTag(123, 456, 'build_retry-123');
+      expect(tag).toBe('u123/p456:build_retry-123');
+    });
+
+    it('should create unique tags per user', () => {
+      const tag1 = generateEcrImageTag(123, 456, 'build-123');
+      const tag2 = generateEcrImageTag(999, 456, 'build-123');
+      expect(tag1).not.toBe(tag2);
+      expect(tag1).toContain('u123');
+      expect(tag2).toContain('u999');
+    });
+
+    it('should create unique tags per project', () => {
+      const tag1 = generateEcrImageTag(123, 456, 'build-123');
+      const tag2 = generateEcrImageTag(123, 789, 'build-123');
+      expect(tag1).not.toBe(tag2);
+      expect(tag1).toContain('p456');
+      expect(tag2).toContain('p789');
+    });
+  });
+
+  describe('generateEcrImageUri', () => {
+    const REGISTRY = '688567265418.dkr.ecr.ap-southeast-2.amazonaws.com';
+
+    it('should generate full ECR URI with registry and tag', () => {
+      const uri = generateEcrImageUri(REGISTRY, 123, 456, 'build-123456789');
+      expect(uri).toBe(`${REGISTRY}/microps-hq:u123/p456:build-123456789`);
+    });
+
+    it('should use microps-hq as the repository name', () => {
+      const uri = generateEcrImageUri(REGISTRY, 123, 456, 'build-123');
+      expect(uri).toContain('/microps-hq:');
+    });
+
+    it('should handle different registries', () => {
+      const customRegistry = '123456789012.dkr.ecr.us-east-1.amazonaws.com';
+      const uri = generateEcrImageUri(customRegistry, 123, 456, 'build-123');
+      expect(uri).toContain(customRegistry);
     });
   });
 });

@@ -96,8 +96,12 @@ export const githubService = {
         id: r.id,
         name: r.name,
         full_name: r.full_name,
-        owner: r.owner.login,
+        owner: {
+          login: r.owner.login
+        },
         private: r.private,
+        html_url: r.html_url,
+        description: r.description,
         updated_at: r.updated_at
       }));
     } finally {
@@ -105,7 +109,7 @@ export const githubService = {
     }
   },
 
-  injectBYOCWorkflow: async (userId: number, projectId: number, owner: string, repoName: string) => {
+  injectBYOCWorkflow: async (userId: number, projectId: number, owner: string, repoName: string, awsRoleArn?: string) => {
     const client = await pool.connect();
     try {
       const res = await client.query('SELECT github_access_token FROM users WHERE id = $1', [userId]);

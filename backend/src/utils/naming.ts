@@ -62,3 +62,48 @@ export function generateTaskFamilyName(userId: number, projectName: string): str
   const hash = crypto.createHash('sha256').update(projectName).digest('hex').substring(0, 8);
   return `task-u${userId}-${hash}`;
 }
+
+/**
+ * Generates a namespaced ECR image tag with lifecycle-friendly structure.
+ *
+ * Format: u{userId}/p{projectId}:{buildId}
+ *
+ * This format enables:
+ * - Per-tenant namespace isolation (u{userId}/)
+ * - Per-project grouping (p{projectId})
+ * - Lifecycle policies targeting specific tenant/project prefixes
+ * - IAM resource-level policies scoped by tag prefix
+ *
+ * Examples:
+ *   generateEcrImageTag(123, 456, "build-123456789") -> "u123/p456:build-123456789"
+ *   generateEcrImageTag(123, 456, "retry-2-987654321") -> "u123/p456:retry-2-987654321"
+ *
+ * @param userId - Numeric user ID
+ * @param projectId - Numeric project ID
+ * @param buildId - Unique build identifier (e.g., "build-{timestamp}" or "retry-{n}-{timestamp}")
+ * @returns ECR image tag in format u{userId}/p{projectId}:{buildId}
+ */
+export function generateEcrImageTag(userId: number, projectId: number, buildId: string): string {
+  // Validate buildId format (alphanumeric, hyphens, underscores only)
+  if (!/^[a-zA-Z0-9_-]+$/.test(buildId)) {
+    throw new Error(`Invalid buildId format: ${buildId}. Must be alphanumeric with hyphens/underscores only.`);
+  }
+
+  return `u${userId}/p${projectId}:${buildId}`;
+}
+
+/**
+ * Generates the full ECR image URI for a build.
+ *
+ * Format: {registry}/microps-hq:u{userId}/p{projectId}:{buildId}
+ *
+ * @param ecrRegistry - ECR registry URL (e.g., "688567265418.dkr.ecr.ap-southeast-2.amazonaws.com")
+ * @param userId - Numeric user ID
+ * @param projectId - Numeric project ID
+ * @param buildId - Unique build identifier
+ * @returns Full ECR image URI
+ */
+export function generateEcrImageUri(ecrRegistry: string, userId: number, projectId: number, buildId: string): string {
+  const tag = generateEcrImageTag(userId, projectId, buildId);
+  return `${ecrRegistry}/microps-hq:${tag}`;
+}
