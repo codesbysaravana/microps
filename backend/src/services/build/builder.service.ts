@@ -142,8 +142,7 @@ function generateTenantScript(repoUrl: string, branch: string, buildCommand: str
   const nodeInstall = installCommand || 'npm install --legacy-peer-deps';
   const nodeBuild = buildCommand || 'npm run build --if-present';
 
-  // Generate namespaced ECR image tag: u{userId}/p{projectId}:{buildId}
-  const ecrImageTag = `u${userId}/p${projectId}:${uniqueJobId}`;
+  const ecrImageTag = `u${userId}-p${projectId}-${uniqueJobId}`;
 
   return `#!/bin/bash
 set -e
@@ -329,7 +328,7 @@ export const buildWorker = new Worker('tenant-builds', async (job) => {
     if (finalStatus.result === 'SUCCESS') {
       buildBus.emit('build-progress', { userId, jobId, message: '<------ Build Successful by the worker ------>' });
 
-      // Use namespaced ECR image URI: u{userId}/p{projectId}:{buildId}
+      // Use namespaced ECR image URI: u{userId}-p{projectId}-{buildId}
       const imageURI = generateEcrImageUri(ECR_REGISTRY_URL, userId, projectId || 0, jobId);
       await deployServiceECS(userId, cleanProjectName, imageURI, encryptedGCM, projectId);
       return finalStatus;

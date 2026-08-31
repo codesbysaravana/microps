@@ -85,12 +85,12 @@ describe('naming utilities', () => {
   describe('generateEcrImageTag', () => {
     it('should generate namespaced tags with userId and projectId', () => {
       const tag = generateEcrImageTag(123, 456, 'build-123456789');
-      expect(tag).toBe('u123/p456:build-123456789');
+      expect(tag).toBe('u123-p456-build-123456789');
     });
 
     it('should handle retry build IDs', () => {
       const tag = generateEcrImageTag(123, 456, 'retry-2-987654321');
-      expect(tag).toBe('u123/p456:retry-2-987654321');
+      expect(tag).toBe('u123-p456-retry-2-987654321');
     });
 
     it('should reject invalid buildId characters', () => {
@@ -99,7 +99,7 @@ describe('naming utilities', () => {
 
     it('should allow underscores and hyphens in buildId', () => {
       const tag = generateEcrImageTag(123, 456, 'build_retry-123');
-      expect(tag).toBe('u123/p456:build_retry-123');
+      expect(tag).toBe('u123-p456-build_retry-123');
     });
 
     it('should create unique tags per user', () => {
@@ -124,7 +124,7 @@ describe('naming utilities', () => {
 
     it('should generate full ECR URI with registry and tag', () => {
       const uri = generateEcrImageUri(REGISTRY, 123, 456, 'build-123456789');
-      expect(uri).toBe(`${REGISTRY}/microps-hq:u123/p456:build-123456789`);
+      expect(uri).toBe(`${REGISTRY}/microps-hq:u123-p456-build-123456789`);
     });
 
     it('should use microps-hq as the repository name', () => {
