@@ -3,7 +3,11 @@ import crypto from 'crypto';
 const ALGORITHM = 'aes-256-gcm';
 
 if (!process.env.ENCRYPTION_KEY) throw new Error('ENCRYPTION_KEY environment variable is required');
-const SECRET_KEY = Buffer.from(process.env.ENCRYPTION_KEY, 'utf8');
+const rawKey = process.env.ENCRYPTION_KEY;
+const SECRET_KEY = rawKey.length === 64 ? Buffer.from(rawKey, 'hex') : Buffer.from(rawKey, 'utf8');
+if (SECRET_KEY.length !== 32) {
+  throw new Error(`ENCRYPTION_KEY must be exactly 32 bytes (got ${SECRET_KEY.length}). Use a 32-char string or 64-char hex string.`);
+}
 
 export interface EncryptedEnvPayload {
   encryptedPayload: string;
