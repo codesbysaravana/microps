@@ -21,10 +21,10 @@ export interface PreflightReport {
   };
 }
 
-export const preflightService = {
-  analyze: (repoUrl: string) => 
-    apiClient<PreflightReport>('/preflight/analyze', { 
-      method: 'POST', 
-      data: { repoUrl } 
+export const preflightService = { //fires if
+  analyze: (repoUrl: string) =>
+    apiClient<PreflightReport>('/preflight/analyze', {
+      method: 'POST',
+      data: { repoUrl }
     }),
 };

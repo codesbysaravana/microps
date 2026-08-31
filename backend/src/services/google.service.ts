@@ -4,7 +4,8 @@ import { emailService } from './email.service';
 
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || '';
-const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret';
+if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET environment variable is required');
+const JWT_SECRET = process.env.JWT_SECRET;
 // Must exactly match the redirect URI registered in Google Cloud Console
 const REDIRECT_URI = 'https://microps.in/api/v1/google/auth/callback'; 
 

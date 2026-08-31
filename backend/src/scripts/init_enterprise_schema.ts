@@ -25,7 +25,7 @@ export const runEnterpriseMigrationAndSeed = async () => {
 
     // Ensure password_hash is nullable for existing DBs
     await client.query(`ALTER TABLE users ALTER COLUMN password_hash DROP NOT NULL;`);
-    
+
     // Ensure google fields exist for existing DBs
     await client.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS google_id VARCHAR(255) UNIQUE;`);
     await client.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS google_access_token TEXT;`);

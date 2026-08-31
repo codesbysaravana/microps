@@ -2,13 +2,15 @@ import crypto from 'crypto';
 
 const ALGORITHM = 'aes-256-gcm';
 
+if (!process.env.ENCRYPTION_KEY) throw new Error('ENCRYPTION_KEY environment variable is required');
+const SECRET_KEY = Buffer.from(process.env.ENCRYPTION_KEY, 'utf8');
+
 export interface EncryptedEnvPayload {
   encryptedPayload: string;
   iv: string;
 }
 
 export const ecryptAESnGCM = (plainText: string): EncryptedEnvPayload => {
-  const SECRET_KEY = Buffer.from(process.env.ENCRYPTION_KEY || '12345678901234567890123456789012', 'utf8');
   const iv = crypto.randomBytes(16);
   const cipher = crypto.createCipheriv(ALGORITHM, SECRET_KEY, iv);
   
@@ -24,7 +26,6 @@ export const ecryptAESnGCM = (plainText: string): EncryptedEnvPayload => {
 };
 
 export const decryptAESnGCM = (encryptedPayload: string, ivHex: string): string => {
-  const SECRET_KEY = Buffer.from(process.env.ENCRYPTION_KEY || '12345678901234567890123456789012', 'utf8');
   const [authTagHex, encryptedText] = encryptedPayload.split(':');
   
   const iv = Buffer.from(ivHex, 'hex');

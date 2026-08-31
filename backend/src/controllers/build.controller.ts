@@ -50,7 +50,7 @@ export const handleBuildStream = async (req: Request, res: Response): Promise<vo
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache',
       Connection: 'keep-alive',
-      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Origin': process.env.FRONTEND_URL || 'https://microps.in',
     });
 
     // Send an immediate heartbeat to establish the connection

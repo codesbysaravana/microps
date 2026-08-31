@@ -13,7 +13,13 @@ app.set('trust proxy', 1);
 
 // Security and utility middlewares
 app.use(helmet());
-app.use(cors());
+app.use(cors({
+  origin: [
+    'https://microps.in',
+    'http://localhost:5173',
+  ],
+  credentials: true,
+}));
 
 // Rate limiting (application-level, backup to nginx rate limiting)
 // General API rate limit: 100 requests per 15 minutes per IP
@@ -63,3 +69,12 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
 });
 
 export default app;
+
+
+
+
+/*notes for app.set('trust proxy', 1):
+
+The Problem: Because Express sits behind a load balancer (like Cloudflare/AWS), it mistakenly sees the load balancer's IP as the user's IP, which breaks rate limiters and logging.
+The Solution: Load balancers inject an X-Forwarded-For header containing the actual user's IP, but Express ignores it by default for security reasons.
+The Code: app.set('trust proxy', 1) tells Express to safely trust the first proxy in front of it and use the injected IP header to identify the real user. */

@@ -137,10 +137,13 @@ export class StripeService {
       }
     }
 
+    queryParams.push(customerId);
+    const customerIdParam = `$${queryParams.length}`;
+
     await pool.query(`
       UPDATE organization_subscriptions
       SET status = $1, current_period_start = TO_TIMESTAMP($2), current_period_end = TO_TIMESTAMP($3), cancel_at_period_end = $4${planIdUpdateSql}, updated_at = NOW()
-      WHERE stripe_subscription_id = $5 OR organization_id = (SELECT id FROM organizations WHERE stripe_customer_id = '${customerId}')
+      WHERE stripe_subscription_id = $5 OR organization_id = (SELECT id FROM organizations WHERE stripe_customer_id = ${customerIdParam})
     `, queryParams);
 
     await subscriptionRepository.logEvent(orgId, null, 'SUBSCRIPTION_UPDATED', { status: subscription.status, cancelAtPeriodEnd: subscription.cancel_at_period_end });

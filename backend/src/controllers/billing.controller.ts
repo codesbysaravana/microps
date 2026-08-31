@@ -88,9 +88,7 @@ export const createCheckoutSession = async (req: Request, res: Response) => {
     const cUrl = cancelUrl || `${origin}/dashboard?checkout=canceled`;
 
     if (!process.env.STRIPE_SECRET_KEY) {
-      // Dev/Testing fallback: execute placeholder upgrade if Stripe keys aren't set
-      console.warn('⚠️ [Stripe Checkout] STRIPE_SECRET_KEY missing. Falling back to dev subscription transition.');
-      return upgradeSubscriptionPlaceholder(req, res);
+      return res.status(503).json({ success: false, message: 'Billing is not configured. Please set STRIPE_SECRET_KEY.' });
     }
 
     const session = await stripeService.createCheckoutSession(orgId, tier, sUrl, cUrl);

@@ -64,3 +64,9 @@ export const fetchFileContent = async (owner: string, repo: string, filePath: st
   }
   return null;
 };
+
+
+/* WHY USE PAT HERE??
+1. getHeaders() and the PAT Token
+When you make requests to GitHub's API without being logged in, they strictly rate-limit you to 60 requests per hour. Because your Preflight Engine makes multiple requests per scan, your server would get blocked almost immediately.
+By adding a GITHUB_PAT to your .env file and injecting it into the Authorization header, GitHub bumps your limit up to 5,000 requests per hour. */
