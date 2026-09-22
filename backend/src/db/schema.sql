@@ -1,3 +1,5 @@
+CREATE SCHEMA "public";
+
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -111,6 +113,16 @@ CREATE TABLE invoices (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE stripe_webhook_events (
+    id SERIAL PRIMARY KEY,
+    stripe_event_id VARCHAR(255) UNIQUE NOT NULL,
+    event_type VARCHAR(100) NOT NULL,
+    status VARCHAR(50) DEFAULT 'PROCESSED',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ─── Core Deployment Tables ───────────────────────────────────────────────────
+
 CREATE TABLE projects (
     id SERIAL PRIMARY KEY,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -133,37 +145,49 @@ CREATE TABLE projects (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE stripe_webhook_events (
+CREATE TABLE project_environment_variables (
     id SERIAL PRIMARY KEY,
-    stripe_event_id VARCHAR(255) UNIQUE NOT NULL,
-    event_type VARCHAR(100) NOT NULL,
-    status VARCHAR(50) DEFAULT 'PROCESSED',
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    encrypted_payload TEXT NOT NULL,
+    iv VARCHAR(64) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE INDEX idx_org_members_org_id
-ON organization_members(organization_id);
+CREATE TABLE pipelines (
+    id SERIAL PRIMARY KEY,
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    provider VARCHAR(100) NOT NULL,
+    external_pipeline_id VARCHAR(255),
+    external_pipeline_name VARCHAR(255),
+    status VARCHAR(50) DEFAULT 'ACTIVE',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
-CREATE INDEX idx_org_members_user_id
-ON organization_members(user_id);
+CREATE TABLE builds (
+    id SERIAL PRIMARY KEY,
+    pipeline_id INTEGER NOT NULL REFERENCES pipelines(id) ON DELETE CASCADE,
+    external_build_id VARCHAR(255),
+    build_number INTEGER,
+    status VARCHAR(50) DEFAULT 'QUEUED',
+    duration BIGINT,
+    build_url TEXT,
+    started_at TIMESTAMP,
+    completed_at TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
-CREATE INDEX idx_org_invites_org_id
-ON organization_invitations(organization_id);
+-- ─── Indexes ──────────────────────────────────────────────────────────────────
 
-CREATE INDEX idx_org_subs_org_id
-ON organization_subscriptions(organization_id);
-
-CREATE INDEX idx_org_usage_org_id
-ON organization_usage(organization_id);
-
-CREATE INDEX idx_plan_features_plan_id
-ON plan_features(plan_id);
-
-CREATE INDEX idx_invoices_org_id
-ON invoices(organization_id);
-
-CREATE INDEX idx_projects_org_id
-ON projects(organization_id);
-
-CREATE INDEX idx_stripe_webhook_events_event_id
-ON stripe_webhook_events(stripe_event_id);
+CREATE INDEX idx_org_members_org_id ON organization_members(organization_id);
+CREATE INDEX idx_org_members_user_id ON organization_members(user_id);
+CREATE INDEX idx_org_invites_org_id ON organization_invitations(organization_id);
+CREATE INDEX idx_org_subs_org_id ON organization_subscriptions(organization_id);
+CREATE INDEX idx_org_usage_org_id ON organization_usage(organization_id);
+CREATE INDEX idx_plan_features_plan_id ON plan_features(plan_id);
+CREATE INDEX idx_invoices_org_id ON invoices(organization_id);
+CREATE INDEX idx_stripe_webhook_events_event_id ON stripe_webhook_events(stripe_event_id);
+CREATE INDEX idx_projects_user_id ON projects(user_id);
+CREATE INDEX idx_projects_org_id ON projects(organization_id);
+CREATE INDEX idx_env_vars_project_id ON project_environment_variables(project_id);
+CREATE INDEX idx_pipelines_project_id ON pipelines(project_id);
+CREATE INDEX idx_builds_pipeline_id ON builds(pipeline_id);

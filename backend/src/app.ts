@@ -78,3 +78,4 @@ export default app;
 The Problem: Because Express sits behind a load balancer (like Cloudflare/AWS), it mistakenly sees the load balancer's IP as the user's IP, which breaks rate limiters and logging.
 The Solution: Load balancers inject an X-Forwarded-For header containing the actual user's IP, but Express ignores it by default for security reasons.
 The Code: app.set('trust proxy', 1) tells Express to safely trust the first proxy in front of it and use the injected IP header to identify the real user. */
+

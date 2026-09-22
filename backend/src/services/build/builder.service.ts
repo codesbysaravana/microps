@@ -11,6 +11,7 @@ import { analyzeBuildFailure } from '../diagnostics/diagnostic.engine';
 import { emailService } from '../email.service';
 import { userRepository } from '../../repository/user.repository';
 import { generateEcrImageUri } from '../../utils/naming';
+import { redisClient } from '../../config/redis';
 
 const MAX_AUTO_RETRIES = 2;
 
@@ -30,13 +31,8 @@ const SAFE_AUTO_FIX_RULES = new Set([
 
 const AWS_REGION = process.env.AWS_REGION || 'ap-southeast-2';
 const ECR_REGISTRY_URL = process.env.ECR_REGISTRY_URL || '688567265418.dkr.ecr.ap-southeast-2.amazonaws.com';
-const REDIS_HOST = process.env.REDIS_HOST || 'localhost';
-const REDIS_PORT = parseInt(process.env.REDIS_PORT || '6379');
 
-// Assuming a standard Redis connection for BullMQ
-const redisConnection = { host: REDIS_HOST, port: REDIS_PORT };
-
-const buildQueue = new Queue('tenant-builds', { connection: redisConnection });
+const buildQueue = new Queue('tenant-builds', { connection: redisClient });
 
 export function sanitizeProjectName(name?: string, fallbackUrl?: string): string {
   let rawName = name || '';
@@ -421,4 +417,4 @@ export const buildWorker = new Worker('tenant-builds', async (job) => {
     }
     throw error;
   }
-}, { connection: redisConnection, concurrency: 5 });
+}, { connection: redisClient, concurrency: 5 });
