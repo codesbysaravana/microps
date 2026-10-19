@@ -12,6 +12,7 @@ import { emailService } from '../email.service';
 import { userRepository } from '../../repository/user.repository';
 import { generateEcrImageUri } from '../../utils/naming';
 import { redisClient } from '../../config/redis';
+import { validateBuildInputs } from '../../utils/validateBuildInputs';
 
 const MAX_AUTO_RETRIES = 2;
 
@@ -129,11 +130,9 @@ export const buildInitializer = async (
   };
 };
 
-function sanitizeCommand(cmd: string) {
-  return cmd.replace(/[;&|$><`\n]/g, '');
-}
-
 function generateTenantScript(repoUrl: string, branch: string, buildCommand: string, projectName: string, uniqueJobId: string, userId: number, projectId: number, installCommand?: string, runtime?: string) {
+  // Reject anything that could break out of the generated bash script (runner RCE)
+  validateBuildInputs(repoUrl, branch, buildCommand, installCommand, runtime);
   const nodeRuntime = runtime || 'node:20-alpine';
   const nodeInstall = installCommand || 'npm install --legacy-peer-deps';
   const nodeBuild = buildCommand || 'npm run build --if-present';
