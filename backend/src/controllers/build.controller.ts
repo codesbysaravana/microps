@@ -46,6 +46,8 @@ export const handleBuildStream = async (req: Request, res: Response): Promise<vo
       return;
     }
 
+    const jobFilter = typeof req.query.jobId === 'string' ? req.query.jobId : '';
+
     res.writeHead(200, {
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache',
@@ -62,8 +64,10 @@ export const handleBuildStream = async (req: Request, res: Response): Promise<vo
     }, 15000);
 
     const listener = (data: any) => {
-      // Ensure tenants only see their own build logs
-      if (data.userId && data.userId !== userId) return;
+      // Fail closed: only deliver events explicitly tagged with this user's id,
+      // and, when the client passes ?jobId=, only that build's events.
+      if (data.userId !== userId) return;
+      if (jobFilter && data.jobId !== undefined && String(data.jobId) !== jobFilter) return;
 
       const payload = {
         ...data,
