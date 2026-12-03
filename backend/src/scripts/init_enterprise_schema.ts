@@ -238,6 +238,15 @@ export const runEnterpriseMigrationAndSeed = async () => {
     // 11.5 Stripe Billing & Webhook Idempotency Schema
     console.log('💳 Adding Stripe integration schema columns and idempotency ledger...');
     await client.query(`
+      CREATE TABLE IF NOT EXISTS project_environment_variables (
+        id SERIAL PRIMARY KEY,
+        project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+        encrypted_payload TEXT NOT NULL,
+        iv VARCHAR(64) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_env_vars_project_id ON project_environment_variables(project_id);
+
       CREATE TABLE IF NOT EXISTS stripe_webhook_events (
         id SERIAL PRIMARY KEY,
         stripe_event_id VARCHAR(255) UNIQUE NOT NULL,
