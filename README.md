@@ -3,15 +3,15 @@
 ![Runtime: Node.js 22](https://img.shields.io/badge/Runtime-Node.js%2022-339933?style=flat-square&logo=nodedotjs)
 ![Frontend: React 19 + Vite](https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite-61DAFB?style=flat-square&logo=react)
 ![Backend: Express 4 + TypeScript](https://img.shields.io/badge/Backend-Express%204%20%2B%20TypeScript-3178C6?style=flat-square&logo=typescript)
-![AWS Region: ap-southeast-2](https://img.shields.io/badge/AWS%20Region-ap--southeast--2-ff9900?style=flat-square&logo=amazon-aws)
+![AWS Region: ap-south-1](https://img.shields.io/badge/AWS%20Region-ap--south--1-ff9900?style=flat-square&logo=amazon-aws)
 
 **MicrOps** (`microps.in`) is a self-hosted PaaS I built solo: paste a Git repository URL and it inspects the repo, builds an OCI image on an isolated build runner, pushes it to Amazon ECR, and deploys it as a serverless container on AWS ECS Fargate behind an Application Load Balancer — with live build logs streamed to the dashboard over SSE.
 
 ## ⚠️ Project Status (read this first)
 
-- **The live instance is intentionally stopped.** Hosting user deployments on my own AWS account costs real money, so the EC2 box is off and `microps.in` currently returns a Cloudflare 522. Everything described below is implemented in this repo; it is just not serving traffic right now.
+- **Live again on AWS (ap-south-1, Mumbai).** `microps.in` runs on one EC2 instance in its own VPC with an Elastic IP (nginx, the Express API, PostgreSQL and Redis in Docker Compose), behind Cloudflare for DNS and HTTPS. Tenant apps build on ephemeral GitHub Actions runners (AWS access through OIDC, no stored keys), are pushed to ECR and run on ECS Fargate behind an ALB at `tenant-{userId}-{project}.microps.in`. Idle tenants scale to zero after 15 minutes, so the first request after idle is slow. Stripe, email and GitHub/Google login are not configured on this instance.
 - **I am rebuilding MicrOps in Java** (Netty + Spring Boot, microservices) as a separate project: [codesbysaravana/microps_microservices](https://github.com/codesbysaravana/microps_microservices). This TypeScript repo is the original, working version.
-- **Known issues are listed at the bottom of this README** — including the fact that `npm ci` and `tsc` are currently broken on `main`. This README describes what the code actually does, not what I want it to do.
+- **Known issues are listed at the bottom of this README.** This README describes what the code actually does, not what I want it to do.
 
 ---
 
@@ -74,13 +74,13 @@ graph TD
     Postgres[(PostgreSQL)]
     Redis[(Redis / BullMQ)]
 
-    subgraph Backend ["MicrOps Backend (EC2, PM2)"]
+    subgraph Backend ["MicrOps Backend (EC2, Docker)"]
         API[Express API]
         BuildWorker[BullMQ Build Worker]
         DiagSvc[Diagnostic Engine]
     end
 
-    subgraph AWS ["AWS (ap-southeast-2)"]
+    subgraph AWS ["AWS (ap-south-1)"]
         ECR[Amazon ECR<br/>microps-hq]
         ALB[Application Load Balancer]
         ECS[ECS Fargate Cluster]
@@ -102,7 +102,11 @@ graph TD
     ALB -->|Routes Traffic| ECS
 ```
 
-Production serving: nginx on the EC2 box serves the built React SPA from `/var/www/microps-frontend` and proxies `/api/` to the Express process on port 8000 (PM2). The frontend is also synced to an S3 bucket (`microps-client`). Both deploy via GitHub Actions on push to `main` (`.github/workflows/`).
+Production serving: nginx on the EC2 box serves the built React SPA from `/var/www/microps-frontend` and proxies `/api/` to the Express container on port 8000.
+
+### Deployment pipeline
+
+On every push to `main` that touches the backend, frontend or `infra/aws`, `.github/workflows/deploy-backend.yml` builds both apps, copies the source and the frontend build to the EC2 instance over SSH, and runs `infra/aws/deploy.sh`. The script builds a timestamped Docker image, starts it through `infra/aws/docker-compose.yml`, waits for the container health check, and rolls back to the previous image tag if the new one does not become healthy. Older images stay on the box so a rollback is a tag change. Database schema is created idempotently on server start.
 
 ---
 
@@ -145,14 +149,15 @@ microps/
 │   ├── nginx/                # Production nginx config + notes
 │   ├── ecr/                  # ECR lifecycle policy
 │   └── github-runner-vault-workflow/  # Workflow installed on the self-hosted build runner
-└── .github/workflows/        # deploy-backend.yml (EC2/PM2), deploy-frontend.yml (S3 + EC2)
+├── infra/aws/                # docker-compose.yml and deploy.sh (health-checked deploy with rollback)
+└── .github/workflows/        # deploy-backend.yml (current EC2 pipeline); deploy-frontend.yml is the old S3 workflow and still fails
 ```
 
 ## 🧰 Stack
 
 - **Backend:** Node.js 22, Express 4, TypeScript 5, BullMQ + ioredis, pg (PostgreSQL), Stripe, AWS SDK v3 (ECS, ELBv2, STS), Zod, helmet, express-rate-limit
 - **Frontend:** React 19, Vite 8, TypeScript, react-router 7, Zustand, react-hook-form + Zod, Tailwind CSS (Play CDN), ogl (WebGL)
-- **Infra:** AWS EC2 + PM2, ECS Fargate, ECR, ALB, S3, nginx, GitHub Actions, self-hosted build runner
+- **Infra:** AWS EC2, Docker Compose, ECS Fargate, ECR, ALB, nginx, Cloudflare, GitHub Actions (OIDC to AWS)
 - **CLI:** Node.js, Commander (published as `microps-cli`)
 
 ---
@@ -209,8 +214,8 @@ An earlier version of this README claimed "38 automated tests, zero failures, pa
 
 ## ⚠️ Known Issues (verified against the code, not yet fixed)
 
-1. **`npm ci` fails on `main`.** `vitest` was added to runtime `dependencies` and conflicts with `@types/node` 20 — npm crashes resolving the tree. The deploy workflows run `npm ci`, so pushes to `main` currently cannot build or deploy. Workaround locally: `npm install` / `npm ci --legacy-peer-deps`.
-2. **`tsc` fails on `main`.** Two ioredis copies in the lockfile produce an incompatible-type error where the BullMQ worker is constructed in `builder.service.ts`.
+1. **`vitest` is in runtime `dependencies`** and conflicts with `@types/node` 20, so installs need `--legacy-peer-deps` (the lockfile was regenerated and CI and the Dockerfile use that flag).
+2. **Fixed:** `npm ci` and `tsc` build cleanly on `main` with the regenerated lockfile.
 3. **5 of 17 Jest tests fail**, and `workflow.test.ts` is written for Vitest while the repo uses Jest.
 4. **Plan quotas are not enforced.** `requireQuota` middleware and a quota service exist, but no route mounts them — plan limits are displayed, not applied.
 5. **The GitHub build-completion webhook has no authentication/signature check** (the Stripe webhook in the same router does verify signatures).
