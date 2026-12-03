@@ -1,65 +1,51 @@
-name: Deploy Backend to AWS EC2
+name: Deploy to AWS EC2 (ap-south-1)
 
 on:
   push:
     branches: [ main ]
-    paths:
-      - 'backend/**'
-      - '.github/workflows/deploy-backend.yml'
+    paths: [ 'backend/**', 'frontend/**', 'infra/aws/**', '.github/workflows/deploy-backend.yml' ]
+  workflow_dispatch:
 
 jobs:
-  build-and-deploy:
+  test-and-build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Backend build
+        working-directory: backend
+        run: npm ci --legacy-peer-deps && npm run build
+      - name: Frontend build
+        working-directory: frontend
+        env: { VITE_API_URL: /api/v1 }
+        run: npm ci --legacy-peer-deps && npm run build
+      - uses: actions/upload-artifact@v4
+        with: { name: frontend-dist, path: frontend/dist }
 
-      - name: Setup Node.js 22 LTS
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: backend/package-lock.json
-
-      - name: Install Dependencies & Build
-        working-directory: ./backend
+  deploy:
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    concurrency: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: frontend-dist, path: frontend-dist }
+      - name: Set up SSH
         run: |
-          npm ci
-          npm run build
-
-      - name: Package Backend Code
+          mkdir -p ~/.ssh && echo "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/key && chmod 600 ~/.ssh/key
+          ssh-keyscan -H "${{ secrets.EC2_HOST }}" >> ~/.ssh/known_hosts
+      - name: Ship source and frontend
         run: |
-          tar --exclude="node_modules" -czvf backend-deploy.tar.gz -C backend .
-
-      - name: Deploy to AWS EC2 via SSH
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ubuntu
-          key: ${{ secrets.EC2_SSH_KEY }}
-          script: |
-            mkdir -p /home/ubuntu/microps-backend
-
-      - name: Copy Package to EC2
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ubuntu
-          key: ${{ secrets.EC2_SSH_KEY }}
-          source: "backend-deploy.tar.gz"
-          target: "/home/ubuntu/microps-backend"
-
-      - name: Restart Production PM2 Process on EC2
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ubuntu
-          key: ${{ secrets.EC2_SSH_KEY }}
-          script: |
-            cd /home/ubuntu/microps-backend
-            tar -xvf backend-deploy.tar.gz
-            rm backend-deploy.tar.gz
-            npm ci --production
-            NODE_ENV=production pm2 restart microps-backend --update-env || NODE_ENV=production pm2 start dist/server.js --name microps-backend
-            pm2 save
+          tar czf src.tgz --exclude=node_modules --exclude=dist backend infra
+          scp -i ~/.ssh/key src.tgz ubuntu@${{ secrets.EC2_HOST }}:/tmp/
+          tar czf fe.tgz -C frontend-dist .
+          scp -i ~/.ssh/key fe.tgz ubuntu@${{ secrets.EC2_HOST }}:/tmp/
+      - name: Build, health-check, roll back on failure
+        run: |
+          ssh -i ~/.ssh/key ubuntu@${{ secrets.EC2_HOST }} '
+            set -e
+            rm -rf /opt/microps/src && mkdir -p /opt/microps/src && tar xzf /tmp/src.tgz -C /opt/microps/src
+            cp /opt/microps/src/infra/aws/{docker-compose.yml,deploy.sh} /opt/microps/
+            tar xzf /tmp/fe.tgz -C /var/www/microps-frontend
+            cd /opt/microps && sudo ./deploy.sh'
