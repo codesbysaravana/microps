@@ -1,0 +1,40 @@
+services:
+  backend:
+    container_name: microps-backend
+    image: microps-backend:${TAG:-latest}
+    restart: unless-stopped
+    env_file: /opt/microps/.env
+    environment:
+      PGHOST: postgres
+      REDIS_HOST: redis
+      PORT: "8000"
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_started}
+    healthcheck:
+      test: ["CMD","node","-e","require('http').get('http://127.0.0.1:8000/',r=>process.exit(r.statusCode<500?0:1)).on('error',()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  postgres:
+    container_name: microps-postgres
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${PGUSER}
+      POSTGRES_PASSWORD: ${PGPASSWORD}
+      POSTGRES_DB: ${PGDATABASE}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U ${PGUSER}"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server","--appendonly","yes"]
+    volumes: [redisdata:/data]
+volumes:
+  pgdata:
+  redisdata:
