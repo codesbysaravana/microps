@@ -1,47 +1,56 @@
 import React from 'react';
-import { ShinyText } from '../ui/ShinyText';
-import { FeatureCard, SectionHeader } from '../ui/Card';
+import gridArt from '../../assets/overview-grid.svg';
+
+// What the platform does today (see README).
+const points = [
+  {
+    tag: 'INSPECT',
+    title: 'Pre-flight repo inspection',
+    body: 'MicrOps clones the repo, detects the runtime and framework, and suggests a Fargate size with a cost estimate before anything is built.',
+  },
+  {
+    tag: 'BUILD',
+    title: 'Zero-config container builds',
+    body: 'It writes the Dockerfile for your runtime, builds the image on an isolated runner and pushes it to Amazon ECR.',
+  },
+  {
+    tag: 'WATCH',
+    title: 'Live build logs',
+    body: 'Logs stream to your dashboard while the build and deploy run, so you see what happened as it happens.',
+  },
+];
 
 export const PlatformOverviewSection: React.FC = () => {
   return (
     <section id="features" className="py-24 px-6 sm:px-12 max-w-6xl mx-auto select-none border-t border-white/10">
-      <SectionHeader
-        chip="Architectural Superiority"
-        title={<ShinyText text="Built for surgical precision." color="#F5F5F0" shineColor="#ffffff" speed={6} delay={12} spread={100} />}
-        subtitle="Every primitive in MicrOps is engineered from first principles to eliminate infrastructure friction."
-      />
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-16 items-end mb-14">
+        <div className="lg:col-span-3 space-y-5">
+          <span className="inline-block rounded-md border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+            Platform
+          </span>
+          <h2 className="font-headline-md text-4xl sm:text-5xl font-semibold leading-[1.1] text-[#F5F5F0]">
+            Built for surgical precision.
+          </h2>
+        </div>
+        <p className="lg:col-span-2 font-body-md text-base text-neutral-400 leading-relaxed">
+          From a Git URL to a running container on AWS, with every step visible.
+        </p>
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <FeatureCard
-          title="Declarative Mesh"
-          text="Define complete Kubernetes topologies, VPC bridges, and ingress routes in a clean, unified declarative specification."
-          cta="Explore Specification"
-          icon={
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-            </svg>
-          }
-        />
-        <FeatureCard
-          title="Instant Failover"
-          text="Global multi-region synchronizers automatically reroute traffic around network partitions in under 4 milliseconds."
-          cta="View Routing Telemetry"
-          icon={
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          }
-        />
-        <FeatureCard
-          title="Zero-Trust Core"
-          text="Automated mTLS encryption across pod-to-pod channels with continuous cryptographic verification."
-          cta="Security Architecture"
-          icon={
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-          }
-        />
+      <div className="rounded-3xl border border-white/10 bg-[#0A0A0A] overflow-hidden">
+        <div className="relative aspect-[5/1] bg-black overflow-hidden border-b border-white/10">
+          <img src={gridArt} alt="Containers standing on a dotted isometric grid" draggable={false} className="absolute inset-0 w-full h-full object-cover select-none" />
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[#0A0A0A]" />
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 md:divide-x divide-y md:divide-y-0 divide-white/10">
+          {points.map((p) => (
+            <div key={p.tag} className="p-8 sm:p-10">
+              <span className="font-mono text-[11px] text-gold font-bold tracking-widest block mb-4">{p.tag}</span>
+              <h3 className="font-body-md text-xl font-semibold text-[#F5F5F0] mb-3">{p.title}</h3>
+              <p className="font-body-md text-sm text-neutral-400 leading-relaxed">{p.body}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
