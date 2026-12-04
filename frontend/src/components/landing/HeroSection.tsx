@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Plasma } from '../ui/Plasma';
 import { ShinyText } from '../ui/ShinyText';
 import { PipelineRunCard } from './PipelineRunCard';
 
@@ -9,21 +8,15 @@ export const HeroSection: React.FC = () => {
     <section className="relative w-full pt-24 pb-28 sm:pt-32 sm:pb-36 px-6 sm:px-12 text-center flex flex-col items-center justify-center select-none overflow-hidden">
       {/* Background & Ambient Living Cloud Infrastructure Plasma Layer */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-        <Plasma
-          color="#C9982D"
-          speed={0.2}
-          direction="forward"
-          scale={1.7}
-          opacity={1.6}
-          mouseInteractive={false}
-        />
+        {/* Static gold glow: cheap radial gradients instead of a WebGL shader */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_38%,rgba(201,152,45,0.30),transparent_70%),radial-gradient(ellipse_35%_30%_at_70%_60%,rgba(201,152,45,0.14),transparent_70%)]" />
         {/* Soft radial mask and overlay so Plasma fades naturally into obsidian background */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_0%,rgba(0,0,0,0.68)_55%,#000000_92%)]" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#000000] via-transparent to-[#000000]" />
       </div>
 
       {/* Ambient Glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-gold/[0.04] rounded-full blur-[90px] pointer-events-none z-0"></div>
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-[radial-gradient(circle,rgba(212,175,55,0.07),transparent_70%)] pointer-events-none z-0"></div>
 
       {/* Hero Content Wrapper */}
       <div className="relative z-10 max-w-6xl mx-auto flex flex-col items-center justify-center">

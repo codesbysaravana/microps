@@ -30,7 +30,7 @@ export const VisualInfrastructure: React.FC = () => {
         ></div>
 
         {/* Ambient Gold Nebula */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[300px] bg-gold/[0.05] rounded-full blur-[100px] pointer-events-none animate-pulse duration-1000"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[300px] bg-[radial-gradient(ellipse,rgba(212,175,55,0.09),transparent_70%)] pointer-events-none"></div>
 
         {/* 60 FPS Living Cloud Graph Topology */}
         <div className="relative z-10 flex flex-col lg:flex-row items-center justify-center gap-8 sm:gap-14 my-6">
