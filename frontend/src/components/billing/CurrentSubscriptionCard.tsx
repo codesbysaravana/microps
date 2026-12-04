@@ -1,4 +1,4 @@
-import { Badge } from '../ui/primitives';
+import { Badge, Ring } from '../ui/primitives';
 import React from 'react';
 import type { BillingOverview } from '../../services/billingService';
 
@@ -9,13 +9,13 @@ interface CurrentSubscriptionCardProps {
 }
 
 const Meter: React.FC<{ label: string; used: number; limit: number; pct: number; unit: string }> = ({ label, used, limit, pct, unit }) => (
-  <div className="space-y-2">
-    <div className="flex justify-between text-sm text-text-secondary">
-      <span>{label}</span>
-      <span className="text-ink font-mono text-xs">{used} / {limit} {unit}</span>
-    </div>
-    <div className="w-full h-1.5 bg-canvas rounded-full overflow-hidden border border-line">
-      <div className="h-full bg-gold transition-all duration-500" style={{ width: `${Math.min(100, pct)}%` }}></div>
+  <div className="flex items-center gap-4">
+    <Ring value={used} max={limit} size={56} stroke={5}>
+      <span className="text-[11px] font-mono text-ink tabular-nums">{Math.round(Math.min(100, pct))}%</span>
+    </Ring>
+    <div className="space-y-0.5">
+      <div className="text-sm text-text-secondary">{label}</div>
+      <div className="text-ink font-mono text-xs tabular-nums">{used} / {limit} {unit}</div>
     </div>
   </div>
 );

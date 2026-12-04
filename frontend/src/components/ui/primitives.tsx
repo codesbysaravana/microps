@@ -83,6 +83,8 @@ interface StatCardProps {
   statusText?: string;
   icon?: React.ReactNode;
   footer?: React.ReactNode;
+  /** Recorded usage against its limit; shows a ring only when the limit is above zero. */
+  ring?: { value: number; max: number };
 }
 
 export const StatCard: React.FC<StatCardProps> = ({
@@ -92,6 +94,7 @@ export const StatCard: React.FC<StatCardProps> = ({
   statusText,
   icon,
   footer,
+  ring,
 }) => {
   const statusColors = {
     healthy: 'text-success',
@@ -104,11 +107,14 @@ export const StatCard: React.FC<StatCardProps> = ({
     <Card className="flex flex-col justify-between min-h-[200px]">
       <div className="flex items-center justify-between">
         {icon && <span className="text-text-muted">{icon}</span>}
-        {statusText && (
-          <span className={`font-mono text-xs font-medium ${statusColors[status]}`}>
-            {statusText}
-          </span>
-        )}
+        <div className="ml-auto flex items-center gap-3">
+          {statusText && (
+            <span className={`font-mono text-xs font-medium ${statusColors[status]}`}>
+              {statusText}
+            </span>
+          )}
+          {ring && <Ring value={ring.value} max={ring.max} size={36} stroke={4} />}
+        </div>
       </div>
 
       <div className="my-4">
@@ -124,6 +130,25 @@ export const StatCard: React.FC<StatCardProps> = ({
         <div className="pt-3 border-t border-border-subtle">{footer}</div>
       )}
     </Card>
+  );
+};
+
+
+// ── Ring ──────────────────────────────────────
+/** Progress ring: `value` of `max`, share filled clockwise. Draws nothing when there is no limit. */
+export const Ring: React.FC<{ value: number; max: number; size?: number; stroke?: number; children?: React.ReactNode }> = ({ value, max, size = 48, stroke = 5, children }) => {
+  if (!(max > 0)) return null;
+  const share = Math.min(1, Math.max(0, value / max));
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  return (
+    <div className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }} role="img" aria-label={`${Math.round(share * 100)}% used`}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden>
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className="stroke-white/10" />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} strokeLinecap="round" className={`${share > 0.8 ? 'stroke-warning' : 'stroke-gold'} transition-[stroke-dashoffset] duration-700`} strokeDasharray={c} strokeDashoffset={c * (1 - share)} />
+      </svg>
+      {children && <div className="absolute inset-0 grid place-items-center text-center">{children}</div>}
+    </div>
   );
 };
 

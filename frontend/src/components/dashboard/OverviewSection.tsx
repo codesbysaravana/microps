@@ -67,6 +67,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({ onNewDeploy })
           value={hasData ? `${buildUsed}m` : '-'}
           status={buildLimit > 0 && buildUsed > buildLimit * 0.8 ? 'warning' : 'neutral'}
           statusText={pct(buildUsed, buildLimit)}
+          ring={hasData ? { value: buildUsed, max: buildLimit } : undefined}
           footer={
             <div className="flex justify-between text-xs font-mono text-text-muted pt-1">
               <span>Recorded usage</span>
@@ -80,6 +81,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({ onNewDeploy })
           value={hasData ? `${bandwidthUsed} GB` : '-'}
           status={bandwidthLimit > 0 && bandwidthUsed > bandwidthLimit * 0.8 ? 'warning' : 'neutral'}
           statusText={pct(bandwidthUsed, bandwidthLimit)}
+          ring={hasData ? { value: bandwidthUsed, max: bandwidthLimit } : undefined}
           footer={
             <div className="flex justify-between text-xs font-mono text-text-muted pt-1">
               <span>Recorded usage</span>
