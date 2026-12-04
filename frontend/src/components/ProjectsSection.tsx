@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { projectService, type Project } from '../services/projectService';
 import { useAuthStore } from '../store/useAuthStore';
 import { BASE_URL } from '../lib/api';
-import { Toast, EmptyState, ConfirmModal, PageHeader, LoadError } from './ui/primitives';
+import { Toast, EmptyState, ConfirmModal, Dialog, PageHeader, LoadError } from './ui/primitives';
 import { BYOCSetupModal } from './byoc/BYOCSetupModal';
 
 export interface ProjectsSectionProps {
@@ -425,7 +425,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
 
       {/* Configuration Modal */}
       {editingProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4">
+        <Dialog onClose={() => setEditingProject(null)}>
           <div className="bg-surface border border-line rounded-panel p-6 max-w-md w-full shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-border-subtle pb-4">
               <h3 className="text-lg font-semibold text-ink">Configure {editingProject.name}</h3>
@@ -497,12 +497,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
               </div>
             </form>
           </div>
-        </div>
+        </Dialog>
       )}
 
       {/* Link Repo BYOC Modal */}
       {isLinkModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4">
+        <Dialog onClose={() => setIsLinkModalOpen(false)}>
           <div className="bg-surface border border-line rounded-panel p-6 max-w-md w-full shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-border-subtle pb-4">
               <h3 className="text-lg font-semibold text-ink">Link GitHub BYOC</h3>
@@ -580,7 +580,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
               </form>
             )}
           </div>
-        </div>
+        </Dialog>
       )}
 
       {/* New BYOC Setup Modal */}

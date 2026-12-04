@@ -1,7 +1,12 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { Dialog } from '../ui/primitives';
 
 interface LogConsoleProps {
   buildLogs: string[];
+  live?: boolean;
+  /** Set inside the expanded dialog: taller, no expand button. */
+  expanded?: boolean;
+  onCollapse?: () => void;
 }
 
 interface LogEntry {
@@ -10,7 +15,8 @@ interface LogEntry {
   text: string;
 }
 
-export const LogConsole: React.FC<LogConsoleProps> = ({ buildLogs }) => {
+export const LogConsole: React.FC<LogConsoleProps> = ({ buildLogs, live, expanded, onCollapse }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
   const [search, setSearch] = useState('');
   const [levelFilter, setLevelFilter] = useState<'ALL' | 'INFO' | 'WARN' | 'ERROR' | 'SUCCESS'>('ALL');
   const [autoScroll, setAutoScroll] = useState(true);
@@ -72,12 +78,18 @@ export const LogConsole: React.FC<LogConsoleProps> = ({ buildLogs }) => {
 
   const levels = ['ALL', 'INFO', 'WARN', 'ERROR', 'SUCCESS'] as const;
 
-  return (
-    <div className="bg-canvas border border-line rounded-surface overflow-hidden flex flex-col h-[480px] animate-fadeIn">
+  const consoleEl = (
+    <div className={`bg-canvas border ${live ? 'border-gold/40' : 'border-line'} rounded-surface overflow-hidden flex flex-col ${expanded ? 'h-[75vh] w-full max-w-5xl' : 'h-[480px]'} animate-fadeIn`}>
       {/* Toolbar */}
       <div className="bg-surface px-4 py-3 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0 font-mono text-xs">
         <div className="flex items-center gap-3">
           <span className="text-gold font-bold flex items-center gap-1.5">
+            {live && (
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
+              </span>
+            )}
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
@@ -122,6 +134,13 @@ export const LogConsole: React.FC<LogConsoleProps> = ({ buildLogs }) => {
           <button onClick={handleDownload} className="px-2.5 py-1 bg-surface border border-line text-ink hover:border-gold rounded-pill text-[11px] transition-colors">
             ↓
           </button>
+          <button
+            onClick={() => (expanded ? onCollapse?.() : setIsExpanded(true))}
+            aria-label={expanded ? 'Close expanded logs' : 'Expand logs'}
+            className="px-2.5 py-1 bg-surface border border-line text-ink hover:border-gold rounded-pill text-[11px] transition-colors"
+          >
+            {expanded ? 'Close' : 'Expand'}
+          </button>
         </div>
       </div>
 
@@ -141,5 +160,17 @@ export const LogConsole: React.FC<LogConsoleProps> = ({ buildLogs }) => {
         )}
       </div>
     </div>
+  );
+
+  if (expanded) return consoleEl;
+  return (
+    <>
+      {consoleEl}
+      {isExpanded && (
+        <Dialog onClose={() => setIsExpanded(false)}>
+          <LogConsole buildLogs={buildLogs} live={live} expanded onCollapse={() => setIsExpanded(false)} />
+        </Dialog>
+      )}
+    </>
   );
 };

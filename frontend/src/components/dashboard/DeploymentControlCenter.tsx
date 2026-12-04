@@ -97,7 +97,7 @@ export const DeploymentControlCenter: React.FC<DeploymentControlCenterProps> = (
             buildLogs={buildLogs}
           />
 
-          <LogConsole buildLogs={buildLogs} />
+          <LogConsole buildLogs={buildLogs} live={isDeploying} />
 
           <InfraTimeline buildLogs={buildLogs} isDeploying={isDeploying} />
         </div>

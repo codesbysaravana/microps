@@ -317,6 +317,115 @@ export const Toast: React.FC<ToastProps> = ({ message, type = 'info', onDismiss 
   );
 };
 
+// ── Dialog ────────────────────────────────────
+/** Modal overlay: frosted scrim, Escape and outside-click close, focus moves in and returns, Tab stays inside, page scroll locks. */
+export const Dialog: React.FC<{ onClose: () => void; children: React.ReactNode }> = ({ onClose, children }) => {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const closeRef = React.useRef(onClose);
+  closeRef.current = onClose;
+
+  React.useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null;
+    const root = ref.current;
+    const focusable = () =>
+      Array.from(
+        root?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])') ?? [],
+      );
+    if (root && !root.contains(document.activeElement)) (focusable()[0] ?? root).focus();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        closeRef.current();
+      } else if (e.key === 'Tab') {
+        const items = focusable();
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = overflow;
+      previous?.focus?.();
+    };
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      role="dialog"
+      aria-modal="true"
+      tabIndex={-1}
+      onMouseDown={(e) => { if (e.target === e.currentTarget) closeRef.current(); }}
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/70 backdrop-blur-md p-4 outline-none animate-fadeIn"
+    >
+      {children}
+    </div>
+  );
+};
+
+
+// ── Tile ──────────────────────────────────────
+interface TileProps {
+  label: string;
+  live?: boolean;
+  /** When set, a corner button opens this title's content full size in a Dialog. */
+  expandTitle?: string;
+  expanded?: React.ReactNode;
+  className?: string;
+  children: React.ReactNode;
+}
+
+/** Bento tile: small muted label top-left, optional live dot, optional expand to a dialog. */
+export const Tile: React.FC<TileProps> = ({ label, live, expandTitle, expanded, className = '', children }) => {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <section aria-label={label} className={`relative min-w-0 rounded-2xl border bg-surface/60 ${live ? 'border-gold/40 shadow-[0_0_0_1px_rgba(212,175,55,0.15)]' : 'border-line'} ${className}`}>
+      <div className="flex items-center justify-between gap-3 px-5 pt-4">
+        <div className="flex items-center gap-2 text-[10px] font-eyebrow uppercase tracking-widest text-text-muted">
+          {live && (
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
+            </span>
+          )}
+          {label}
+        </div>
+        {expandTitle && (
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label={`Expand ${label}`}
+            className="grid size-7 place-items-center rounded-lg text-text-muted transition-colors hover:bg-white/5 hover:text-ivory"
+          >
+            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" />
+            </svg>
+          </button>
+        )}
+      </div>
+      <div className="px-5 pb-5 pt-3">{children}</div>
+      {open && (
+        <Dialog onClose={() => setOpen(false)}>
+          <div className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-line bg-surface-elevated shadow-2xl animate-scaleIn">
+            <div className="flex items-center justify-between border-b border-line px-6 py-4">
+              <h3 className="text-base font-semibold text-ink">{expandTitle}</h3>
+              <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="grid size-8 place-items-center rounded-lg text-text-muted hover:bg-white/5 hover:text-ivory">&times;</button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto p-6">{expanded ?? children}</div>
+          </div>
+        </Dialog>
+      )}
+    </section>
+  );
+};
+
+
 // ── ConfirmModal ──────────────────────────────
 interface ConfirmModalProps {
   isOpen: boolean;
@@ -342,7 +451,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4 animate-fadeIn">
+    <Dialog onClose={onCancel}>
       <div className="bg-surface-elevated border border-border-subtle rounded-xl w-full max-w-md shadow-2xl overflow-hidden animate-scaleIn">
         <div className="p-6">
           <h3 className="text-xl font-bold text-ivory mb-2">{title}</h3>
@@ -367,6 +476,6 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
           </button>
         </div>
       </div>
-    </div>
+    </Dialog>
   );
 };

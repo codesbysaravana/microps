@@ -1,3 +1,4 @@
+import { Dialog } from '../ui/primitives';
 import React, { useState, useEffect } from 'react';
 import { apiClient } from '../../lib/api';
 
@@ -145,7 +146,7 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <Dialog onClose={handleClose}>
       <div className="bg-surface border border-line rounded-panel max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
         {/* Header */}
         <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between">
@@ -525,6 +526,6 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
           </div>
         )}
       </div>
-    </div>
+    </Dialog>
   );
 };

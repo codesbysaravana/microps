@@ -1,3 +1,4 @@
+import { Dialog } from '../ui/primitives';
 import React from 'react';
 
 interface DiagnosticModalProps {
@@ -26,7 +27,7 @@ export const DiagnosticModal: React.FC<DiagnosticModalProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-canvas/80 backdrop-blur-sm animate-fadeIn">
+    <Dialog onClose={onClose}>
       <div className="relative w-full max-w-3xl bg-surface-elevated border border-error/50 rounded-panel  overflow-hidden flex flex-col max-h-[85vh]">
         {/* Modal Header */}
         <div className="p-6 bg-error/10 border-b border-error/30 flex items-center justify-between">
@@ -114,6 +115,6 @@ export const DiagnosticModal: React.FC<DiagnosticModalProps> = ({
           </button>
         </div>
       </div>
-    </div>
+    </Dialog>
   );
 };

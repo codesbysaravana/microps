@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Card, StatCard, Toast, PageHeader } from '../ui/primitives';
+import { StatCard, Toast, PageHeader, Tile } from '../ui/primitives';
 import { dashboardService, type DashboardOverviewData } from '../../services/dashboardService';
 
 export interface OverviewSectionProps {
@@ -92,15 +92,8 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({ onNewDeploy })
       {/* Active Workloads & AI Insights Grid */}
       <div className="grid grid-cols-1 gap-6">
         {/* Active Workloads List (2 Cols) */}
-        <Card className="flex flex-col justify-between">
+        <Tile label="Recent projects" className="flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-4 mb-4 border-b border-border-subtle">
-              <div>
-                <h3 className="font-headline-md text-base text-ivory font-semibold">Recent projects</h3>
-                <p className="text-xs text-text-secondary font-mono">Your five most recent projects</p>
-              </div>
-            </div>
-
             <div className="space-y-4">
               {overviewData && overviewData.recentProjects.length > 0 ? (
                 overviewData.recentProjects.map((proj) => (
@@ -131,7 +124,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({ onNewDeploy })
               )}
             </div>
           </div>
-        </Card>
+        </Tile>
 
       </div>
     </div>
