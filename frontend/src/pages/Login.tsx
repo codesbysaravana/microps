@@ -6,7 +6,7 @@ import { LoginFormCard } from '../components/auth/LoginFormCard';
 
 export const Login: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#050505] text-[#F5F5F0] flex flex-col justify-center items-center py-10 px-4 sm:px-6 relative overflow-x-hidden selection:bg-[#D4AF37] selection:text-[#050505] font-body-md">
+    <div className="min-h-screen bg-black text-[#F5F5F0] flex flex-col justify-center items-center py-10 px-4 sm:px-6 relative overflow-x-hidden selection:bg-gold selection:text-black font-body-md">
       {/* Background Atmosphere & Telemetry HUD */}
       <LoginAtmosphere />
 
@@ -22,7 +22,7 @@ export const Login: React.FC = () => {
         <div className="mt-8 flex flex-col items-center gap-3 select-none">
           <p className="font-body-md text-sm sm:text-base text-neutral-400">
             New to the platform?{' '}
-            <Link to="/signup" className="text-[#D4AF37] font-bold hover:underline ml-1 font-mono">
+            <Link to="/signup" className="text-gold hover:underline ml-1 font-mono">
               Sign up
             </Link>
           </p>
