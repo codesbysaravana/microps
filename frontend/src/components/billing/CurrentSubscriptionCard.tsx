@@ -7,50 +7,50 @@ interface CurrentSubscriptionCardProps {
   onManagePortalClick?: () => void;
 }
 
+const Meter: React.FC<{ label: string; used: number; limit: number; pct: number; unit: string }> = ({ label, used, limit, pct, unit }) => (
+  <div className="space-y-2">
+    <div className="flex justify-between text-sm text-text-secondary">
+      <span>{label}</span>
+      <span className="text-ink font-mono text-xs">{used} / {limit} {unit}</span>
+    </div>
+    <div className="w-full h-1.5 bg-canvas rounded-full overflow-hidden border border-line">
+      <div className="h-full bg-gold transition-all duration-500" style={{ width: `${Math.min(100, pct)}%` }}></div>
+    </div>
+  </div>
+);
+
 export const CurrentSubscriptionCard: React.FC<CurrentSubscriptionCardProps> = ({ overview, onUpgradeClick, onManagePortalClick }) => {
-  const planName = overview?.plan?.name || 'Hobby Explorer';
-  const planTier = overview?.plan?.tier || 'FREE';
-  const buildMinsMetric = overview?.usage?.find(u => u.metricKey === 'build_minutes');
-  const egressGbMetric = overview?.usage?.find(u => u.metricKey === 'egress_gb');
-
-  const buildUsed = buildMinsMetric ? buildMinsMetric.used : 42;
-  const buildLimit = buildMinsMetric ? buildMinsMetric.limit : 100;
-  const buildPct = buildMinsMetric ? buildMinsMetric.percentage : 42;
-
-  const egressUsed = egressGbMetric ? egressGbMetric.used : 18.4;
-  const egressLimit = egressGbMetric ? egressGbMetric.limit : 50;
-  const egressPct = egressGbMetric ? egressGbMetric.percentage : 36.8;
+  const planName = overview?.plan?.name;
+  const planTier = overview?.plan?.tier;
+  const buildMetric = overview?.usage?.find((u) => u.metricKey === 'build_minutes');
+  const egressMetric = overview?.usage?.find((u) => u.metricKey === 'egress_gb');
 
   return (
-    <div className="mb-12 bg-[#131313] border border-[#2A2A2A] rounded-lg p-6 sm:p-8 relative overflow-hidden shadow-xl">
-      {/* Subtle ambient highlight */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#D4AF37]/[0.03] rounded-full blur-3xl pointer-events-none"></div>
-
-      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+    <div className="mb-10 bg-surface border border-line rounded-surface p-6 sm:p-8">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-2">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs uppercase tracking-widest text-neutral-400 font-bold">
-              Current Subscription Status
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-bold uppercase tracking-wider bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse"></span>
-              ACTIVE TIER ({planTier})
-            </span>
+            <span className="font-eyebrow text-[10px] uppercase tracking-widest text-text-muted">Current plan</span>
+            {planTier && (
+              <span className="px-2.5 py-0.5 rounded-pill text-[10px] font-eyebrow uppercase tracking-wider text-gold border border-line">
+                {planTier}
+              </span>
+            )}
           </div>
-          <h2 className="font-headline-md text-2xl sm:text-3xl font-semibold text-[#F5F5F0]">
-            {planName} <span className="text-sm font-mono text-neutral-500 font-normal ml-2">({overview?.organization?.name || 'Personal Organization'})</span>
+          <h2 className="text-2xl sm:text-3xl font-semibold text-ink">
+            {planName || 'No plan data'}
+            {overview?.organization?.name && (
+              <span className="text-sm font-mono text-text-muted font-normal ml-3">({overview.organization.name})</span>
+            )}
           </h2>
-          <p className="font-body-md text-xs sm:text-sm text-neutral-400">
-            Billing Cycle: Monthly • Renewal Date: August 1, 2026 • Payment Method: {planTier === 'FREE' ? 'None Required' : 'Verified Stripe Billing'}
-          </p>
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-          {planTier !== 'FREE' && onManagePortalClick && (
+          {planTier && planTier !== 'FREE' && onManagePortalClick && (
             <button
               type="button"
               onClick={onManagePortalClick}
-              className="px-5 py-2.5 bg-[#2A2A2A] hover:bg-[#383838] text-[#F5F5F0] border border-[#3A3A3A] font-mono text-xs font-bold uppercase tracking-wider rounded transition-all active:scale-[0.99]"
+              className="px-5 py-2.5 bg-surface hover:bg-surface-elevated text-ink border border-line hover:border-line-strong text-sm font-medium rounded-pill transition-all"
             >
               Stripe Customer Portal
             </button>
@@ -58,34 +58,24 @@ export const CurrentSubscriptionCard: React.FC<CurrentSubscriptionCardProps> = (
           <button
             type="button"
             onClick={onUpgradeClick}
-            className="px-5 py-2.5 bg-[#D4AF37] hover:bg-[#e2bd44] text-[#131313] font-mono text-xs font-bold uppercase tracking-wider rounded transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)] active:scale-[0.99]"
+            className="px-5 py-2.5 bg-ink hover:bg-ink/90 text-canvas text-sm font-medium rounded-pill transition-all"
           >
-            Upgrade Tier
+            See plans
           </button>
         </div>
       </div>
 
-      {/* Usage Telemetry Bar */}
-      <div className="mt-6 pt-6 border-t border-[#2A2A2A] grid grid-cols-1 sm:grid-cols-2 gap-6 font-mono text-xs">
-        <div className="space-y-2">
-          <div className="flex justify-between text-neutral-300">
-            <span>Build Minutes Used</span>
-            <span className="text-[#D4AF37] font-bold">{buildUsed} / {buildLimit} min</span>
-          </div>
-          <div className="w-full h-1.5 bg-[#1C1B1B] rounded-full overflow-hidden border border-[#2A2A2A]">
-            <div className="h-full bg-[#D4AF37] transition-all duration-500" style={{ width: `${Math.min(100, buildPct)}%` }}></div>
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <div className="flex justify-between text-neutral-300">
-            <span>Egress Bandwidth</span>
-            <span className="text-[#D4AF37] font-bold">{egressUsed} / {egressLimit} GB</span>
-          </div>
-          <div className="w-full h-1.5 bg-[#1C1B1B] rounded-full overflow-hidden border border-[#2A2A2A]">
-            <div className="h-full bg-[#D4AF37] transition-all duration-500" style={{ width: `${Math.min(100, egressPct)}%` }}></div>
-          </div>
-        </div>
+      <div className="mt-6 pt-6 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {buildMetric ? (
+          <Meter label="Build minutes used" used={buildMetric.used} limit={buildMetric.limit} pct={buildMetric.percentage} unit="min" />
+        ) : (
+          <p className="text-sm text-text-muted">No build usage recorded.</p>
+        )}
+        {egressMetric ? (
+          <Meter label="Egress bandwidth" used={egressMetric.used} limit={egressMetric.limit} pct={egressMetric.percentage} unit="GB" />
+        ) : (
+          <p className="text-sm text-text-muted">No bandwidth usage recorded.</p>
+        )}
       </div>
     </div>
   );

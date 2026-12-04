@@ -68,7 +68,7 @@ export const BillingSection: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 animate-fadeIn selection:bg-gold selection:text-obsidian relative">
+    <div className="w-full max-w-6xl mx-auto px-0 py-2 animate-fadeIn selection:bg-gold selection:text-obsidian relative">
       {toastMessage && (
         <Toast message={toastMessage} type="info" onDismiss={() => setToastMessage(null)} />
       )}
@@ -79,10 +79,10 @@ export const BillingSection: React.FC = () => {
       {/* Authenticated Dashboard Context Card */}
       <CurrentSubscriptionCard overview={overview} onUpgradeClick={handleScrollToPro} onManagePortalClick={handleManagePortal} />
 
-      {/* Visual Source of Truth 3-Tier Grid with Interactive Telemetry Sliders */}
+      {/* Plans */}
       <PricingPlansGrid onSelectTier={handleSelectTier} />
 
-      {/* Payment Instruments & Audit Ledger Table */}
+      {/* Invoices */}
       <BillingHistoryInvoices invoices={overview?.invoices} />
     </div>
   );

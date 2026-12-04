@@ -146,7 +146,7 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-obsidian border border-white/10 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
+      <div className="bg-surface border border-line rounded-panel max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
         {/* Header */}
         <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between">
           <div>
@@ -185,7 +185,7 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
                     </span>
                   </div>
                   {idx < 3 && (
-                    <div className={`flex-1 h-0.5 mx-2 ${isCompleted ? 'bg-gold' : 'bg-white/10'}`} />
+                    <div className={`flex-1 h-0.5 mx-2 ${isCompleted ? 'bg-gold' : 'bg-line'}`} />
                   )}
                 </React.Fragment>
               );
@@ -196,7 +196,7 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
         {/* Content */}
         <div className="p-6 overflow-y-auto max-h-[calc(90vh-200px)]">
           {error && (
-            <div className="mb-4 p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm">
+            <div className="mb-4 p-4 bg-red-500/10 border border-red-500/30 rounded-control text-red-400 text-sm">
               {error}
             </div>
           )}
@@ -218,7 +218,7 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
                     <button
                       key={project.id}
                       onClick={() => handleProjectSelect(project)}
-                      className="w-full p-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-gold/50 rounded-lg text-left transition-all group"
+                      className="w-full p-4 bg-white/5 hover:bg-line border border-white/10 hover:border-gold/50 rounded-control text-left transition-all group"
                     >
                       <div className="flex items-center justify-between">
                         <div>
@@ -266,7 +266,7 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
                     <button
                       key={repo.id}
                       onClick={() => handleRepoSelect(repo)}
-                      className="w-full p-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-gold/50 rounded-lg text-left transition-all group"
+                      className="w-full p-4 bg-white/5 hover:bg-line border border-white/10 hover:border-gold/50 rounded-control text-left transition-all group"
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex-1">
@@ -275,7 +275,7 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
                               {repo.full_name}
                             </p>
                             {repo.private && (
-                              <span className="px-2 py-0.5 bg-white/10 text-xs text-ivory/60 rounded">Private</span>
+                              <span className="px-2 py-0.5 bg-line text-xs text-ivory/60 rounded">Private</span>
                             )}
                           </div>
                           {repo.description && (
@@ -303,7 +303,7 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
 
               <div className="space-y-6">
                 {/* Instructions */}
-                <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4">
+                <div className="bg-blue-500/10 border border-blue-500/30 rounded-control p-4">
                   <h4 className="font-medium text-blue-400 mb-2">Setup Instructions</h4>
                   <ol className="text-sm text-ivory/80 space-y-2 list-decimal list-inside">
                     <li>Create an IAM OIDC provider in your AWS account</li>
@@ -331,7 +331,7 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
                     value={awsRoleArn}
                     onChange={(e) => setAwsRoleArn(e.target.value)}
                     placeholder="arn:aws:iam::123456789012:role/github-actions-role"
-                    className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold/50 transition-colors font-mono text-sm"
+                    className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-control text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold/50 transition-colors font-mono text-sm"
                   />
                   <p className="text-xs text-ivory/40 mt-1">
                     Example: arn:aws:iam::123456789012:role/github-actions-role
@@ -340,7 +340,7 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
 
                 {/* Validation Status */}
                 {validationStatus !== 'idle' && (
-                  <div className={`p-4 rounded-lg border ${
+                  <div className={`p-4 rounded-control border ${
                     validationStatus === 'success' ? 'bg-green-500/10 border-green-500/30' :
                     validationStatus === 'error' ? 'bg-red-500/10 border-red-500/30' :
                     'bg-blue-500/10 border-blue-500/30'
@@ -375,7 +375,7 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
                 <button
                   onClick={validateCredentials}
                   disabled={validationStatus === 'validating' || !awsRoleArn.trim()}
-                  className="w-full py-3 bg-gold hover:bg-gold/90 disabled:bg-white/10 disabled:text-ivory/40 text-obsidian font-medium rounded-lg transition-colors"
+                  className="w-full py-3 bg-ink hover:bg-ink/90 disabled:bg-line disabled:text-ivory/40 text-canvas font-medium rounded-pill transition-colors"
                 >
                   {validationStatus === 'validating' ? 'Validating...' : 'Validate & Continue'}
                 </button>
@@ -392,7 +392,7 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
               </p>
 
               <div className="space-y-4 mb-6">
-                <div className="bg-white/5 border border-white/10 rounded-lg p-4">
+                <div className="bg-white/5 border border-line rounded-control p-4">
                   <h4 className="font-medium text-ivory mb-2">What will be installed:</h4>
                   <ul className="text-sm text-ivory/70 space-y-2">
                     <li className="flex items-start gap-2">
@@ -416,7 +416,7 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
                   </ul>
                 </div>
 
-                <div className="bg-white/5 border border-white/10 rounded-lg p-4">
+                <div className="bg-white/5 border border-line rounded-control p-4">
                   <h4 className="font-medium text-ivory mb-2">Selected Configuration:</h4>
                   <dl className="text-sm space-y-2">
                     <div className="flex justify-between">
@@ -438,11 +438,11 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
               <button
                 onClick={installWorkflow}
                 disabled={installing}
-                className="w-full py-3 bg-gold hover:bg-gold/90 disabled:bg-white/10 disabled:text-ivory/40 text-obsidian font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
+                className="w-full py-3 bg-ink hover:bg-ink/90 disabled:bg-line disabled:text-ivory/40 text-canvas font-medium rounded-pill transition-colors flex items-center justify-center gap-2"
               >
                 {installing ? (
                   <>
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-obsidian"></div>
+                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-canvas"></div>
                     Installing Workflow...
                   </>
                 ) : (
@@ -464,7 +464,7 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
               <p className="text-ivory/60 mb-6">
                 Your repository is now configured for zero-trust BYOC deployments.
               </p>
-              <div className="bg-white/5 border border-white/10 rounded-lg p-4 text-left mb-6">
+              <div className="bg-white/5 border border-line rounded-control p-4 text-left mb-6">
                 <h4 className="font-medium text-ivory mb-2">Next Steps:</h4>
                 <ol className="text-sm text-ivory/70 space-y-2 list-decimal list-inside">
                   <li>Push code to <code className="text-gold">{selectedRepo?.full_name}</code></li>
@@ -498,7 +498,7 @@ export const BYOCSetupModal: React.FC<BYOCSetupModalProps> = ({ isOpen, onClose,
               <p className="text-ivory/60 mb-6">{error}</p>
               <button
                 onClick={() => setStep('install')}
-                className="px-6 py-2 bg-gold hover:bg-gold/90 text-obsidian font-medium rounded-lg transition-colors"
+                className="px-6 py-2 bg-ink hover:bg-ink/90 text-canvas font-medium rounded-pill transition-colors"
               >
                 Try Again
               </button>

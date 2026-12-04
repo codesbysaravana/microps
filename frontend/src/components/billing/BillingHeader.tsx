@@ -2,12 +2,10 @@ import React from 'react';
 
 export const BillingHeader: React.FC = () => {
   return (
-    <div className="mb-12 max-w-3xl mx-auto text-center select-none shrink-0">
-      <h1 className="font-headline-lg text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F5F5F0] mb-3 sm:mb-4 tracking-tight">
-        Transparent scaling for elite engineering.
-      </h1>
-      <p className="font-body-md text-xs sm:text-sm lg:text-base text-neutral-400 leading-relaxed max-w-2xl mx-auto">
-        Pay only for what you compute. No hidden fees, no opaque bandwidth charges. Invisible complexity meets transparent billing.
+    <div className="mb-10 flex flex-col gap-2 border-b border-line pb-6 select-none">
+      <h1 className="text-3xl sm:text-4xl font-semibold text-ink tracking-tight">Billing</h1>
+      <p className="text-sm text-text-secondary max-w-2xl">
+        Your plan and recorded usage. Paid plans and limits are set up in the database, but payments are not switched on yet and limits are not enforced.
       </p>
     </div>
   );

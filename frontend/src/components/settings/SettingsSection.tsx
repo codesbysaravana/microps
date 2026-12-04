@@ -5,12 +5,12 @@ import { authService } from '../../services/authService';
 
 export const SettingsSection: React.FC = () => {
   const { user, token, updateUser } = useAuthStore();
-  const [name, setName] = useState(user?.name || 'Enterprise Operator');
-  const [email] = useState(user?.email || 'admin@microps.in');
+  const [name, setName] = useState(user?.name || '');
+  const [email] = useState(user?.email || '');
   const [saving, setSaving] = useState(false);
   const [toastMessage, setToastMessage] = useState<{ msg: string; type: 'info' | 'success' | 'error' } | null>(null);
 
-  const activeToken = token || 'jwt_session_token_active';
+  const activeToken = token || '';
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,20 +37,20 @@ export const SettingsSection: React.FC = () => {
         <Toast message={toastMessage.msg} type={toastMessage.type} onDismiss={() => setToastMessage(null)} />
       )}
 
-      <div className="pb-4 border-b border-border-subtle">
-        <h1 className="text-xl font-headline-md font-semibold text-ivory tracking-tight">
-          Organization & Account Settings
+      <div className="pb-4 border-b border-line">
+        <h1 className="text-2xl font-semibold text-ink tracking-tight">
+          Settings
         </h1>
         <p className="text-xs text-text-secondary font-mono mt-0.5">
-          Manage operator identity, JWT session credentials, and security policies.
+          Your profile and session token.
         </p>
       </div>
 
       <div className="space-y-6">
         {/* Profile Card */}
         <Card>
-          <h3 className="font-headline-md text-base text-ivory font-semibold mb-1">Operator Identity</h3>
-          <p className="text-xs text-text-secondary font-mono mb-6">Personal details and authenticated role</p>
+          <h3 className="text-base text-ink font-semibold mb-1">Profile</h3>
+          <p className="text-xs text-text-secondary font-mono mb-6">Your name and email</p>
 
           <form onSubmit={handleSaveProfile} className="space-y-4 max-w-lg">
             <FormField label="Full Name">
@@ -61,15 +61,11 @@ export const SettingsSection: React.FC = () => {
               <Input type="email" value={email} disabled />
             </FormField>
 
-            <FormField label="Assigned Role">
-              <Input value="Root Operator (Full AWS ECS Fargate & Vault Access)" disabled />
-            </FormField>
-
             <div className="pt-2">
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2.5 bg-gold hover:bg-gold-hover disabled:opacity-50 text-obsidian font-mono text-xs font-bold uppercase tracking-wider rounded-lg transition-all"
+                className="px-6 py-2.5 bg-ink hover:bg-ink/90 disabled:opacity-50 text-canvas text-sm font-medium rounded-pill transition-all"
               >
                 {saving ? 'Saving...' : 'Save Profile'}
               </button>
@@ -79,48 +75,26 @@ export const SettingsSection: React.FC = () => {
 
         {/* API Tokens Card */}
         <Card>
-          <h3 className="font-headline-md text-base text-ivory font-semibold mb-1">Session JWT Token</h3>
-          <p className="text-xs text-text-secondary font-mono mb-6">Use bearer token for CLI or API communication</p>
+          <h3 className="text-base text-ink font-semibold mb-1">Session token</h3>
+          <p className="text-xs text-text-secondary font-mono mb-6">Your current sign-in token. Treat it like a password.</p>
 
           <div className="flex flex-col sm:flex-row gap-3 max-w-xl">
             <input
               type="password"
               value={activeToken}
               readOnly
-              className="flex-1 bg-obsidian border border-border-subtle rounded-lg px-4 py-2.5 text-ivory font-mono text-sm select-all"
+              className="flex-1 bg-canvas border border-line rounded-control px-4 py-2.5 text-ink font-mono text-sm select-all"
             />
             <button
               onClick={handleCopyKey}
-              className="px-5 py-2.5 bg-surface-elevated border border-border-subtle hover:border-gold text-ivory font-mono text-xs rounded-lg transition-colors shrink-0"
+              disabled={!activeToken}
+              className="px-5 py-2.5 bg-surface-elevated border border-line hover:border-gold text-ink text-sm rounded-pill transition-colors shrink-0"
             >
               Copy Token
             </button>
           </div>
         </Card>
 
-        {/* Security / Audit Card */}
-        <Card>
-          <h3 className="font-headline-md text-base text-ivory font-semibold mb-1">Security & Telemetry Policy</h3>
-          <p className="text-xs text-text-secondary font-mono mb-4">Real-time session and telemetry verification</p>
-
-          <div className="space-y-3 font-mono text-xs">
-            <div className="flex items-center justify-between p-3 bg-surface-elevated rounded-lg border border-border-subtle">
-              <div>
-                <span className="text-ivory font-semibold block">JWT Bearer Authentication</span>
-                <span className="text-[11px] text-text-muted">Enforced 24h session expiration & bcrypt password hashing</span>
-              </div>
-              <span className="px-2.5 py-1 bg-success/10 text-success rounded font-bold">ENABLED</span>
-            </div>
-
-            <div className="flex items-center justify-between p-3 bg-surface-elevated rounded-lg border border-border-subtle">
-              <div>
-                <span className="text-ivory font-semibold block">Build Telemetry & Event Stream</span>
-                <span className="text-[11px] text-text-muted">Live SSE container logs recorded in PostgreSQL</span>
-              </div>
-              <span className="px-2.5 py-1 bg-success/10 text-success rounded font-bold">ACTIVE</span>
-            </div>
-          </div>
-        </Card>
       </div>
     </div>
   );
