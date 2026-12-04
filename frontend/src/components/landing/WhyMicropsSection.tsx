@@ -3,17 +3,17 @@ import sprawlArt from '../../assets/why-sprawl.svg';
 import orderedArt from '../../assets/why-ordered.svg';
 
 const legacy = [
-  'Hours wasted writing boilerplate AWS IAM roles and VPC configurations',
-  'Unexpected cloud egress spikes and opaque bandwidth penalties',
-  'Manual failover runs requiring late-night engineering interventions',
-  'Fragmented logs split across 10 disjointed monitoring dashboards',
+  'Writing IAM roles, VPCs and pipeline files before the first deploy',
+  'Guessing what a container size will cost before you run it',
+  'Digging through raw logs by hand when a build fails',
+  'Build and deploy output spread across several tools',
 ];
 
 const microps = [
-  'Sub-second deployment verification directly from `microps deploy`',
-  'Transparent pay-for-compute billing with zero hidden networking fees',
-  'Autonomous multi-region failover and self-healing cluster orchestration',
-  'Unified real-time telemetry mesh with AI anomaly detection',
+  'Deploy from the terminal with `microps deploy`',
+  'Size and cost estimate shown before anything is built',
+  'Idle apps scale to zero after 15 minutes',
+  'Live build logs, with rule-based and AI failure diagnosis',
 ];
 
 const Banner: React.FC<{ src: string; alt: string; dim?: boolean }> = ({ src, alt, dim }) => (
@@ -38,11 +38,11 @@ export const WhyMicropsSection: React.FC = () => {
             Why MicrOps
           </span>
           <h2 className="font-headline-md text-4xl sm:text-5xl font-semibold leading-[1.1] text-[#F5F5F0]">
-            Why elite teams migrate to MicrOps.
+            Why use MicrOps.
           </h2>
         </div>
         <p className="lg:col-span-2 font-body-md text-base text-neutral-400 leading-relaxed">
-          Replace brittle Terraform spaghetti and manual bash patching with automated infrastructure intelligence.
+          Skip the manual setup. Paste a repo and MicrOps builds it and runs it on AWS.
         </p>
       </div>
 
@@ -52,10 +52,10 @@ export const WhyMicropsSection: React.FC = () => {
           <Banner src={sprawlArt} alt="Scattered, mismatched containers tangled by crossing dotted lines" dim />
           <div className="p-8 sm:p-10 pt-2">
             <div className="font-mono text-[11px] uppercase tracking-widest text-neutral-500 font-bold mb-5">
-              Legacy Infrastructure Sprawl
+              The manual way
             </div>
             <h3 className="font-body-md text-2xl text-neutral-300 mb-6">
-              Manual provisioning &amp; unmanaged state drift
+              Doing it by hand
             </h3>
             <ul className="space-y-4 font-mono text-xs text-neutral-500">
               {legacy.map((t) => (
@@ -74,10 +74,10 @@ export const WhyMicropsSection: React.FC = () => {
           <div className="p-8 sm:p-10 pt-2">
             <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-gold font-bold mb-5">
               <span className="w-2 h-2 rounded-full bg-gold shadow-[0_0_8px_#D4AF37]" />
-              The MicrOps Operating System
+              The MicrOps way
             </div>
             <h3 className="font-body-md text-2xl text-[#F5F5F0] mb-6">
-              Surgical automation &amp; autonomous scaling
+              With MicrOps
             </h3>
             <ul className="space-y-4 font-mono text-xs text-neutral-200">
               {microps.map((t) => (
