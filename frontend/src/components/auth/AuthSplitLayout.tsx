@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { PipelineRunCard } from '../landing/PipelineRunCard';
+import heroArt from '../../assets/auth-hero.svg';
 
 interface Props {
   title: string;
@@ -14,15 +14,18 @@ export const AuthSplitLayout: React.FC<Props> = ({ title, subtitle, blurb, child
   <div className="min-h-screen bg-black text-ivory grid grid-cols-1 lg:grid-cols-2 selection:bg-gold selection:text-black font-body-md">
     <aside className="hidden lg:flex flex-col justify-center px-14 xl:px-20 border-r border-white/10 relative overflow-hidden">
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-radial from-gold/[0.05] to-transparent rounded-full blur-3xl pointer-events-none"></div>
-      <div className="relative z-10 max-w-lg mx-auto w-full">
-        <h2 className="font-headline-lg text-3xl xl:text-4xl font-semibold leading-tight">
+      <div className="relative z-10 max-w-lg mx-auto w-full text-center">
+        <img
+          src={heroArt}
+          alt="Containers stacked under a cloud, with a dotted line rising between them"
+          className="w-full max-w-md mx-auto select-none"
+          draggable={false}
+        />
+        <h2 className="mt-6 font-headline-lg text-3xl xl:text-4xl font-semibold leading-tight">
           {title}
           <span className="block text-neutral-500 italic font-normal">{subtitle}</span>
         </h2>
         <p className="mt-4 text-neutral-400">{blurb}</p>
-        <div className="-mt-10">
-          <PipelineRunCard />
-        </div>
       </div>
     </aside>
 
