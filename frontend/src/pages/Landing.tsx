@@ -10,6 +10,7 @@ import { AiIntegrationsSection } from '../components/landing/AiIntegrationsSecti
 import { EnterpriseLogosSection } from '../components/landing/EnterpriseLogosSection';
 import { LandingPricingSection } from '../components/landing/LandingPricingSection';
 import { LandingFaqSection } from '../components/landing/LandingFaqSection';
+import { StorySection } from '../components/landing/StorySection';
 import { LandingFooter } from '../components/landing/LandingFooter';
 
 export const Landing: React.FC = () => {
@@ -23,6 +24,8 @@ export const Landing: React.FC = () => {
 
       {/* Signature Golden Cloud Animation & Topology */}
       <VisualInfrastructure />
+
+      <StorySection />
 
       {/* Architectural Platform Overview */}
       <PlatformOverviewSection />
