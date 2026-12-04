@@ -150,13 +150,13 @@ export const Dashboard: React.FC = () => {
   };
 
   return (
-    <div data-theme="dark" data-force-dark className="min-h-screen bg-canvas text-ink selection:bg-gold selection:text-obsidian font-sans flex">
+    <div data-theme="dark" data-force-dark className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#0b0b0b] text-ink selection:bg-gold selection:text-obsidian font-sans flex lg:py-2 lg:pr-2">
       {toastMessage && (
         <Toast message={toastMessage} type="info" onDismiss={() => setToastMessage(null)} />
       )}
 
       {/* Fixed Left Sidebar */}
-      <aside className="w-64 bg-canvas border-r border-line fixed inset-y-0 left-0 z-50 hidden lg:flex flex-col justify-between p-6 select-none">
+      <aside className="w-64 bg-[#0b0b0b] fixed inset-y-0 left-0 z-50 hidden lg:flex flex-col justify-between p-6 select-none">
         <div>
           {/* Logo Brand */}
           <div
@@ -253,7 +253,7 @@ export const Dashboard: React.FC = () => {
       </aside>
 
       {/* Main Container Shell */}
-      <div className="lg:ml-64 flex-1 min-w-0 flex flex-col min-h-screen">
+      <div className="lg:ml-64 flex-1 min-w-0 flex flex-col min-h-screen lg:min-h-0 bg-canvas lg:rounded-2xl lg:border lg:border-line lg:overflow-hidden">
         {/* Top Navbar */}
         <header className="h-16 bg-canvas border-b border-line px-4 sm:px-8 flex items-center justify-between gap-3 sticky top-0 z-40 select-none">
           {/* Interactive Search Box */}
@@ -320,7 +320,7 @@ export const Dashboard: React.FC = () => {
         </nav>
 
         {/* Main Content Area */}
-        <main className="flex-1 bg-canvas p-6 sm:p-8 text-ink overflow-y-auto">
+        <main className="flex-1 min-h-0 bg-canvas p-6 sm:p-8 text-ink overflow-y-auto overscroll-contain">
           {activeTab === 'overview' && (
             <OverviewSection onNewDeploy={() => setActiveTab('deploy')} />
           )}
