@@ -23,7 +23,7 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* Ambient Glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-purple-900/[0.04] rounded-full blur-[90px] pointer-events-none z-0"></div>
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-gold/[0.04] rounded-full blur-[90px] pointer-events-none z-0"></div>
 
       {/* Hero Content Wrapper */}
       <div className="relative z-10 max-w-6xl mx-auto flex flex-col items-center justify-center">
@@ -44,7 +44,7 @@ export const HeroSection: React.FC = () => {
 
         {/* Subtitle Storytelling */}
         <p className="font-body-md text-base sm:text-lg lg:text-xl text-neutral-400 max-w-xl leading-relaxed mb-10 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-150">
-          Build, test and deploy to your own AWS account, with live logs and no pipeline config to write.
+          Paste a Git repo and MicrOps builds it and runs it on AWS, with live logs and no pipeline config to write.
         </p>
 
         {/* CTAs */}
@@ -69,9 +69,9 @@ export const HeroSection: React.FC = () => {
         {/* Stats row */}
         <div className="mt-16 pt-8 border-t border-white/10 w-full grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-0 sm:divide-x divide-white/10">
           {[
-            ['Your AWS', 'Deploys into your own account'],
+            ['AWS Fargate', 'Your app runs as a container'],
             ['Live logs', 'Build output streamed as it runs'],
-            ['Open source', 'Read the code, run it yourself'],
+            ['Public code', 'Read the source on GitHub'],
           ].map(([title, caption]) => (
             <div key={title} className="px-6">
               <div className="font-headline-md text-2xl text-[#F5F5F0]">{title}</div>

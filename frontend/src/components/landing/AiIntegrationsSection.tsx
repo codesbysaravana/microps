@@ -72,7 +72,7 @@ export const AiIntegrationsSection: React.FC = () => {
       </div>
 
       <div className="mt-20 space-y-8 text-center">
-        <h3 className="font-body-md text-xl sm:text-2xl text-neutral-300">Works with GitHub and your AWS account</h3>
+        <h3 className="font-body-md text-xl sm:text-2xl text-neutral-300">Works with GitHub and AWS</h3>
         <div className="rounded-3xl border border-white/10 bg-[#0A0A0A] overflow-hidden grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-white/10">
           {providers.map((p) => (
             <div key={p.tag} className="p-8 flex flex-col items-center gap-2 font-mono text-xs text-neutral-400 hover:bg-white/[0.02] transition-colors">

@@ -45,7 +45,7 @@ export const SignupForm: React.FC = () => {
             Create your account
           </h1>
           <p className="font-body-md text-sm sm:text-base text-neutral-400">
-            Deploy to your own AWS account, with live build logs.
+            Deploy to AWS, with live build logs.
           </p>
         </div>
 

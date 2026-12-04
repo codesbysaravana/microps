@@ -14,7 +14,7 @@ const steps: { name: string; time: string; status: Status }[] = [
 const logs = [
   ['12:04:09', 'Image tagged 4f8a2c and pushed to ECR'],
   ['12:04:11', 'Registering task definition, revision 7'],
-  ['12:04:14', 'Starting 2 tasks in your AWS account'],
+  ['12:04:14', 'Starting 2 tasks on ECS Fargate'],
   ['12:04:21', 'Waiting for health check on /healthz'],
 ];
 

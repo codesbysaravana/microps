@@ -6,7 +6,7 @@ import { LoginFormCard } from '../components/auth/LoginFormCard';
 export const Login: React.FC = () => {
   return (
     <AuthSplitLayout
-      title="Ship to your own AWS,"
+      title="Ship to AWS,"
       subtitle="without the pipeline config."
       blurb="Connect a repo, watch it build, and see it go live."
     >

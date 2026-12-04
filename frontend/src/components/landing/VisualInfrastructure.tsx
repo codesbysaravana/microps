@@ -14,7 +14,7 @@ export const VisualInfrastructure: React.FC = () => {
           Visual Infrastructure
         </h2>
         <p className="font-body-md text-base text-neutral-400 max-w-xl">
-          How a push reaches your AWS account. Illustrative diagram, not live data.
+          How a push reaches AWS. Illustrative diagram, not live data.
         </p>
       </div>
 

@@ -25,8 +25,8 @@ const steps = [
     badge: 'Passed',
   },
   {
-    title: 'Deploy to your AWS.',
-    text: 'The image runs on ECS Fargate inside your own AWS account. You can see the deploy steps and health checks live.',
+    title: 'Deploy to AWS.',
+    text: 'The image runs on ECS Fargate. Use Bring Your Own Cloud to run it in your own AWS account. You can see the deploy steps and health checks live.',
     lines: [
       ['cluster', 'storefront-prod'],
       ['tasks', '2 running, 0 pending'],

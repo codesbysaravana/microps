@@ -24,7 +24,7 @@ export const VisualPipelineSection: React.FC = () => {
             From Git push to global edge in seconds.
           </h2>
           <p className="font-body-md text-sm sm:text-base text-neutral-400 leading-relaxed">
-            Connect a repo and every push is built into a container image, pushed to your registry and deployed to your own AWS account, with the logs streaming live.
+            Connect a repo and every push is built into a container image, pushed to your registry and deployed to ECS Fargate on AWS (in your own account with Bring Your Own Cloud), with the logs streaming live.
           </p>
         </div>
 

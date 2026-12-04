@@ -7,7 +7,7 @@ export const Signup: React.FC = () => {
     <AuthSplitLayout
       title="Connect a repo, ship to AWS,"
       subtitle="and watch every step."
-      blurb="Create an account to deploy into your own AWS account with live build logs."
+      blurb="Create an account to deploy to AWS with live build logs."
     >
       <SignupForm />
     </AuthSplitLayout>
