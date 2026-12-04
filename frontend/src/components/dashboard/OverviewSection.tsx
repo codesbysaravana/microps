@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Card, StatCard, Toast } from '../ui/primitives';
+import { Card, StatCard, Toast, PageHeader } from '../ui/primitives';
 import { dashboardService, type DashboardOverviewData } from '../../services/dashboardService';
 
 export interface OverviewSectionProps {
@@ -37,25 +37,18 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({ onNewDeploy })
         <Toast message={toastMessage} type="info" onDismiss={() => setToastMessage(null)} />
       )}
 
-      {/* Top Header Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border-subtle">
-        <div>
-          <h1 className="text-xl font-headline-md font-semibold text-ivory tracking-tight">
-            Overview
-          </h1>
-          <p className="text-xs text-text-secondary font-mono mt-0.5">
-            Your projects and recorded usage.
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
+      <PageHeader
+        title="Overview"
+        description="Your projects and recorded usage."
+        actions={
           <button
             onClick={onNewDeploy}
             className="px-4 py-2 bg-gold hover:bg-gold-hover text-obsidian font-mono text-xs font-bold uppercase tracking-wider rounded-lg transition-all"
           >
             + Deploy Microservice
           </button>
-        </div>
-      </div>
+        }
+      />
 
       {/* 4 Metric Cards Grid using StatCard Primitives with True Backend Data */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -131,8 +124,9 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({ onNewDeploy })
                   </div>
                 ))
               ) : (
-                <div className="p-6 text-center text-text-muted font-mono text-xs">
-                  No projects yet. Click "+ Deploy Microservice" to deploy your first one.
+                <div className="p-8 text-center">
+                  <p className="text-lg font-medium tracking-tight text-ivory">No projects yet</p>
+                  <p className="mt-1 text-[13px] text-text-muted">Deploy your first one with "+ Deploy Microservice".</p>
                 </div>
               )}
             </div>

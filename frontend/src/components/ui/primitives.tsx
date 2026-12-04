@@ -238,10 +238,52 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   action,
 }) => {
   return (
-    <div className="flex flex-col items-center justify-center py-16 px-8 text-center">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-surface/40 py-16 px-8 text-center">
       {icon && <div className="text-text-muted mb-4">{icon}</div>}
-      <h3 className="text-lg font-semibold text-ivory mb-2">{title}</h3>
-      <p className="text-sm text-text-secondary max-w-md mb-6">{description}</p>
+      <h3 className="text-xl font-medium tracking-tight text-ivory mb-2 text-balance">{title}</h3>
+      <p className="text-[13px] text-text-secondary max-w-md mb-6 text-pretty">{description}</p>
+      {action}
+    </div>
+  );
+};
+
+
+// ── PageHeader ────────────────────────────────
+interface PageHeaderProps {
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  eyebrow?: React.ReactNode;
+  actions?: React.ReactNode;
+}
+
+/** One header for every app tab: title, one muted line, actions on the right. */
+export const PageHeader: React.FC<PageHeaderProps> = ({ title, description, eyebrow, actions }) => {
+  return (
+    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-line">
+      <div className="min-w-0">
+        {eyebrow && (
+          <div className="text-[10px] font-eyebrow text-text-muted uppercase tracking-widest mb-2">{eyebrow}</div>
+        )}
+        <h1 className="text-[26px] leading-tight font-semibold text-ink tracking-[-0.02em] text-balance">{title}</h1>
+        {description && (
+          <p className="mt-1.5 text-[13px] text-text-secondary max-w-2xl text-pretty">{description}</p>
+        )}
+      </div>
+      {actions && <div className="flex flex-wrap items-center gap-3 shrink-0">{actions}</div>}
+    </div>
+  );
+};
+
+
+// ── LoadError ─────────────────────────────────
+/** A failed load: one line, an icon, and the reason. */
+export const LoadError: React.FC<{ message: string; action?: React.ReactNode }> = ({ message, action }) => {
+  return (
+    <div role="alert" className="flex items-start gap-3 rounded-2xl border border-error/30 bg-error/5 px-5 py-4">
+      <svg className="w-4 h-4 mt-0.5 shrink-0 text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" />
+      </svg>
+      <p className="flex-1 text-[13px] text-ink">{message}</p>
       {action}
     </div>
   );

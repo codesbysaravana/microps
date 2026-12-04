@@ -19,7 +19,7 @@ export const DeployHeader: React.FC<DeployHeaderProps> = ({
   const repoName = repoUrl ? repoUrl.split('/').pop() || 'Deployment' : 'New Deployment';
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-line">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-line">
       <div>
         <div className="flex items-center gap-2 text-[10px] font-eyebrow text-text-muted uppercase tracking-widest mb-1">
           <span>Deployments</span>
@@ -27,7 +27,7 @@ export const DeployHeader: React.FC<DeployHeaderProps> = ({
           <span className="text-gold">{viewMode === 'config' ? 'Configure' : 'Execute'}</span>
         </div>
         <div className="flex items-center gap-3">
-          <h1 className="text-2xl text-ink font-semibold tracking-tight">
+          <h1 className="text-[26px] leading-tight text-ink font-semibold tracking-[-0.02em]">
             {repoName}
           </h1>
           {isDeploying && <StatusBadge status="deploying" />}

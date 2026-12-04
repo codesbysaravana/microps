@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuthStore } from '../../store/useAuthStore';
-import { Card, FormField, Input, Toast } from '../ui/primitives';
+import { Card, FormField, Input, Toast, PageHeader } from '../ui/primitives';
 import { authService } from '../../services/authService';
 
 export const SettingsSection: React.FC = () => {
@@ -37,14 +37,7 @@ export const SettingsSection: React.FC = () => {
         <Toast message={toastMessage.msg} type={toastMessage.type} onDismiss={() => setToastMessage(null)} />
       )}
 
-      <div className="pb-4 border-b border-line">
-        <h1 className="text-2xl font-semibold text-ink tracking-tight">
-          Settings
-        </h1>
-        <p className="text-xs text-text-secondary font-mono mt-0.5">
-          Your profile and session token.
-        </p>
-      </div>
+      <PageHeader title="Settings" description="Your profile and session token." />
 
       <div className="space-y-6">
         {/* Profile Card */}

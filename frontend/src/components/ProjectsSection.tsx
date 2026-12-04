@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { projectService, type Project } from '../services/projectService';
 import { useAuthStore } from '../store/useAuthStore';
 import { BASE_URL } from '../lib/api';
-import { Toast, EmptyState, ConfirmModal } from './ui/primitives';
+import { Toast, EmptyState, ConfirmModal, PageHeader, LoadError } from './ui/primitives';
 import { BYOCSetupModal } from './byoc/BYOCSetupModal';
 
 export interface ProjectsSectionProps {
@@ -203,15 +203,17 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
 
   if (error) {
     return (
-      <div className="p-6 bg-error/10 border border-error/40 rounded-xl text-center font-mono text-xs">
-        <p className="text-error font-medium">{error}</p>
-        <button
-          onClick={fetchProjects}
-          className="mt-4 px-4 py-2 bg-obsidian hover:bg-surface-elevated text-ivory border border-border-subtle rounded-lg text-xs font-medium transition"
-        >
-          Retry
-        </button>
-      </div>
+      <LoadError
+        message={error}
+        action={
+          <button
+            onClick={fetchProjects}
+            className="shrink-0 px-3 py-1 bg-surface hover:bg-surface-elevated text-ivory border border-line rounded-pill text-xs font-medium transition"
+          >
+            Retry
+          </button>
+        }
+      />
     );
   }
 
@@ -237,17 +239,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
       />
 
       {/* Header Section */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border-subtle/40">
-        <div>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-ink tracking-tight">
-            Projects
-          </h1>
-          <p className="text-sm sm:text-base text-text-secondary mt-1 font-body-md">
-            Your deployed projects.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+      <PageHeader
+        title="Projects"
+        description="Your deployed projects."
+        actions={
+          <>
           {/* Search Box */}
           <div className="relative">
             <input
@@ -281,8 +277,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
             <span className="text-sm leading-none">+</span>
             <span>New Project</span>
           </button>
-        </div>
-      </div>
+        
+          </>
+        }
+      />
 
       {/* Projects Grid or Honest Empty State */}
       {filteredProjects.length === 0 ? (
