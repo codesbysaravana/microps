@@ -325,7 +325,7 @@ export const Dashboard: React.FC = () => {
         </nav>
 
         {/* Main Content Area */}
-        <main className="flex-1 min-h-0 bg-canvas p-6 sm:p-8 text-ink overflow-y-auto overscroll-contain">
+        <main className="flex-1 min-h-0 bg-canvas p-6 sm:p-8 text-ink tabular-nums overflow-y-auto overscroll-contain">
           {activeTab === 'overview' && (
             <OverviewSection onNewDeploy={() => setActiveTab('deploy')} />
           )}

@@ -1,3 +1,4 @@
+import { Badge } from '../ui/primitives';
 import React from 'react';
 import type { BillingOverview } from '../../services/billingService';
 
@@ -32,9 +33,9 @@ export const CurrentSubscriptionCard: React.FC<CurrentSubscriptionCardProps> = (
           <div className="flex items-center gap-3">
             <span className="font-eyebrow text-[10px] uppercase tracking-widest text-text-muted">Current plan</span>
             {planTier && (
-              <span className="px-2.5 py-0.5 rounded-pill text-[10px] font-eyebrow uppercase tracking-wider text-gold border border-line">
+              <Badge tone="brand">
                 {planTier}
-              </span>
+              </Badge>
             )}
           </div>
           <h2 className="text-2xl sm:text-3xl font-semibold text-ink">

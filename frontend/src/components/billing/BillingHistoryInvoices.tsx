@@ -1,3 +1,4 @@
+import { Badge } from '../ui/primitives';
 import React from 'react';
 import type { Invoice } from '../../services/billingService';
 
@@ -39,8 +40,10 @@ export const BillingHistoryInvoices: React.FC<BillingHistoryInvoicesProps> = ({ 
                   <td className="py-3 px-6 text-ink font-mono text-xs">{inv.id}</td>
                   <td className="py-3 px-6">{inv.date}</td>
                   <td className="py-3 px-6">{inv.period}</td>
-                  <td className="py-3 px-6 text-ink">{inv.amount}</td>
-                  <td className="py-3 px-6">{inv.status}</td>
+                  <td className="py-3 px-6 text-ink tabular-nums">{inv.amount}</td>
+                  <td className="py-3 px-6">
+                    <Badge tone={/paid|success/i.test(String(inv.status)) ? 'success' : /fail|uncollect|void/i.test(String(inv.status)) ? 'danger' : /open|pending|due/i.test(String(inv.status)) ? 'warning' : 'neutral'}>{inv.status}</Badge>
+                  </td>
                 </tr>
               ))}
             </tbody>

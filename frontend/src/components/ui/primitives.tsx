@@ -141,12 +141,12 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   size = 'sm',
 }) => {
   const configs = {
-    deploying: { bg: 'bg-gold/10 border-gold', text: 'text-gold', dot: 'bg-gold animate-pulse' },
-    success: { bg: 'bg-success/10 border-success/50', text: 'text-success', dot: 'bg-success' },
-    failed: { bg: 'bg-error/10 border-error/50', text: 'text-error', dot: 'bg-error' },
-    pending: { bg: 'bg-surface-elevated border-border-subtle', text: 'text-text-muted', dot: 'bg-text-muted' },
-    testing: { bg: 'bg-info/10 border-info/50', text: 'text-info', dot: 'bg-info' },
-    building: { bg: 'bg-gold/10 border-gold/50', text: 'text-gold', dot: 'bg-gold animate-pulse' },
+    deploying: { bg: 'bg-gold/10', text: 'text-gold', dot: 'bg-gold animate-pulse' },
+    success: { bg: 'bg-success/10', text: 'text-success', dot: 'bg-success' },
+    failed: { bg: 'bg-error/10', text: 'text-error', dot: 'bg-error' },
+    pending: { bg: 'bg-white/5', text: 'text-text-muted', dot: 'bg-text-muted' },
+    testing: { bg: 'bg-info/10', text: 'text-info', dot: 'bg-info' },
+    building: { bg: 'bg-gold/10', text: 'text-gold', dot: 'bg-gold animate-pulse' },
   };
 
   const defaultLabels = {
@@ -163,11 +163,25 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   const sizeClasses = size === 'sm' ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs';
 
   return (
-    <span className={`inline-flex items-center gap-1.5 ${sizeClasses} rounded-pill border font-eyebrow font-normal uppercase tracking-wider ${c.bg} ${c.text}`}>
+    <span className={`inline-flex items-center gap-1.5 ${sizeClasses} rounded-pill font-sans font-medium ${c.bg} ${c.text}`}>
       <span className={`w-1.5 h-1.5 rounded-full ${c.dot}`} />
       <span>{displayLabel}</span>
     </span>
   );
+};
+
+
+// ── Badge ─────────────────────────────────────
+/** Soft pill: tinted background, no border. */
+export const Badge: React.FC<{ tone?: 'neutral' | 'brand' | 'success' | 'warning' | 'danger'; children: React.ReactNode }> = ({ tone = 'neutral', children }) => {
+  const tones = {
+    neutral: 'bg-white/5 text-text-secondary',
+    brand: 'bg-gold/10 text-gold',
+    success: 'bg-success/10 text-success',
+    warning: 'bg-warning/10 text-warning',
+    danger: 'bg-error/10 text-error',
+  };
+  return <span className={`inline-flex items-center rounded-pill px-2.5 py-0.5 text-[11px] font-medium ${tones[tone]}`}>{children}</span>;
 };
 
 
