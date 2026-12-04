@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 
 export const LandingFooter: React.FC = () => {
   return (
-    <footer className="border-t border-[#1C1B1B] bg-[#000000] py-20 px-6 sm:px-12 max-w-6xl mx-auto select-none">
+    <footer className="border-t border-[#1C1B1B] bg-[#000000] select-none overflow-hidden">
+      <div className="py-20 px-6 sm:px-12 max-w-6xl mx-auto">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12">
         {/* Brand Column */}
         <div className="lg:col-span-2 space-y-4">
@@ -61,6 +62,22 @@ export const LandingFooter: React.FC = () => {
         <div className="flex items-center gap-6">
           <Link to="/policy" className="hover:text-neutral-400 transition-colors">Privacy Policy</Link>
           <Link to="/policy" className="hover:text-neutral-400 transition-colors">Terms of Service</Link>
+        </div>
+      </div>
+      </div>
+
+      {/* Oversized wordmark, cropped by the bottom edge and faded out */}
+      <div aria-hidden="true" className="relative h-[15vw] overflow-hidden mt-4 px-4">
+        <div
+          className="font-headline-lg font-bold text-center leading-none tracking-tight whitespace-nowrap text-[23vw]"
+          style={{
+            background: 'linear-gradient(180deg, rgb(var(--c-gold, 212 175 55)) 0%, rgba(212,175,55,0.35) 45%, rgba(212,175,55,0) 85%)',
+            WebkitBackgroundClip: 'text',
+            backgroundClip: 'text',
+            color: 'transparent',
+          }}
+        >
+          MicrOps
         </div>
       </div>
     </footer>
