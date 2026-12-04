@@ -20,10 +20,10 @@ export const LandingNavbar: React.FC = () => {
       >
         {/* Brand Logo */}
         <Link to="/" className="flex items-center gap-3 group">
-          <div className="w-7 h-7 rounded-md bg-[#131313] border border-white/10 group-hover:border-[#D4AF37] flex items-center justify-center transition-all duration-300">
-            <div className="w-2.5 h-2.5 rounded-sm bg-[#D4AF37] shadow-[0_0_6px_rgba(212,175,55,0.5)]"></div>
+          <div className="w-7 h-7 rounded-md bg-[#131313] border border-white/10 group-hover:border-gold flex items-center justify-center transition-all duration-300">
+            <div className="w-2.5 h-2.5 rounded-sm bg-gold shadow-[0_0_6px_rgba(212,175,55,0.5)]"></div>
           </div>
-          <span className="font-headline-lg text-xl font-bold tracking-tight text-[#F5F5F0] group-hover:text-[#D4AF37] transition-colors">
+          <span className="font-headline-lg text-xl font-bold tracking-tight text-[#F5F5F0] group-hover:text-gold transition-colors">
             MicrOps
           </span>
         </Link>
@@ -48,7 +48,7 @@ export const LandingNavbar: React.FC = () => {
             className="group inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full bg-[#F5F5F0] hover:bg-white text-[#131313] font-bold transition-colors"
           >
             <span>Get Started</span>
-            <span className="w-6 h-6 rounded-full bg-[#D4AF37] flex items-center justify-center">
+            <span className="w-6 h-6 rounded-full bg-gold flex items-center justify-center">
               <svg className="w-3 h-3 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
               </svg>

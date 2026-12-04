@@ -27,7 +27,7 @@ export const VisualInfrastructure: React.FC = () => {
         ></div>
 
         {/* Ambient Gold Nebula */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[300px] bg-[#D4AF37]/[0.05] rounded-full blur-[100px] pointer-events-none animate-pulse duration-1000"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[300px] bg-gold/[0.05] rounded-full blur-[100px] pointer-events-none animate-pulse duration-1000"></div>
 
         {/* 60 FPS Living Cloud Graph Topology */}
         <div className="relative z-10 flex flex-col lg:flex-row items-center justify-center gap-8 sm:gap-14 my-6">
@@ -59,36 +59,36 @@ export const VisualInfrastructure: React.FC = () => {
 
           {/* Golden Animated Connection Highway 1 */}
           <div className="hidden lg:flex items-center justify-center relative w-24">
-            <div className="w-full h-0.5 bg-gradient-to-r from-[#7C3AED] to-[#D4AF37] relative overflow-hidden">
+            <div className="w-full h-0.5 bg-gradient-to-r from-[#7C3AED] to-gold relative overflow-hidden">
               {/* Animated Packet Pulse 1 */}
-              <div className="absolute top-0 left-0 w-8 h-full bg-[#D4AF37] shadow-[0_0_12px_#D4AF37] animate-[ping_2s_cubic-bezier(0,0,0.2,1)_infinite]"></div>
+              <div className="absolute top-0 left-0 w-8 h-full bg-gold shadow-[0_0_12px_#D4AF37] animate-[ping_2s_cubic-bezier(0,0,0.2,1)_infinite]"></div>
             </div>
             {/* Packet traveler indicator */}
-            <div className="absolute w-2 h-2 rounded-full bg-[#D4AF37] shadow-[0_0_6px_rgba(212,175,55,0.5)] animate-pulse"></div>
+            <div className="absolute w-2 h-2 rounded-full bg-gold shadow-[0_0_6px_rgba(212,175,55,0.5)] animate-pulse"></div>
           </div>
 
           {/* Node 2: CORE ORCHESTRATOR (Centerpiece) */}
           <div
             onMouseEnter={() => setHoveredNode('orchestrator')}
             onMouseLeave={() => setHoveredNode(null)}
-            className={`bg-[#1C1B1B] border-2 border-[#D4AF37] rounded-2xl p-7 w-56 flex flex-col items-center gap-3.5 transition-all duration-500 cursor-pointer relative z-10 ${
+            className={`bg-[#1C1B1B] border-2 border-gold rounded-2xl p-7 w-56 flex flex-col items-center gap-3.5 transition-all duration-500 cursor-pointer relative z-10 ${
               hoveredNode === 'orchestrator'
                 ? 'shadow-[0_0_50px_rgba(212,175,55,0.45)] scale-105'
                 : 'shadow-[0_0_30px_rgba(212,175,55,0.2)]'
             }`}
           >
             {/* Shimmering Top Badge */}
-            <span className="absolute -top-3 bg-[#D4AF37] text-[#131313] font-mono text-[10px] font-bold px-2.5 py-0.5 rounded uppercase tracking-wider shadow">
+            <span className="absolute -top-3 bg-gold text-[#131313] font-mono text-[10px] font-bold px-2.5 py-0.5 rounded uppercase tracking-wider shadow">
               NEURAL ENGINE
             </span>
 
-            <div className="w-14 h-14 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] relative mt-1">
+            <div className="w-14 h-14 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold relative mt-1">
               <svg className="w-8 h-8 animate-[spin_12s_linear_infinite]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
               </svg>
-              <div className="absolute inset-0 rounded-xl bg-[#D4AF37]/10 animate-ping duration-1000"></div>
+              <div className="absolute inset-0 rounded-xl bg-gold/10 animate-ping duration-1000"></div>
             </div>
-            <span className="font-mono text-xs text-[#D4AF37] tracking-wider font-bold">
+            <span className="font-mono text-xs text-gold tracking-wider font-bold">
               CORE ORCHESTRATOR
             </span>
             <span className="font-mono text-[10px] text-neutral-400">
@@ -99,12 +99,12 @@ export const VisualInfrastructure: React.FC = () => {
           {/* Golden Animated Connection Highway 2 (Branching to DB & Cache) */}
           <div className="hidden lg:flex flex-col justify-between h-32 relative w-20">
             {/* Top branch line */}
-            <div className="w-full h-0.5 bg-gradient-to-r from-[#D4AF37] to-neutral-500 self-start mt-6 relative">
-              <div className="absolute top-0 right-0 w-1.5 h-1.5 rounded-full bg-[#D4AF37] shadow-[0_0_8px_#D4AF37] animate-pulse"></div>
+            <div className="w-full h-0.5 bg-gradient-to-r from-gold to-neutral-500 self-start mt-6 relative">
+              <div className="absolute top-0 right-0 w-1.5 h-1.5 rounded-full bg-gold shadow-[0_0_8px_#D4AF37] animate-pulse"></div>
             </div>
             {/* Bottom branch line */}
-            <div className="w-full h-0.5 bg-gradient-to-r from-[#D4AF37] to-neutral-500 self-start mb-6 relative">
-              <div className="absolute top-0 right-0 w-1.5 h-1.5 rounded-full bg-[#D4AF37] shadow-[0_0_8px_#D4AF37] animate-pulse"></div>
+            <div className="w-full h-0.5 bg-gradient-to-r from-gold to-neutral-500 self-start mb-6 relative">
+              <div className="absolute top-0 right-0 w-1.5 h-1.5 rounded-full bg-gold shadow-[0_0_8px_#D4AF37] animate-pulse"></div>
             </div>
           </div>
 
@@ -151,7 +151,7 @@ export const VisualInfrastructure: React.FC = () => {
               <span className="font-mono text-[11px] text-neutral-200 tracking-wider font-bold">
                 REDIS CACHE
               </span>
-              <span className="font-mono text-[9px] text-[#D4AF37]">
+              <span className="font-mono text-[9px] text-gold">
                 0.4ms Hit Rate
               </span>
             </div>
@@ -167,7 +167,7 @@ export const VisualInfrastructure: React.FC = () => {
           </div>
           <div className="flex items-center gap-6">
             <span>Throughput: <strong className="text-white">1.48M req/s</strong></span>
-            <span>Latency: <strong className="text-[#D4AF37]">1.2ms</strong></span>
+            <span>Latency: <strong className="text-gold">1.2ms</strong></span>
             <span>Nodes: <strong className="text-white">64 Active</strong></span>
           </div>
         </div>

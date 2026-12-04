@@ -46,7 +46,7 @@ export const LandingFaqSection: React.FC = () => {
               <span className="font-body-md text-lg sm:text-xl text-[#F5F5F0] font-medium">
                 {faq.question}
               </span>
-              <span className={`text-[#D4AF37] font-mono text-xl transition-transform duration-300 shrink-0 ${openIndex === index ? 'rotate-45' : ''}`}>
+              <span className={`text-gold font-mono text-xl transition-transform duration-300 shrink-0 ${openIndex === index ? 'rotate-45' : ''}`}>
                 +
               </span>
             </button>

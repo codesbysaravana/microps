@@ -40,7 +40,7 @@ export const TerminalScaleSection: React.FC = () => {
           {/* Feature Checklist */}
           <ul className="space-y-4">
             <li className="flex items-center gap-3 text-sm text-neutral-200 font-body-md">
-              <div className="w-5 h-5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shrink-0">
+              <div className="w-5 h-5 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold shrink-0">
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                 </svg>
@@ -48,7 +48,7 @@ export const TerminalScaleSection: React.FC = () => {
               <span>Declarative YAML definitions</span>
             </li>
             <li className="flex items-center gap-3 text-sm text-neutral-200 font-body-md">
-              <div className="w-5 h-5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shrink-0">
+              <div className="w-5 h-5 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold shrink-0">
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                 </svg>
@@ -56,7 +56,7 @@ export const TerminalScaleSection: React.FC = () => {
               <span>Automated rollback triggers</span>
             </li>
             <li className="flex items-center gap-3 text-sm text-neutral-200 font-body-md">
-              <div className="w-5 h-5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shrink-0">
+              <div className="w-5 h-5 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold shrink-0">
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                 </svg>
@@ -86,7 +86,7 @@ export const TerminalScaleSection: React.FC = () => {
               </button>
               <button
                 onClick={handleCopy}
-                className="text-neutral-400 hover:text-[#D4AF37] transition-colors text-[11px] flex items-center gap-1"
+                className="text-neutral-400 hover:text-gold transition-colors text-[11px] flex items-center gap-1"
               >
                 {copied ? 'Copied!' : 'Copy'}
               </button>
@@ -97,7 +97,7 @@ export const TerminalScaleSection: React.FC = () => {
           <div className="p-6 space-y-2.5 leading-relaxed bg-[#0A0A0A] min-h-[220px]">
             <div className="flex items-center gap-2">
               <span className="text-neutral-600">$</span>
-              <span className="text-[#D4AF37] font-semibold">microps deploy --env production</span>
+              <span className="text-gold font-semibold">microps deploy --env production</span>
             </div>
 
             {step >= 2 && (
@@ -121,13 +121,13 @@ export const TerminalScaleSection: React.FC = () => {
               </div>
             )}
             {step >= 6 && (
-              <div className="text-[#D4AF37] font-semibold animate-in fade-in duration-200">
+              <div className="text-gold font-semibold animate-in fade-in duration-200">
                 &gt; Deployment successful. Time: 4.2s
               </div>
             )}
 
             <div className="pt-1">
-              <span className="inline-block w-2 h-4 bg-[#D4AF37] animate-pulse align-middle"></span>
+              <span className="inline-block w-2 h-4 bg-gold animate-pulse align-middle"></span>
             </div>
           </div>
         </div>

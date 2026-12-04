@@ -6,7 +6,7 @@ export const AiIntegrationsSection: React.FC = () => {
       {/* AI Features Sub-section */}
       <div className="mb-24">
         <div className="text-center mb-16 space-y-3">
-          <div className="inline-block px-3 py-1 rounded bg-[#D4AF37]/10 text-[#D4AF37] font-mono text-xs uppercase tracking-widest font-bold">
+          <div className="inline-block px-3 py-1 rounded bg-gold/10 text-gold font-mono text-xs uppercase tracking-widest font-bold">
             Autonomous AI Engine
           </div>
           <h2 className="font-headline-md text-3xl sm:text-5xl font-semibold text-[#F5F5F0]">
@@ -20,7 +20,7 @@ export const AiIntegrationsSection: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="bg-[#131313] border border-[#2A2A2A] rounded-2xl p-8 flex flex-col justify-between">
             <div>
-              <span className="font-mono text-xs text-[#D4AF37] uppercase tracking-wider font-bold block mb-2">
+              <span className="font-mono text-xs text-gold uppercase tracking-wider font-bold block mb-2">
                 Cost Oracle Telemetry
               </span>
               <h3 className="font-body-md text-2xl text-[#F5F5F0] mb-4">
@@ -38,7 +38,7 @@ export const AiIntegrationsSection: React.FC = () => {
 
           <div className="bg-[#131313] border border-[#2A2A2A] rounded-2xl p-8 flex flex-col justify-between">
             <div>
-              <span className="font-mono text-xs text-[#D4AF37] uppercase tracking-wider font-bold block mb-2">
+              <span className="font-mono text-xs text-gold uppercase tracking-wider font-bold block mb-2">
                 Autonomous Healing
               </span>
               <h3 className="font-body-md text-2xl text-[#F5F5F0] mb-4">
@@ -50,7 +50,7 @@ export const AiIntegrationsSection: React.FC = () => {
             </div>
             <div className="bg-[#1C1B1B] p-4 rounded-xl border border-[#2A2A2A] font-mono text-xs text-neutral-300 flex justify-between items-center">
               <span>Mean Time To Remediation</span>
-              <span className="text-[#D4AF37] font-bold">&lt; 180 Milliseconds</span>
+              <span className="text-gold font-bold">&lt; 180 Milliseconds</span>
             </div>
           </div>
         </div>
@@ -62,24 +62,24 @@ export const AiIntegrationsSection: React.FC = () => {
           Native integration across all major infrastructure providers
         </h3>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 sm:gap-6 font-mono text-xs font-bold text-neutral-400">
-          <div className="bg-[#131313] border border-[#2A2A2A] hover:border-[#D4AF37] p-6 rounded-xl flex flex-col items-center justify-center gap-2 transition-all hover:text-white">
-            <span className="text-lg text-[#D4AF37]">AWS</span>
+          <div className="bg-[#131313] border border-[#2A2A2A] hover:border-gold p-6 rounded-xl flex flex-col items-center justify-center gap-2 transition-all hover:text-white">
+            <span className="text-lg text-gold">AWS</span>
             <span>Amazon Web Services</span>
           </div>
-          <div className="bg-[#131313] border border-[#2A2A2A] hover:border-[#D4AF37] p-6 rounded-xl flex flex-col items-center justify-center gap-2 transition-all hover:text-white">
-            <span className="text-lg text-[#D4AF37]">GCP</span>
+          <div className="bg-[#131313] border border-[#2A2A2A] hover:border-gold p-6 rounded-xl flex flex-col items-center justify-center gap-2 transition-all hover:text-white">
+            <span className="text-lg text-gold">GCP</span>
             <span>Google Cloud Platform</span>
           </div>
-          <div className="bg-[#131313] border border-[#2A2A2A] hover:border-[#D4AF37] p-6 rounded-xl flex flex-col items-center justify-center gap-2 transition-all hover:text-white">
-            <span className="text-lg text-[#D4AF37]">AZURE</span>
+          <div className="bg-[#131313] border border-[#2A2A2A] hover:border-gold p-6 rounded-xl flex flex-col items-center justify-center gap-2 transition-all hover:text-white">
+            <span className="text-lg text-gold">AZURE</span>
             <span>Microsoft Azure</span>
           </div>
-          <div className="bg-[#131313] border border-[#2A2A2A] hover:border-[#D4AF37] p-6 rounded-xl flex flex-col items-center justify-center gap-2 transition-all hover:text-white">
-            <span className="text-lg text-[#D4AF37]">K8S</span>
+          <div className="bg-[#131313] border border-[#2A2A2A] hover:border-gold p-6 rounded-xl flex flex-col items-center justify-center gap-2 transition-all hover:text-white">
+            <span className="text-lg text-gold">K8S</span>
             <span>Kubernetes Native</span>
           </div>
-          <div className="col-span-2 sm:col-span-1 bg-[#131313] border border-[#2A2A2A] hover:border-[#D4AF37] p-6 rounded-xl flex flex-col items-center justify-center gap-2 transition-all hover:text-white">
-            <span className="text-lg text-[#D4AF37]">EDGE</span>
+          <div className="col-span-2 sm:col-span-1 bg-[#131313] border border-[#2A2A2A] hover:border-gold p-6 rounded-xl flex flex-col items-center justify-center gap-2 transition-all hover:text-white">
+            <span className="text-lg text-gold">EDGE</span>
             <span>Cloudflare Workers</span>
           </div>
         </div>

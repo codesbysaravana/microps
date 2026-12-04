@@ -45,11 +45,11 @@ export const WhyMicropsSection: React.FC = () => {
         </div>
 
         {/* MicrOps Surgical Precision */}
-        <div className="bg-[#131313] border-2 border-[#D4AF37] rounded-2xl p-8 sm:p-10 flex flex-col justify-between shadow-[0_0_40px_rgba(212,175,55,0.15)] relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#D4AF37]/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="bg-[#131313] border-2 border-gold rounded-2xl p-8 sm:p-10 flex flex-col justify-between shadow-[0_0_40px_rgba(212,175,55,0.15)] relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
           <div>
-            <div className="flex items-center gap-3 text-[#D4AF37] font-mono text-xs uppercase tracking-widest font-bold mb-6">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] shadow-[0_0_8px_#D4AF37]"></span>
+            <div className="flex items-center gap-3 text-gold font-mono text-xs uppercase tracking-widest font-bold mb-6">
+              <span className="w-2.5 h-2.5 rounded-full bg-gold shadow-[0_0_8px_#D4AF37]"></span>
               <span>The MicrOps Operating System</span>
             </div>
             <h3 className="font-body-md text-2xl text-[#F5F5F0] mb-6">
@@ -57,19 +57,19 @@ export const WhyMicropsSection: React.FC = () => {
             </h3>
             <ul className="space-y-4 font-mono text-xs text-neutral-200">
               <li className="flex items-start gap-3">
-                <span className="text-[#D4AF37] font-bold">✓</span>
+                <span className="text-gold font-bold">✓</span>
                 <span>Sub-second deployment verification directly from `microps deploy`</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-[#D4AF37] font-bold">✓</span>
+                <span className="text-gold font-bold">✓</span>
                 <span>Transparent pay-for-compute billing with zero hidden networking fees</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-[#D4AF37] font-bold">✓</span>
+                <span className="text-gold font-bold">✓</span>
                 <span>Autonomous multi-region failover and self-healing cluster orchestration</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-[#D4AF37] font-bold">✓</span>
+                <span className="text-gold font-bold">✓</span>
                 <span>Unified real-time telemetry mesh with AI anomaly detection</span>
               </li>
             </ul>

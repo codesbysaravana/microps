@@ -15,7 +15,7 @@ export const VisualPipelineSection: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Storytelling left column */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="inline-block px-3 py-1 rounded bg-[#D4AF37]/10 text-[#D4AF37] font-mono text-xs uppercase tracking-widest font-bold">
+          <div className="inline-block px-3 py-1 rounded bg-gold/10 text-gold font-mono text-xs uppercase tracking-widest font-bold">
             Autonomous Pipelines
           </div>
           <h2 className="font-headline-md text-3xl sm:text-4xl font-semibold text-[#F5F5F0]">
@@ -55,7 +55,7 @@ export const VisualPipelineSection: React.FC = () => {
                 onClick={() => setActiveStage(stg.id)}
                 className={`p-4 rounded-xl border transition-all duration-300 flex items-center justify-between cursor-pointer font-mono text-xs ${
                   activeStage === stg.id
-                    ? 'bg-[#1C1B1B] border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.15)] translate-x-1'
+                    ? 'bg-[#1C1B1B] border-gold shadow-[0_0_20px_rgba(212,175,55,0.15)] translate-x-1'
                     : 'bg-[#161616] border-[#2A2A2A] hover:border-neutral-600'
                 }`}
               >
@@ -64,7 +64,7 @@ export const VisualPipelineSection: React.FC = () => {
                     stg.status === 'COMPLETE'
                       ? 'bg-neutral-800/80 text-neutral-300 border border-neutral-600/40'
                       : stg.status === 'ACTIVE'
-                      ? 'bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37] animate-pulse'
+                      ? 'bg-gold/20 text-gold border border-gold animate-pulse'
                       : 'bg-neutral-900 text-neutral-500 border border-neutral-800'
                   }`}>
                     {stg.status === 'COMPLETE' ? '✓' : stg.id}
@@ -76,7 +76,7 @@ export const VisualPipelineSection: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-3">
                   <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                    stg.status === 'COMPLETE' ? 'bg-neutral-800 text-neutral-300' : stg.status === 'ACTIVE' ? 'bg-[#D4AF37]/15 text-[#D4AF37]' : 'text-neutral-600'
+                    stg.status === 'COMPLETE' ? 'bg-neutral-800 text-neutral-300' : stg.status === 'ACTIVE' ? 'bg-gold/15 text-gold' : 'text-neutral-600'
                   }`}>
                     {stg.status}
                   </span>

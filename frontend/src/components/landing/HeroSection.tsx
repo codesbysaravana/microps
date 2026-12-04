@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Plasma } from '../ui/Plasma';
 import { ShinyText } from '../ui/ShinyText';
+import { PipelineRunCard } from './PipelineRunCard';
 
 export const HeroSection: React.FC = () => {
   return (
@@ -32,10 +33,10 @@ export const HeroSection: React.FC = () => {
             <span className="block text-[#F5F5F0] pb-3 -mb-3 overflow-visible">
               <ShinyText text="The Operating System" color="#F5F5F0" shineColor="#ffffff" speed={6} delay={10} spread={100} className="pb-3 -mb-3" />
             </span>
-            <span className="block text-[#D4AF37] ">
+            <span className="block text-gold ">
               for Cloud
             </span>
-            <span className="block text-[#D4AF37] ">
+            <span className="block text-gold ">
               Deployments.
             </span>
           </h1>
@@ -50,7 +51,7 @@ export const HeroSection: React.FC = () => {
         <div className="flex flex-wrap items-center justify-center gap-3 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-300">
           <Link
             to="/signup"
-            className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-[#D4AF37] hover:bg-[#e2bd44] text-[#131313] font-mono text-xs sm:text-sm font-bold tracking-widest uppercase shadow-[0_0_14px_rgba(212,175,55,0.12)] hover:shadow-[0_0_22px_rgba(212,175,55,0.22)] transition-all duration-300"
+            className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-gold hover:bg-gold-hover text-[#131313] font-mono text-xs sm:text-sm font-bold tracking-widest uppercase shadow-[0_0_14px_rgba(212,175,55,0.12)] hover:shadow-[0_0_22px_rgba(212,175,55,0.22)] transition-all duration-300"
           >
             <span>Start deploying</span>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -78,6 +79,8 @@ export const HeroSection: React.FC = () => {
             </div>
           ))}
         </div>
+
+        <PipelineRunCard />
       </div>
     </section>
   );

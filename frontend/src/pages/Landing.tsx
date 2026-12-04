@@ -14,7 +14,7 @@ import { LandingFooter } from '../components/landing/LandingFooter';
 
 export const Landing: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#000000] text-[#F5F5F0] flex flex-col font-body-md selection:bg-[#D4AF37] selection:text-[#000000] overflow-x-clip">
+    <div className="min-h-screen bg-[#000000] text-[#F5F5F0] flex flex-col font-body-md selection:bg-gold selection:text-[#000000] overflow-x-clip">
       {/* Top Navigation - Clean Editorial Storytelling (No Dashboard Navigation / Sidebar) */}
       <LandingNavbar />
 

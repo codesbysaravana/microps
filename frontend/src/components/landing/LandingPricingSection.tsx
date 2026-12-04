@@ -5,7 +5,7 @@ export const LandingPricingSection: React.FC = () => {
   return (
     <section id="pricing" className="py-24 px-6 sm:px-12 max-w-6xl mx-auto select-none border-t border-[#1C1B1B]">
       <div className="text-center mb-16 space-y-3">
-        <div className="inline-block px-3 py-1 rounded bg-[#D4AF37]/10 text-[#D4AF37] font-mono text-xs uppercase tracking-widest font-bold">
+        <div className="inline-block px-3 py-1 rounded bg-gold/10 text-gold font-mono text-xs uppercase tracking-widest font-bold">
           Transparent Billing
         </div>
         <h2 className="font-headline-md text-3xl sm:text-5xl font-semibold text-[#F5F5F0]">
@@ -34,21 +34,21 @@ export const LandingPricingSection: React.FC = () => {
           </div>
           <Link
             to="/signup"
-            className="w-full text-center py-3.5 bg-transparent border border-[#2A2A2A] hover:border-[#D4AF37] text-white hover:text-[#D4AF37] font-mono text-xs font-bold uppercase tracking-wider rounded transition-all"
+            className="w-full text-center py-3.5 bg-transparent border border-[#2A2A2A] hover:border-gold text-white hover:text-gold font-mono text-xs font-bold uppercase tracking-wider rounded transition-all"
           >
             START FREE
           </Link>
         </div>
 
         {/* Pro */}
-        <div className="bg-[#131313] border-2 border-[#D4AF37] rounded-2xl p-8 flex flex-col justify-between relative shadow-[0_0_40px_rgba(212,175,55,0.15)]">
-          <span className="absolute -top-3 right-6 bg-[#D4AF37] text-[#131313] font-mono text-[10px] font-bold px-3 py-1 rounded uppercase tracking-wider">
+        <div className="bg-[#131313] border-2 border-gold rounded-2xl p-8 flex flex-col justify-between relative shadow-[0_0_40px_rgba(212,175,55,0.15)]">
+          <span className="absolute -top-3 right-6 bg-gold text-[#131313] font-mono text-[10px] font-bold px-3 py-1 rounded uppercase tracking-wider">
             Most Popular
           </span>
           <div>
             <h3 className="font-body-md text-2xl font-semibold text-[#F5F5F0] mb-2 flex items-center gap-2">
               <span>Pro</span>
-              <span className="w-2 h-2 rounded-full bg-[#D4AF37]"></span>
+              <span className="w-2 h-2 rounded-full bg-gold"></span>
             </h3>
             <div className="flex items-baseline gap-1 my-4">
               <span className="font-body-md text-4xl font-bold text-white">$29</span>
@@ -63,7 +63,7 @@ export const LandingPricingSection: React.FC = () => {
           </div>
           <Link
             to="/signup"
-            className="w-full text-center py-3.5 bg-[#D4AF37] hover:bg-[#e2bd44] text-[#131313] font-mono text-xs font-bold uppercase tracking-wider rounded transition-all shadow-[0_0_20px_rgba(212,175,55,0.3)]"
+            className="w-full text-center py-3.5 bg-gold hover:bg-gold-hover text-[#131313] font-mono text-xs font-bold uppercase tracking-wider rounded transition-all shadow-[0_0_20px_rgba(212,175,55,0.3)]"
           >
             DEPLOY PRO
           </Link>
@@ -85,7 +85,7 @@ export const LandingPricingSection: React.FC = () => {
           </div>
           <Link
             to="/signup"
-            className="w-full text-center py-3.5 bg-transparent border border-[#2A2A2A] hover:border-[#D4AF37] text-white hover:text-[#D4AF37] font-mono text-xs font-bold uppercase tracking-wider rounded transition-all"
+            className="w-full text-center py-3.5 bg-transparent border border-[#2A2A2A] hover:border-gold text-white hover:text-gold font-mono text-xs font-bold uppercase tracking-wider rounded transition-all"
           >
             CONTACT SALES
           </Link>

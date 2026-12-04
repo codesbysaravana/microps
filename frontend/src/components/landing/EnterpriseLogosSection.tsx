@@ -5,7 +5,7 @@ export const EnterpriseLogosSection: React.FC = () => {
     <section id="enterprise" className="py-24 px-6 sm:px-12 max-w-6xl mx-auto select-none border-t border-[#1C1B1B]">
       {/* Enterprise Features */}
       <div className="text-center mb-16 space-y-3">
-        <div className="inline-block px-3 py-1 rounded bg-[#D4AF37]/10 text-[#D4AF37] font-mono text-xs uppercase tracking-widest font-bold">
+        <div className="inline-block px-3 py-1 rounded bg-gold/10 text-gold font-mono text-xs uppercase tracking-widest font-bold">
           Defense-Grade Compliance
         </div>
         <h2 className="font-headline-md text-3xl sm:text-5xl font-semibold text-[#F5F5F0]">
@@ -23,7 +23,7 @@ export const EnterpriseLogosSection: React.FC = () => {
           <p className="font-body-md text-sm text-neutral-400">Continuous cryptographic logging with automated compliance reporting and tamper-proof audit rails.</p>
         </div>
         <div className="bg-[#131313] border border-[#2A2A2A] p-8 rounded-2xl">
-          <span className="font-mono text-xs text-[#D4AF37] font-bold block mb-3">ISOLATED</span>
+          <span className="font-mono text-xs text-gold font-bold block mb-3">ISOLATED</span>
           <h3 className="font-body-md text-xl font-semibold text-[#F5F5F0] mb-2">Single-Tenant Bare Metal</h3>
           <p className="font-body-md text-sm text-neutral-400">Deploy your infrastructure on dedicated bare-metal nodes with zero shared kernel resources.</p>
         </div>

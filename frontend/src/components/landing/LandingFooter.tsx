@@ -7,7 +7,7 @@ export const LandingFooter: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12">
         {/* Brand Column */}
         <div className="lg:col-span-2 space-y-4">
-          <Link to="/" className="inline-block font-headline-lg text-3xl font-bold text-[#F5F5F0] tracking-tight hover:text-[#D4AF37] transition-colors">
+          <Link to="/" className="inline-block font-headline-lg text-3xl font-bold text-[#F5F5F0] tracking-tight hover:text-gold transition-colors">
             MicrOps
           </Link>
           <p className="text-xs sm:text-sm text-neutral-500 max-w-sm leading-relaxed font-body-md">
