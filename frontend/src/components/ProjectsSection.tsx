@@ -47,6 +47,7 @@ const getProjectIcon = (name: string, index: number) => {
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }) => {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
+  const [view, setView] = useState<'cards' | 'list'>('cards');
   const [error, setError] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<{ msg: string; type: 'info' | 'success' | 'error' } | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -259,6 +260,20 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
         description="Your deployed projects."
         actions={
           <>
+          {/* View toggle */}
+          <div role="group" aria-label="View" className="flex items-center rounded-pill border border-line bg-surface p-0.5 text-xs">
+            {(['cards', 'list'] as const).map((v) => (
+              <button
+                key={v}
+                onClick={() => setView(v)}
+                aria-pressed={view === v}
+                className={`px-3 py-1.5 rounded-pill capitalize transition-colors ${view === v ? 'bg-ink text-canvas font-medium' : 'text-text-secondary hover:text-ink'}`}
+              >
+                {v}
+              </button>
+            ))}
+          </div>
+
           {/* Search Box */}
           <div className="relative">
             <input
@@ -315,6 +330,49 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
             </button>
           }
         />
+      ) : view === 'list' ? (
+        <div className="overflow-x-auto rounded-2xl border border-line bg-surface/40">
+          <table className="w-full min-w-[640px] text-left text-[13px]">
+            <thead>
+              <tr className="border-b border-line text-[10px] font-eyebrow uppercase tracking-widest text-text-muted">
+                <th className="px-5 py-3 font-normal">Project</th>
+                <th className="px-5 py-3 font-normal">Branch</th>
+                <th className="px-5 py-3 font-normal">Runtime</th>
+                <th className="px-5 py-3 font-normal">Live URL</th>
+                <th className="px-5 py-3 font-normal">Created</th>
+                <th className="px-5 py-3 font-normal text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {filteredProjects.map((project) => (
+                <tr key={project.id} className="transition-colors hover:bg-white/[0.03]">
+                  <td className="px-5 py-3.5">
+                    <div className="font-medium text-ink">{project.name}</div>
+                    <div className="font-mono text-[11px] text-text-muted tabular-nums">#{project.id}</div>
+                  </td>
+                  <td className="px-5 py-3.5 font-mono text-xs text-ink">{project.branch || 'main'}</td>
+                  <td className="px-5 py-3.5 font-mono text-xs text-ink">{project.language || project.framework || 'Not detected'}</td>
+                  <td className="px-5 py-3.5 max-w-[16rem]">
+                    {project.liveUrl ? (
+                      <a href={project.liveUrl} target="_blank" rel="noreferrer" className="block truncate font-mono text-xs text-gold hover:underline">
+                        {project.liveUrl.replace(/^https?:\/\//, '')}
+                      </a>
+                    ) : (
+                      <span className="text-text-muted">None</span>
+                    )}
+                  </td>
+                  <td className="px-5 py-3.5 font-mono text-xs text-text-muted tabular-nums">{timeAgo(project.created_at)}</td>
+                  <td className="px-5 py-3.5">
+                    <div className="flex items-center justify-end gap-3 text-xs">
+                      <button onClick={() => handleOpenEdit(project)} className="text-text-secondary hover:text-gold transition-colors">Configure</button>
+                      <button onClick={() => handleDeleteClick(project.id, project.name)} className="text-error/80 hover:text-error transition-colors">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project, index) => {
