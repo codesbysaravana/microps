@@ -36,8 +36,8 @@ export const TerminalScaleSection: React.FC = () => {
             Command line
           </span>
           <h2 className="font-headline-md text-4xl sm:text-5xl font-semibold leading-[1.1] text-white">
-            <ShinyText text="One Command," color="#FFFFFF" shineColor="#ffffff" speed={6} delay={14} spread={100} /> <br className="hidden sm:block" />
-            Infinite Scale
+            <ShinyText text="One command" color="#FFFFFF" shineColor="#ffffff" speed={6} delay={14} spread={100} /> <br className="hidden sm:block" />
+            to deploy.
           </h2>
           <p className="text-neutral-400 text-sm sm:text-base leading-relaxed font-body-md">
             Deploy from the terminal with the MicrOps CLI. It asks for the project name, repo, branch and port, then starts the build on your behalf.

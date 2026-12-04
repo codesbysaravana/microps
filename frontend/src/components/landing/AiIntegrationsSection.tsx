@@ -33,7 +33,7 @@ export const AiIntegrationsSection: React.FC = () => {
             Build assistance
           </span>
           <h2 className="font-headline-md text-4xl sm:text-5xl font-semibold leading-[1.1] text-[#F5F5F0]">
-            Infrastructure that thinks ahead.
+            Know the size and the fix before you ship.
           </h2>
         </div>
         <p className="lg:col-span-2 font-body-md text-base text-neutral-400 leading-relaxed">
