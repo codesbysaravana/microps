@@ -247,7 +247,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
           </p>
         </div>
 
-        <div className="flex items-center gap-3 self-start sm:self-auto">
+        <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
           {/* Search Box */}
           <div className="relative">
             <input

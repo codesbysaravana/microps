@@ -156,7 +156,7 @@ export const Dashboard: React.FC = () => {
       )}
 
       {/* Fixed Left Sidebar */}
-      <aside className="w-64 bg-canvas border-r border-line fixed inset-y-0 left-0 z-50 flex flex-col justify-between p-6 select-none">
+      <aside className="w-64 bg-canvas border-r border-line fixed inset-y-0 left-0 z-50 hidden lg:flex flex-col justify-between p-6 select-none">
         <div>
           {/* Logo Brand */}
           <div
@@ -253,11 +253,11 @@ export const Dashboard: React.FC = () => {
       </aside>
 
       {/* Main Container Shell */}
-      <div className="ml-64 flex-1 flex flex-col min-h-screen">
+      <div className="lg:ml-64 flex-1 min-w-0 flex flex-col min-h-screen">
         {/* Top Navbar */}
-        <header className="h-16 bg-canvas border-b border-line px-8 flex items-center justify-between sticky top-0 z-40 select-none">
+        <header className="h-16 bg-canvas border-b border-line px-4 sm:px-8 flex items-center justify-between gap-3 sticky top-0 z-40 select-none">
           {/* Interactive Search Box */}
-          <form onSubmit={handleSearchSubmit} className="relative w-72">
+          <form onSubmit={handleSearchSubmit} className="relative w-full max-w-72">
             <svg className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
@@ -271,7 +271,7 @@ export const Dashboard: React.FC = () => {
           </form>
 
           {/* Right Action Bar */}
-          <div className="flex items-center gap-6 font-sans text-xs text-text-secondary">
+          <div className="flex items-center gap-4 font-sans text-xs text-text-secondary shrink-0">
             {/* Profile Menu */}
             <div className="relative" ref={profileMenuRef}>
               <div
@@ -305,6 +305,19 @@ export const Dashboard: React.FC = () => {
             </div>
           </div>
         </header>
+
+        {/* Mobile section tabs (the sidebar is hidden below lg) */}
+        <nav className="lg:hidden flex gap-1 overflow-x-auto border-b border-line bg-canvas px-4 py-2 text-sm font-sans select-none">
+          {(['overview', 'projects', 'deploy', 'billing', 'settings'] as const).map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`shrink-0 px-3 py-1.5 rounded-pill capitalize ${activeTab === tab ? 'bg-surface border border-line text-gold' : 'text-text-secondary'}`}
+            >
+              {tab === 'deploy' ? 'Deployments' : tab}
+            </button>
+          ))}
+        </nav>
 
         {/* Main Content Area */}
         <main className="flex-1 bg-canvas p-6 sm:p-8 text-ink overflow-y-auto">
