@@ -252,8 +252,17 @@ export const Dashboard: React.FC = () => {
       <div className={`${collapsed ? 'lg:ml-16' : 'lg:ml-64'} flex-1 transition-[margin] duration-200 min-w-0 flex flex-col min-h-screen lg:min-h-0 bg-canvas lg:rounded-2xl lg:border lg:border-line lg:overflow-hidden`}>
         {/* Top Navbar */}
         <header className="h-16 bg-canvas border-b border-line px-4 sm:px-8 flex items-center justify-between gap-3 sticky top-0 z-40 select-none">
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="hidden sm:flex items-center gap-2 text-[13px] shrink-0 min-w-0">
+            <button onClick={() => setActiveTab('overview')} className="text-text-muted hover:text-ink transition-colors">MicrOps</button>
+            <span aria-hidden className="text-text-muted/50">/</span>
+            <span aria-current="page" className="text-ink font-medium truncate">
+              {({ overview: 'Overview', projects: 'Projects', deploy: 'Deployments', billing: 'Billing', settings: 'Settings' } as Record<TabType, string>)[activeTab]}
+            </span>
+          </nav>
+
           {/* Interactive Search Box */}
-          <form onSubmit={handleSearchSubmit} className="relative w-full max-w-72">
+          <form onSubmit={handleSearchSubmit} className="relative w-full max-w-72 sm:ml-auto">
             <svg className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
