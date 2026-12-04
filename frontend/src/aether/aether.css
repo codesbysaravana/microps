@@ -89,8 +89,8 @@
   --color-on-surface-variant: rgb(var(--c-text-secondary));
   --color-slate-gray: rgb(var(--c-text-muted));
   --color-terminal-violet: rgb(var(--c-info));
-  --font-headline-lg: 'IBM Plex Serif', serif;
-  --font-headline-md: 'IBM Plex Serif', serif;
+  --font-headline-lg: var(--font-sans);
+  --font-headline-md: var(--font-sans);
   --font-body-lg: 'Inter', sans-serif;
   --font-body-md: 'Inter', sans-serif;
   --font-label-mono: 'JetBrains Mono', monospace;

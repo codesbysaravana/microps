@@ -19,10 +19,10 @@ export const Card: React.FC<CardProps> = ({
   variant = 'default',
   padding = 'md',
 }) => {
-  const base = 'rounded-xl border transition-colors';
+  const base = 'rounded-surface border transition-colors';
   const variants = {
-    default: 'bg-surface border-border-subtle',
-    elevated: 'bg-surface-elevated border-border-subtle',
+    default: 'bg-surface border-line',
+    elevated: 'bg-surface-elevated border-line',
     accent: 'bg-surface border-gold/30',
   };
   const paddings = {
@@ -163,7 +163,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   const sizeClasses = size === 'sm' ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs';
 
   return (
-    <span className={`inline-flex items-center gap-1.5 ${sizeClasses} rounded border font-mono font-bold uppercase tracking-wider ${c.bg} ${c.text}`}>
+    <span className={`inline-flex items-center gap-1.5 ${sizeClasses} rounded-pill border font-eyebrow font-normal uppercase tracking-wider ${c.bg} ${c.text}`}>
       <span className={`w-1.5 h-1.5 rounded-full ${c.dot}`} />
       <span>{displayLabel}</span>
     </span>
@@ -199,7 +199,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
 export const Input: React.FC<InputProps> = ({ className = '', ...props }) => {
   return (
     <input
-      className={`w-full bg-obsidian border border-border-subtle rounded-lg px-3 py-2.5 text-ivory text-sm font-mono focus:border-gold focus:outline-none transition-colors ${className}`}
+      className={`w-full bg-canvas border border-line rounded-control px-3 py-2.5 text-ivory text-sm font-mono focus:border-gold focus:outline-none transition-colors ${className}`}
       {...props}
     />
   );
@@ -214,7 +214,7 @@ interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
 export const Select: React.FC<SelectProps> = ({ className = '', children, ...props }) => {
   return (
     <select
-      className={`w-full bg-obsidian border border-border-subtle rounded-lg px-3 py-2.5 text-ivory text-sm font-mono focus:border-gold focus:outline-none transition-colors ${className}`}
+      className={`w-full bg-canvas border border-line rounded-control px-3 py-2.5 text-ivory text-sm font-mono focus:border-gold focus:outline-none transition-colors ${className}`}
       {...props}
     >
       {children}

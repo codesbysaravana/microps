@@ -150,46 +150,41 @@ export const Dashboard: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-obsidian text-ivory selection:bg-gold selection:text-obsidian font-body-md flex">
+    <div data-theme="dark" data-force-dark className="min-h-screen bg-canvas text-ink selection:bg-gold selection:text-obsidian font-sans flex">
       {toastMessage && (
         <Toast message={toastMessage} type="info" onDismiss={() => setToastMessage(null)} />
       )}
 
       {/* Fixed Left Sidebar */}
-      <aside className="w-64 bg-obsidian border-r border-border-subtle fixed inset-y-0 left-0 z-50 flex flex-col justify-between p-6 select-none">
+      <aside className="w-64 bg-canvas border-r border-line fixed inset-y-0 left-0 z-50 flex flex-col justify-between p-6 select-none">
         <div>
           {/* Logo Brand */}
           <div
             onClick={() => { setActiveTab('overview'); navigate('/'); }}
             className="cursor-pointer mb-8 flex items-center gap-3"
           >
-            <div className="w-9 h-9 rounded-lg bg-gold flex items-center justify-center text-obsidian font-bold shadow-[0_0_15px_rgba(201,152,45,0.2)]">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-            </div>
+            <div className="size-5 rounded-[5px] bg-gold" />
             <div>
-              <div className="font-headline-md text-xl font-bold text-ivory tracking-tight leading-none">MicrOps</div>
-              <div className="font-mono text-[10px] text-text-muted mt-1">v2.4.0-stable</div>
+              <div className="text-lg font-semibold text-ink tracking-tight leading-none">MicrOps</div>
             </div>
           </div>
 
           {/* Primary Action: + New Deploy */}
           <button
             onClick={() => setActiveTab('deploy')}
-            className="w-full py-2.5 px-4 bg-gold hover:bg-gold-hover text-obsidian font-mono font-bold text-xs rounded-md shadow-sm mb-6 flex items-center justify-center gap-2 transition-colors uppercase tracking-wider"
+            className="w-full py-2.5 px-4 bg-ink hover:bg-ink/90 text-canvas font-sans font-medium text-sm rounded-pill mb-6 flex items-center justify-center gap-2 transition-colors"
           >
             <span className="text-sm font-bold leading-none">+</span>
             <span>New Deploy</span>
           </button>
 
           {/* Clean 5-Item Navigation */}
-          <nav className="space-y-1 font-mono text-xs">
+          <nav className="space-y-1 font-sans text-sm">
             <button
               onClick={() => setActiveTab('overview')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-md transition-all ${activeTab === 'overview'
-                  ? 'bg-surface border border-gold/30 text-gold font-medium'
-                  : 'text-text-secondary hover:text-ivory hover:bg-surface'
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-control transition-all ${activeTab === 'overview'
+                  ? 'bg-surface border border-line text-gold font-medium'
+                  : 'text-text-secondary hover:text-ink hover:bg-surface'
                 }`}
             >
               <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -200,9 +195,9 @@ export const Dashboard: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('projects')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-md transition-all ${activeTab === 'projects'
-                  ? 'bg-surface border border-gold/30 text-gold font-medium'
-                  : 'text-text-secondary hover:text-ivory hover:bg-surface'
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-control transition-all ${activeTab === 'projects'
+                  ? 'bg-surface border border-line text-gold font-medium'
+                  : 'text-text-secondary hover:text-ink hover:bg-surface'
                 }`}
             >
               <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -213,9 +208,9 @@ export const Dashboard: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('deploy')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-md transition-all ${activeTab === 'deploy'
-                  ? 'bg-surface border border-gold/30 text-gold font-medium'
-                  : 'text-text-secondary hover:text-ivory hover:bg-surface'
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-control transition-all ${activeTab === 'deploy'
+                  ? 'bg-surface border border-line text-gold font-medium'
+                  : 'text-text-secondary hover:text-ink hover:bg-surface'
                 }`}
             >
               <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -226,9 +221,9 @@ export const Dashboard: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('billing')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-md transition-all ${activeTab === 'billing'
-                  ? 'bg-surface border border-gold/30 text-gold font-medium'
-                  : 'text-text-secondary hover:text-ivory hover:bg-surface'
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-control transition-all ${activeTab === 'billing'
+                  ? 'bg-surface border border-line text-gold font-medium'
+                  : 'text-text-secondary hover:text-ink hover:bg-surface'
                 }`}
             >
               <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -240,12 +235,12 @@ export const Dashboard: React.FC = () => {
         </div>
 
         {/* Bottom Nav */}
-        <div className="pt-4 border-t border-border-subtle space-y-1 font-mono text-xs">
+        <div className="pt-4 border-t border-line space-y-1 font-sans text-sm">
           <button
             onClick={() => setActiveTab('settings')}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-md transition-all ${activeTab === 'settings'
-                ? 'bg-surface border border-gold/30 text-gold font-medium'
-                : 'text-text-secondary hover:text-ivory hover:bg-surface'
+            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-control transition-all ${activeTab === 'settings'
+                ? 'bg-surface border border-line text-gold font-medium'
+                : 'text-text-secondary hover:text-ink hover:bg-surface'
               }`}
           >
             <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -260,7 +255,7 @@ export const Dashboard: React.FC = () => {
       {/* Main Container Shell */}
       <div className="ml-64 flex-1 flex flex-col min-h-screen">
         {/* Top Navbar */}
-        <header className="h-16 bg-surface border-b border-border-subtle px-8 flex items-center justify-between sticky top-0 z-40 select-none">
+        <header className="h-16 bg-canvas border-b border-line px-8 flex items-center justify-between sticky top-0 z-40 select-none">
           {/* Interactive Search Box */}
           <form onSubmit={handleSearchSubmit} className="relative w-72">
             <svg className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -271,13 +266,13 @@ export const Dashboard: React.FC = () => {
               placeholder="Search resources... (Enter)"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-obsidian border border-border-subtle rounded-md pl-9 pr-4 py-1.5 text-xs text-ivory placeholder:text-text-muted focus:border-gold focus:outline-none font-mono transition-colors"
+              className="w-full bg-surface border border-line rounded-pill pl-9 pr-4 py-2 text-xs text-ink placeholder:text-text-muted focus:border-gold focus:outline-none font-sans transition-colors"
             />
           </form>
 
           {/* Right Action Bar */}
-          <div className="flex items-center gap-6 font-mono text-xs text-text-secondary">
-            <div className="flex items-center gap-2 px-3 py-1 rounded bg-surface-elevated border border-border-subtle text-[11px]">
+          <div className="flex items-center gap-6 font-sans text-xs text-text-secondary">
+            <div className="flex items-center gap-2 px-3 py-1 rounded-pill bg-surface border border-line text-[11px]">
               <span className="w-2 h-2 rounded-full bg-success"></span>
               <span>AWS ECS Fargate: Active</span>
             </div>
@@ -295,7 +290,7 @@ export const Dashboard: React.FC = () => {
               </div>
 
               {isProfileMenuOpen && (
-                <div className="absolute right-0 mt-2 w-56 bg-surface-elevated border border-border-subtle rounded-lg shadow-2xl py-2 animate-scaleIn z-[150] font-sans">
+                <div className="absolute right-0 mt-2 w-56 bg-surface-elevated border border-line rounded-surface shadow-2xl py-2 animate-scaleIn z-[150] font-sans">
                   <div className="px-4 py-2 border-b border-border-subtle/50 mb-1">
                     <p className="text-sm font-semibold text-ivory truncate">{user?.name || 'Operator'}</p>
                     <p className="text-xs text-text-muted truncate mt-0.5">{user?.email || 'admin@microps.in'}</p>
@@ -317,7 +312,7 @@ export const Dashboard: React.FC = () => {
         </header>
 
         {/* Main Content Area */}
-        <main className="flex-1 bg-obsidian p-6 sm:p-8 text-ivory overflow-y-auto">
+        <main className="flex-1 bg-canvas p-6 sm:p-8 text-ink overflow-y-auto">
           {activeTab === 'overview' && (
             <OverviewSection onNewDeploy={() => setActiveTab('deploy')} />
           )}
