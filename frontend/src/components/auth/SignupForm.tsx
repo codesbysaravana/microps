@@ -41,7 +41,7 @@ export const SignupForm: React.FC = () => {
       <div className="w-full space-y-8">
         {/* Title & Subtitle */}
         <div className="space-y-3">
-          <h1 className="font-headline-lg text-3xl sm:text-4xl font-semibold text-ivory tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-semibold text-ivory tracking-tight">
             Create your account
           </h1>
           <p className="font-body-md text-sm sm:text-base text-neutral-400">
@@ -53,7 +53,7 @@ export const SignupForm: React.FC = () => {
         {error && (
           <div
             role="alert"
-            className="p-2.5 rounded bg-red-950/40 border border-red-500/50 text-red-300 text-xs font-mono animate-in fade-in duration-200"
+            className="p-2.5 rounded-control bg-red-950/40 border border-red-500/50 text-red-300 text-xs font-mono animate-in fade-in duration-200"
           >
             {error}
           </div>
@@ -74,7 +74,7 @@ export const SignupForm: React.FC = () => {
                 id="signup-name"
                 type="text"
                 placeholder="Your name"
-                className="w-full bg-surface-elevated border border-white/10 focus:border-gold/70 focus:ring-2 focus:ring-gold/20 focus:outline-none rounded-xl px-4 py-3.5 text-ivory placeholder:text-neutral-600 font-mono text-sm transition-colors"
+                className="w-full bg-surface border border-line focus:border-gold/70 focus:ring-2 focus:ring-gold/20 focus:outline-none rounded-control px-4 py-3.5 text-ink placeholder:text-neutral-600 font-sans text-sm transition-colors"
                 {...register('name')}
               />
               {errors.name && (
@@ -96,7 +96,7 @@ export const SignupForm: React.FC = () => {
                 id="signup-email"
                 type="email"
                 placeholder="name@company.com"
-                className="w-full bg-surface-elevated border border-white/10 focus:border-gold/70 focus:ring-2 focus:ring-gold/20 focus:outline-none rounded-xl px-4 py-3.5 text-ivory placeholder:text-neutral-600 font-mono text-sm transition-colors"
+                className="w-full bg-surface border border-line focus:border-gold/70 focus:ring-2 focus:ring-gold/20 focus:outline-none rounded-control px-4 py-3.5 text-ink placeholder:text-neutral-600 font-sans text-sm transition-colors"
                 {...register('email')}
               />
               {errors.email && (
@@ -118,7 +118,7 @@ export const SignupForm: React.FC = () => {
                 id="signup-org"
                 type="text"
                 placeholder="Your team or company"
-                className="w-full bg-surface-elevated border border-white/10 focus:border-gold/70 focus:ring-2 focus:ring-gold/20 focus:outline-none rounded-xl px-4 py-3.5 text-ivory placeholder:text-neutral-600 font-mono text-sm transition-colors"
+                className="w-full bg-surface border border-line focus:border-gold/70 focus:ring-2 focus:ring-gold/20 focus:outline-none rounded-control px-4 py-3.5 text-ink placeholder:text-neutral-600 font-sans text-sm transition-colors"
                 {...register('organization')}
               />
             </div>
@@ -135,7 +135,7 @@ export const SignupForm: React.FC = () => {
                 id="signup-password"
                 type="password"
                 placeholder="••••••••••••"
-                className="w-full bg-surface-elevated border border-white/10 focus:border-gold/70 focus:ring-2 focus:ring-gold/20 focus:outline-none rounded-xl px-4 py-3.5 text-ivory placeholder:text-neutral-600 font-mono text-sm transition-colors"
+                className="w-full bg-surface border border-line focus:border-gold/70 focus:ring-2 focus:ring-gold/20 focus:outline-none rounded-control px-4 py-3.5 text-ink placeholder:text-neutral-600 font-sans text-sm transition-colors"
                 {...register('password')}
               />
               {errors.password && (
@@ -151,7 +151,7 @@ export const SignupForm: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3.5 rounded-xl bg-gold hover:bg-gold-hover text-[#131313] font-mono text-sm font-bold uppercase tracking-wider transition-all flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99]"
+              className="w-full py-3.5 rounded-xl bg-ink hover:bg-ink/90 text-canvas font-sans text-sm font-medium transition-all flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99]"
             >
               <span>{isSubmitting ? 'Creating account...' : 'Create Account'}</span>
               {!isSubmitting && (
@@ -172,11 +172,11 @@ export const SignupForm: React.FC = () => {
 
           {/* Divider */}
           <div className="relative flex py-4 items-center select-none">
-            <div className="flex-grow border-t border-white/10"></div>
-            <span className="flex-shrink mx-4 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">
+            <div className="flex-grow border-t border-line"></div>
+            <span className="flex-shrink mx-4 font-eyebrow text-[10px] text-neutral-500 uppercase tracking-widest">
               OR
             </span>
-            <div className="flex-grow border-t border-white/10"></div>
+            <div className="flex-grow border-t border-line"></div>
           </div>
 
           {/* Social Logins */}
@@ -184,7 +184,7 @@ export const SignupForm: React.FC = () => {
             <button
               type="button"
               onClick={() => window.location.href = 'https://microps.in/api/v1/github/auth'}
-              className="w-full flex items-center justify-center py-3 border border-white/10 rounded-xl hover:border-white/25 transition-colors group text-neutral-200 hover:text-white font-mono text-xs sm:text-sm gap-2.5"
+              className="w-full flex items-center justify-center py-3 border border-line rounded-pill hover:border-line-strong transition-colors group text-neutral-200 hover:text-white font-sans text-sm gap-2.5"
             >
               <svg className="w-4 h-4 text-neutral-400 group-hover:text-gold transition-colors shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -194,7 +194,7 @@ export const SignupForm: React.FC = () => {
             <button
               type="button"
               onClick={() => window.location.href = 'https://microps.in/api/v1/google/auth'}
-              className="w-full flex items-center justify-center py-3 border border-white/10 rounded-xl hover:border-white/25 transition-colors group text-neutral-200 hover:text-white font-mono text-xs sm:text-sm gap-2.5"
+              className="w-full flex items-center justify-center py-3 border border-line rounded-pill hover:border-line-strong transition-colors group text-neutral-200 hover:text-white font-sans text-sm gap-2.5"
             >
               <svg className="w-4 h-4 text-neutral-400 group-hover:text-gold transition-colors shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />

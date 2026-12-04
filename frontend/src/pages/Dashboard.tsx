@@ -272,11 +272,6 @@ export const Dashboard: React.FC = () => {
 
           {/* Right Action Bar */}
           <div className="flex items-center gap-6 font-sans text-xs text-text-secondary">
-            <div className="flex items-center gap-2 px-3 py-1 rounded-pill bg-surface border border-line text-[11px]">
-              <span className="w-2 h-2 rounded-full bg-success"></span>
-              <span>AWS ECS Fargate: Active</span>
-            </div>
-
             {/* Profile Menu */}
             <div className="relative" ref={profileMenuRef}>
               <div
