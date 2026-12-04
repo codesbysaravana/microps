@@ -42,37 +42,41 @@ export const HeroSection: React.FC = () => {
         </div>
 
         {/* Subtitle Storytelling */}
-        <p className="font-body-md text-base sm:text-lg lg:text-xl text-neutral-400 max-w-2xl leading-relaxed mb-12 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-150">
-          Invisible complexity, total control. Architect, scale, and secure your infrastructure with surgical precision.
+        <p className="font-body-md text-base sm:text-lg lg:text-xl text-neutral-400 max-w-xl leading-relaxed mb-10 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-150">
+          Build, test and deploy to your own AWS account, with live logs and no pipeline config to write.
         </p>
 
-        {/* Premium Cinematic CTA */}
-        <div className="animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-300">
+        {/* CTAs */}
+        <div className="flex flex-wrap items-center justify-center gap-3 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-300">
           <Link
             to="/signup"
-            className="inline-flex items-center gap-3 px-9 py-4 rounded bg-[#D4AF37] hover:bg-[#e2bd44] text-[#131313] font-mono text-xs sm:text-sm font-bold tracking-widest uppercase shadow-[0_0_14px_rgba(212,175,55,0.12)] hover:shadow-[0_0_22px_rgba(212,175,55,0.22)] transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0"
+            className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-[#D4AF37] hover:bg-[#e2bd44] text-[#131313] font-mono text-xs sm:text-sm font-bold tracking-widest uppercase shadow-[0_0_14px_rgba(212,175,55,0.12)] hover:shadow-[0_0_22px_rgba(212,175,55,0.22)] transition-all duration-300"
           >
-            <span>START DEPLOYING</span>
-            <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <span>Start deploying</span>
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </Link>
+          <Link
+            to="/docs"
+            className="inline-flex items-center px-8 py-3.5 rounded-full border border-white/15 hover:border-white/30 text-neutral-200 font-mono text-xs sm:text-sm tracking-widest uppercase transition-colors"
+          >
+            Read the docs
+          </Link>
         </div>
 
-        {/* Architectural Telemetry Hint */}
-        <div className="mt-16 pt-8 border-t border-[#2A2A2A]/40 w-full flex flex-wrap items-center justify-center gap-8 text-neutral-500 font-mono text-xs uppercase tracking-wider">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-neutral-400 animate-pulse"></span>
-            <span>99.99% SLA Guarantee</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#D4AF37]"></span>
-            <span>Sub-10ms Cold Starts</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-purple-400"></span>
-            <span>Multi-Cloud Mesh</span>
-          </div>
+        {/* Stats row */}
+        <div className="mt-16 pt-8 border-t border-white/10 w-full grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-0 sm:divide-x divide-white/10">
+          {[
+            ['Your AWS', 'Deploys into your own account'],
+            ['Live logs', 'Build output streamed as it runs'],
+            ['Open source', 'Read the code, run it yourself'],
+          ].map(([title, caption]) => (
+            <div key={title} className="px-6">
+              <div className="font-headline-md text-2xl text-[#F5F5F0]">{title}</div>
+              <div className="mt-1 font-mono text-[11px] uppercase tracking-wider text-neutral-500">{caption}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
