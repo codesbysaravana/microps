@@ -1,89 +1,84 @@
 import React, { useState } from 'react';
+import flowArt from '../../assets/pipeline-flow.svg';
+
+// Sample data for illustration only. Stage names and timings are not live numbers.
+const stages = [
+  { id: 1, name: 'Clone repository', status: 'COMPLETE', time: '2s' },
+  { id: 2, name: 'Build container image', status: 'COMPLETE', time: '58s' },
+  { id: 3, name: 'Push to ECR', status: 'COMPLETE', time: '12s' },
+  { id: 4, name: 'Deploy to ECS Fargate', status: 'ACTIVE', time: '' },
+];
 
 export const VisualPipelineSection: React.FC = () => {
-  const [activeStage, setActiveStage] = useState(2);
-
-  const stages = [
-    { id: 1, name: 'AST & Syntax Check', status: 'COMPLETE', time: '0.4s' },
-    { id: 2, name: 'Neural Security Sandbox', status: 'ACTIVE', time: '1.2s' },
-    { id: 3, name: 'Canary Multi-Region Sync', status: 'PENDING', time: '—' },
-    { id: 4, name: 'Global Edge Ingress', status: 'PENDING', time: '—' },
-  ];
+  const [activeStage, setActiveStage] = useState(4);
 
   return (
     <section id="pipeline" className="py-24 px-6 sm:px-12 max-w-6xl mx-auto select-none border-t border-[#1C1B1B]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Storytelling left column */}
+        {/* Story column */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="inline-block px-3 py-1 rounded bg-gold/10 text-gold font-mono text-xs uppercase tracking-widest font-bold">
+          <span className="inline-block rounded-md border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
             Autonomous Pipelines
-          </div>
-          <h2 className="font-headline-md text-3xl sm:text-4xl font-semibold text-[#F5F5F0]">
+          </span>
+          <h2 className="font-headline-md text-4xl sm:text-5xl font-semibold leading-[1.1] text-[#F5F5F0]">
             From Git push to global edge in seconds.
           </h2>
           <p className="font-body-md text-sm sm:text-base text-neutral-400 leading-relaxed">
-            Watch your build artifacts stream through our zero-trust verification pipeline. Every commit is containerized, scanned for zero-day vulnerabilities, and deployed across 64 global regions simultaneously.
+            Connect a repo and every push is built into a container image, pushed to your registry and deployed to your own AWS account, with the logs streaming live.
           </p>
-
-          <div className="pt-4 font-mono text-xs text-neutral-300 space-y-2.5">
-            <div className="flex items-center gap-2.5">
-              <span className="text-neutral-400 font-bold">✓</span>
-              <span>Zero build queue waiting time</span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <span className="text-neutral-400 font-bold">✓</span>
-              <span>Instant rollback capability on failed health checks</span>
-            </div>
-          </div>
         </div>
 
-        {/* Floating Pipeline Preview Window */}
-        <div className="lg:col-span-7 bg-[#131313] border border-[#2A2A2A] rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-          <div className="flex items-center justify-between border-b border-[#2A2A2A] pb-4 mb-6 font-mono text-xs">
-            <div className="flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-neutral-400 animate-pulse"></span>
-              <span className="text-white font-bold">microps-core/pipeline-stream</span>
-            </div>
-            <span className="text-neutral-500">Commit #4f8a2c • Production</span>
+        {/* Product card with art banner */}
+        <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0A0A0A] overflow-hidden">
+          <div className="relative aspect-[8/3] bg-black overflow-hidden">
+            <img src={flowArt} alt="Commit dots flowing along a dotted line through three containers to a cloud" draggable={false} className="absolute inset-0 w-full h-full object-cover select-none" />
+            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-[#0A0A0A]" />
           </div>
 
-          {/* Interactive Pipeline Stages */}
-          <div className="space-y-3 mb-6">
-            {stages.map((stg) => (
-              <div
-                key={stg.id}
-                onClick={() => setActiveStage(stg.id)}
-                className={`p-4 rounded-xl border transition-all duration-300 flex items-center justify-between cursor-pointer font-mono text-xs ${
-                  activeStage === stg.id
-                    ? 'bg-[#1C1B1B] border-gold shadow-[0_0_20px_rgba(212,175,55,0.15)] translate-x-1'
-                    : 'bg-[#161616] border-[#2A2A2A] hover:border-neutral-600'
-                }`}
-              >
-                <div className="flex items-center gap-4">
-                  <div className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-[11px] ${
-                    stg.status === 'COMPLETE'
-                      ? 'bg-neutral-800/80 text-neutral-300 border border-neutral-600/40'
-                      : stg.status === 'ACTIVE'
-                      ? 'bg-gold/20 text-gold border border-gold animate-pulse'
-                      : 'bg-neutral-900 text-neutral-500 border border-neutral-800'
-                  }`}>
-                    {stg.status === 'COMPLETE' ? '✓' : stg.id}
-                  </div>
-                  <div>
-                    <div className="text-white font-medium">{stg.name}</div>
-                    <div className="text-neutral-500 text-[10px]">{stg.status === 'ACTIVE' ? 'Running cryptographic verification...' : 'Pipeline Stage'}</div>
-                  </div>
+          <div className="px-5 sm:px-6 pb-6 -mt-4 relative">
+            <div className="rounded-2xl border border-white/10 bg-[#111] overflow-hidden">
+              <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-white/10 font-mono text-xs">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-2 h-2 rounded-full bg-gold animate-pulse shrink-0" />
+                  <span className="text-ivory truncate">acme/storefront</span>
                 </div>
-                <div className="flex items-center gap-3">
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                    stg.status === 'COMPLETE' ? 'bg-neutral-800 text-neutral-300' : stg.status === 'ACTIVE' ? 'bg-gold/15 text-gold' : 'text-neutral-600'
-                  }`}>
-                    {stg.status}
-                  </span>
-                  <span className="text-neutral-400 w-10 text-right">{stg.time}</span>
-                </div>
+                <span className="px-2.5 py-1 rounded-full border border-white/10 text-neutral-400">Sample run</span>
               </div>
-            ))}
+              <ul className="px-2 py-2">
+                {stages.map((stg) => (
+                  <li
+                    key={stg.id}
+                    onClick={() => setActiveStage(stg.id)}
+                    className={`flex items-center justify-between gap-4 rounded-xl px-3 py-2.5 cursor-pointer font-mono text-xs transition-colors ${
+                      activeStage === stg.id ? 'bg-white/[0.04]' : 'hover:bg-white/[0.02]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold border ${
+                          stg.status === 'COMPLETE'
+                            ? 'bg-white/5 text-neutral-300 border-white/10'
+                            : 'bg-gold/15 text-gold border-gold/40'
+                        }`}
+                      >
+                        {stg.status === 'COMPLETE' ? '✓' : stg.id}
+                      </span>
+                      <span className="text-neutral-200 text-sm font-body-md">{stg.name}</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="text-neutral-500">{stg.time}</span>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full border text-[10px] ${
+                          stg.status === 'ACTIVE' ? 'bg-gold/10 text-gold border-gold/30' : 'border-white/10 text-neutral-400'
+                        }`}
+                      >
+                        {stg.status === 'ACTIVE' ? 'Running' : 'Passed'}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
