@@ -239,11 +239,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
       {/* Header Section */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border-subtle/40">
         <div>
-          <h1 className="font-headline-md text-3xl sm:text-4xl font-bold text-ivory tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-semibold text-ink tracking-tight">
             Projects
           </h1>
           <p className="text-sm sm:text-base text-text-secondary mt-1 font-body-md">
-            Manage your distributed microservices and AWS ECS Fargate workloads.
+            Your deployed projects.
           </p>
         </div>
 
@@ -255,7 +255,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
               placeholder="Search projects..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-44 sm:w-56 bg-obsidian border border-border-subtle rounded-lg pl-8 pr-3 py-2 text-xs text-ivory placeholder:text-text-muted focus:border-gold focus:outline-none font-mono"
+              className="w-44 sm:w-56 bg-surface border border-line rounded-pill pl-8 pr-3 py-2 text-xs text-ink placeholder:text-text-muted focus:border-gold focus:outline-none font-sans"
             />
             <svg className="w-3.5 h-3.5 text-text-muted absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -265,7 +265,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
           {/* Link BYOC Button */}
           <button
             onClick={() => setIsBYOCModalOpen(true)}
-            className="px-4 py-2 bg-surface-tertiary hover:bg-surface-elevated text-ivory border border-border-subtle hover:border-gold/30 font-mono text-xs font-bold uppercase tracking-wider rounded-lg transition-all flex items-center gap-1.5 shrink-0"
+            className="px-4 py-2 bg-surface hover:bg-surface-elevated text-ink border border-line hover:border-line-strong font-sans text-sm font-medium rounded-pill transition-all flex items-center gap-1.5 shrink-0"
           >
             <svg className="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
@@ -276,7 +276,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
           {/* New Project Button */}
           <button
             onClick={onNewProject}
-            className="px-4 py-2 bg-gold hover:bg-gold-hover text-obsidian font-mono text-xs font-bold uppercase tracking-wider rounded-lg transition-all flex items-center gap-1.5 shrink-0 shadow-[0_0_15px_rgba(201,152,45,0.2)]"
+            className="px-4 py-2 bg-ink hover:bg-ink/90 text-canvas font-sans text-sm font-medium rounded-pill transition-all flex items-center gap-1.5 shrink-0 "
           >
             <span className="text-sm leading-none">+</span>
             <span>New Project</span>
@@ -291,41 +291,39 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
           description={
             searchQuery
               ? 'Try adjusting your search criteria or filter terms.'
-              : 'Connect your GitHub repository and launch your first AWS ECS Fargate microservice.'
+              : 'Connect a GitHub repository and deploy your first project.'
           }
           action={
             <button
               onClick={onNewProject}
-              className="px-4 py-2 bg-gold hover:bg-gold-hover text-obsidian font-mono text-xs font-bold uppercase tracking-wider rounded-lg transition-all"
+              className="px-4 py-2 bg-ink hover:bg-ink/90 text-canvas font-sans text-sm font-medium rounded-pill transition-all"
             >
-              + Launch Microservice
+              + Deploy a project
             </button>
           }
         />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project, index) => {
-            const isProd = !project.branch || project.branch === 'main' || project.branch === 'production' || project.branch === 'prod';
-            const displayId = `prj-${project.id.toString().slice(0, 6).padEnd(6, 'a')}`;
 
             return (
               <div
                 key={project.id}
-                className="group bg-surface hover:bg-surface-elevated border border-border-subtle hover:border-gold/40 rounded-xl p-6 transition-all duration-300 flex flex-col justify-between shadow-sm min-h-[220px]"
+                className="group bg-surface hover:bg-surface-elevated border border-line hover:border-line-strong rounded-surface p-6 transition-all duration-300 flex flex-col justify-between min-h-[220px]"
               >
                 <div>
                   {/* Top Row: Icon + Title + Actions */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="w-11 h-11 rounded-lg bg-obsidian border border-border-subtle flex items-center justify-center text-ivory shrink-0 shadow-inner group-hover:border-gold/30 transition-colors">
+                      <div className="w-11 h-11 rounded-control bg-canvas border border-border-subtle flex items-center justify-center text-ivory shrink-0 shadow-inner group-hover:border-gold/30 transition-colors">
                         {getProjectIcon(project.name, index)}
                       </div>
                       <div className="min-w-0">
-                        <h3 className="font-headline-md font-semibold text-lg text-ivory truncate group-hover:text-gold transition-colors">
+                        <h3 className="font-semibold text-lg text-ink truncate group-hover:text-gold transition-colors">
                           {project.name}
                         </h3>
                         <div className="font-mono text-[11px] text-text-muted mt-0.5 truncate">
-                          ID: {displayId}
+                          #{project.id}
                         </div>
                       </div>
                     </div>
@@ -338,7 +336,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
                           target="_blank"
                           rel="noreferrer"
                           title="Open Live Production URL"
-                          className="p-1.5 rounded-lg bg-surface-tertiary hover:bg-gold/20 text-text-secondary hover:text-gold border border-border-subtle transition"
+                          className="p-1.5 rounded-full bg-surface-tertiary hover:bg-gold/20 text-text-secondary hover:text-gold border border-border-subtle transition"
                         >
                           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -348,7 +346,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
                       <button
                         onClick={() => handleOpenEdit(project)}
                         title="Configure Settings"
-                        className="p-1.5 rounded-lg bg-surface-tertiary hover:bg-gold/20 text-text-secondary hover:text-gold border border-border-subtle transition"
+                        className="p-1.5 rounded-full bg-surface-tertiary hover:bg-gold/20 text-text-secondary hover:text-gold border border-border-subtle transition"
                       >
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -358,7 +356,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
                       <button
                         onClick={() => handleDeleteClick(project.id, project.name)}
                         title="Delete Project"
-                        className="p-1.5 rounded-lg bg-error/10 hover:bg-error/20 text-error/80 hover:text-error border border-error/30 transition"
+                        className="p-1.5 rounded-full bg-error/10 hover:bg-error/20 text-error/80 hover:text-error border border-error/30 transition"
                       >
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -370,23 +368,16 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
                   {/* Middle Row: 2 Columns (Environment & Orchestration) */}
                   <div className="grid grid-cols-2 gap-4 my-6 py-4 border-y border-border-subtle/50">
                     <div>
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-text-muted font-medium mb-1.5">
-                        ENVIRONMENT
+                      <div className="font-eyebrow text-[10px] uppercase tracking-wider text-text-muted mb-1.5">
+                        BRANCH
                       </div>
-                      <div className="flex items-center gap-2">
-                        <span className={`w-2 h-2 rounded-full ${isProd ? 'bg-success shadow-[0_0_6px_#34C759]' : 'bg-info shadow-[0_0_6px_#5E8BFF]'}`}></span>
-                        <span className="text-xs font-mono text-ivory">
-                          {isProd ? 'Production' : 'Staging'}
-                        </span>
-                      </div>
+                      <div className="text-xs font-mono text-ink truncate">{project.branch || 'main'}</div>
                     </div>
                     <div>
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-text-muted font-medium mb-1.5">
-                        ORCHESTRATION
+                      <div className="font-eyebrow text-[10px] uppercase tracking-wider text-text-muted mb-1.5">
+                        RUNTIME
                       </div>
-                      <div className="text-xs font-mono text-ivory">
-                        1 task (Fargate)
-                      </div>
+                      <div className="text-xs font-mono text-ink truncate">{project.language || project.framework || 'Not detected'}</div>
                     </div>
                   </div>
 
@@ -397,10 +388,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
                         href={project.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-obsidian/80 border border-gold/40 hover:border-gold hover:bg-gold/10 text-ivory transition-all group/link shadow-inner"
+                        className="flex items-center justify-between px-3.5 py-2.5 rounded-control bg-canvas/80 border border-gold/40 hover:border-gold hover:bg-gold/10 text-ivory transition-all group/link shadow-inner"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <span className="w-2 h-2 rounded-full bg-success animate-pulse shrink-0 shadow-[0_0_8px_#34C759]"></span>
+                          <span className="w-2 h-2 rounded-full bg-gold shrink-0"></span>
                           <span className="font-mono text-xs font-semibold text-gold truncate group-hover/link:underline">
                             {project.liveUrl.replace(/^https?:\/\//, '')}
                           </span>
@@ -416,7 +407,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
                 {/* Bottom Row: Footer */}
                 <div className="flex items-center justify-between font-mono text-xs pt-1">
                   <span className="text-text-muted text-[11px]">
-                    Last updated {timeAgo(project.created_at)}
+                    Created {timeAgo(project.created_at)}
                   </span>
                   <button
                     onClick={() => handleOpenEdit(project)}
@@ -437,9 +428,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
       {/* Configuration Modal */}
       {editingProject && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4">
-          <div className="bg-surface border border-border-subtle rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-surface border border-line rounded-panel p-6 max-w-md w-full shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-border-subtle pb-4">
-              <h3 className="text-lg font-headline-md font-bold text-ivory">Configure {editingProject.name}</h3>
+              <h3 className="text-lg font-semibold text-ink">Configure {editingProject.name}</h3>
               <button
                 onClick={() => setEditingProject(null)}
                 className="text-text-secondary hover:text-ivory transition p-1"
@@ -460,7 +451,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
                   value={editForm.branch}
                   onChange={(e) => setEditForm({ ...editForm, branch: e.target.value })}
                   placeholder="main"
-                  className="w-full bg-obsidian border border-border-subtle rounded-xl px-3.5 py-2.5 text-xs text-ivory focus:outline-none focus:border-gold font-mono transition"
+                  className="w-full bg-canvas border border-line rounded-control px-3.5 py-2.5 text-xs text-ink focus:outline-none focus:border-gold font-mono transition"
                 />
               </div>
 
@@ -473,7 +464,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
                   value={editForm.installCommand}
                   onChange={(e) => setEditForm({ ...editForm, installCommand: e.target.value })}
                   placeholder="npm install"
-                  className="w-full bg-obsidian border border-border-subtle rounded-xl px-3.5 py-2.5 text-xs text-ivory focus:outline-none focus:border-gold font-mono transition"
+                  className="w-full bg-canvas border border-line rounded-control px-3.5 py-2.5 text-xs text-ink focus:outline-none focus:border-gold font-mono transition"
                 />
               </div>
 
@@ -486,7 +477,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
                   value={editForm.buildCommand}
                   onChange={(e) => setEditForm({ ...editForm, buildCommand: e.target.value })}
                   placeholder="npm run build"
-                  className="w-full bg-obsidian border border-border-subtle rounded-xl px-3.5 py-2.5 text-xs text-ivory focus:outline-none focus:border-gold font-mono transition"
+                  className="w-full bg-canvas border border-line rounded-control px-3.5 py-2.5 text-xs text-ink focus:outline-none focus:border-gold font-mono transition"
                 />
               </div>
 
@@ -494,14 +485,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
                 <button
                   type="button"
                   onClick={() => setEditingProject(null)}
-                  className="px-4 py-2 rounded-xl bg-surface-tertiary hover:bg-surface-elevated text-text-secondary hover:text-ivory text-xs font-mono transition"
+                  className="px-4 py-2 rounded-pill bg-surface-tertiary hover:bg-surface-elevated text-text-secondary hover:text-ivory text-xs font-mono transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-xl bg-gold hover:bg-gold-hover disabled:opacity-50 text-obsidian font-mono font-bold text-xs transition shadow-lg shadow-gold/20"
+                  className="px-5 py-2 rounded-pill bg-ink hover:bg-ink/90 disabled:opacity-50 text-canvas font-sans font-medium text-sm transition"
                 >
                   {saving ? 'Saving...' : 'Save Changes'}
                 </button>
@@ -514,9 +505,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
       {/* Link Repo BYOC Modal */}
       {isLinkModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4">
-          <div className="bg-surface border border-border-subtle rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-surface border border-line rounded-panel p-6 max-w-md w-full shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-border-subtle pb-4">
-              <h3 className="text-lg font-headline-md font-bold text-ivory">Link GitHub BYOC</h3>
+              <h3 className="text-lg font-semibold text-ink">Link GitHub BYOC</h3>
               <button
                 onClick={() => setIsLinkModalOpen(false)}
                 className="text-text-secondary hover:text-ivory transition p-1"
@@ -545,7 +536,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
                   <select
                     value={linkForm.projectId}
                     onChange={(e) => setLinkForm({ ...linkForm, projectId: e.target.value })}
-                    className="w-full bg-obsidian border border-border-subtle rounded-xl px-3.5 py-2.5 text-xs text-ivory focus:outline-none focus:border-gold font-mono transition"
+                    className="w-full bg-canvas border border-line rounded-control px-3.5 py-2.5 text-xs text-ink focus:outline-none focus:border-gold font-mono transition"
                     required
                   >
                     <option value="" disabled>-- Select a project --</option>
@@ -562,7 +553,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
                   <select
                     value={linkForm.repoFullName}
                     onChange={(e) => setLinkForm({ ...linkForm, repoFullName: e.target.value })}
-                    className="w-full bg-obsidian border border-border-subtle rounded-xl px-3.5 py-2.5 text-xs text-ivory focus:outline-none focus:border-gold font-mono transition"
+                    className="w-full bg-canvas border border-line rounded-control px-3.5 py-2.5 text-xs text-ink focus:outline-none focus:border-gold font-mono transition"
                     required
                   >
                     <option value="" disabled>-- Select a repository --</option>
@@ -576,14 +567,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
                   <button
                     type="button"
                     onClick={() => setIsLinkModalOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-surface-tertiary hover:bg-surface-elevated text-text-secondary hover:text-ivory text-xs font-mono transition"
+                    className="px-4 py-2 rounded-pill bg-surface-tertiary hover:bg-surface-elevated text-text-secondary hover:text-ivory text-xs font-mono transition"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={linkingRepo || githubRepos.length === 0}
-                    className="px-5 py-2 rounded-xl bg-gold hover:bg-gold-hover disabled:opacity-50 text-obsidian font-mono font-bold text-xs transition shadow-lg shadow-gold/20 flex items-center gap-2"
+                    className="px-5 py-2 rounded-pill bg-ink hover:bg-ink/90 disabled:opacity-50 text-canvas font-sans font-medium text-sm transition flex items-center gap-2"
                   >
                     {linkingRepo ? 'Injecting Workflow...' : 'Inject BYOC Action'}
                   </button>
