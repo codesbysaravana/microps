@@ -32,7 +32,7 @@ export function Roles() {
             <Link
               key={item.role}
               href={item.href}
-              className="group relative -mb-px -mr-px flex min-h-52 flex-col justify-between border-b border-r border-line bg-surface/50 p-7 backdrop-blur transition-colors hover:bg-surface"
+              className="group relative -mb-px -mr-px flex min-h-52 flex-col justify-between border-b border-r border-line bg-surface/50 p-7 transition-colors hover:bg-surface"
             >
               <div className="flex items-start justify-between">
                 <span aria-hidden className="grid size-11 place-items-center rounded-control border border-line-strong font-mono text-[1.3rem] text-brand transition-colors group-hover:border-brand group-hover:bg-brand-soft">

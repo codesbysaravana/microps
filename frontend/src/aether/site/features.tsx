@@ -27,7 +27,7 @@ export function Features() {
           {FEATURES.map((feature) => (
             <article
               key={feature.title}
-              className="group relative -mb-px -mr-px border-b border-r border-line bg-surface/60 p-8 backdrop-blur transition-colors hover:bg-surface"
+              className="group relative -mb-px -mr-px border-b border-r border-line bg-surface/60 p-8 transition-colors hover:bg-surface"
             >
               <feature.icon aria-hidden className="size-7 text-brand transition-transform duration-300 group-hover:-translate-y-0.5" />
               <h3 className="mt-8 text-[1.15rem] font-medium tracking-[-0.01em] text-ink">{feature.title}</h3>

@@ -127,7 +127,7 @@ export function Navbar() {
       >
         <div
           className={cn(
-            "flex h-14 items-center rounded-pill border pl-5 pr-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300",
+            "flex h-14 items-center rounded-pill border pl-5 pr-2 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300",
             raised ? "border-line-strong bg-surface/90 shadow-[0_16px_40px_-16px_rgb(0_0_0/0.8)]" : "border-line bg-surface/40",
           )}
         >

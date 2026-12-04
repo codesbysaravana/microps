@@ -64,8 +64,8 @@ function installGlobalFilter() {
 }
 
 function supportsBackdropFilterURL(): boolean {
-  if (typeof CSS === "undefined") return false;
-  return CSS.supports("backdrop-filter", "url(#x)");
+  // Disabled for scroll speed: the plain blur fallback is used instead.
+  return false;
 }
 
 export type LiquidGlassProps = React.HTMLAttributes<HTMLDivElement> & {
