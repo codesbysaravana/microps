@@ -18,6 +18,36 @@ export const Dashboard: React.FC = () => {
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<TabType>('overview');
+  const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key?.toLowerCase() !== 'b' || !(e.metaKey || e.ctrlKey)) return;
+      if ((e.target as HTMLElement).closest('input, textarea, select, [contenteditable]')) return;
+      e.preventDefault();
+      setCollapsed((c) => !c);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const renderNav = (tab: TabType, label: string, children: React.ReactNode) => (
+    <button
+      onClick={() => setActiveTab(tab)}
+      aria-label={label}
+      aria-current={activeTab === tab ? 'page' : undefined}
+      title={collapsed ? label : undefined}
+      className={`w-full flex items-center ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} py-2.5 rounded-control transition-all ${activeTab === tab
+          ? 'bg-surface border border-line text-gold font-medium'
+          : 'text-text-secondary hover:text-ink hover:bg-surface'
+        }`}
+    >
+      <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        {children}
+      </svg>
+      {!collapsed && <span>{label}</span>}
+    </button>
+  );
 
   const [repoUrl, setRepoUrl] = useState('');
   const [loading, setLoading] = useState(false);
@@ -155,105 +185,71 @@ export const Dashboard: React.FC = () => {
         <Toast message={toastMessage} type="info" onDismiss={() => setToastMessage(null)} />
       )}
 
-      {/* Fixed Left Sidebar */}
-      <aside className="w-64 bg-[#0b0b0b] fixed inset-y-0 left-0 z-50 hidden lg:flex flex-col justify-between p-6 select-none">
+      {/* Left Sidebar: full or icon rail (Ctrl/Cmd+B) */}
+      <aside className={`${collapsed ? 'w-16 px-2 py-6' : 'w-64 p-6'} bg-[#0b0b0b] fixed inset-y-0 left-0 z-50 hidden lg:flex flex-col justify-between select-none transition-[width] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]`}>
         <div>
           {/* Logo Brand */}
-          <div
-            onClick={() => { setActiveTab('overview'); navigate('/'); }}
-            className="cursor-pointer mb-8 flex items-center gap-3"
-          >
-            <div className="size-5 rounded-[5px] bg-gold" />
-            <div>
-              <div className="text-lg font-semibold text-ink tracking-tight leading-none">MicrOps</div>
+          <div className={`mb-8 flex items-center ${collapsed ? 'justify-center' : 'gap-3'}`}>
+            <div
+              onClick={() => { setActiveTab('overview'); navigate('/'); }}
+              className="cursor-pointer flex items-center gap-3"
+              title="MicrOps"
+            >
+              <div className="size-5 rounded-[5px] bg-gold" />
+              {!collapsed && <div className="text-lg font-semibold text-ink tracking-tight leading-none">MicrOps</div>}
             </div>
           </div>
 
           {/* Primary Action: + New Deploy */}
           <button
             onClick={() => setActiveTab('deploy')}
-            className="w-full py-2.5 px-4 bg-ink hover:bg-ink/90 text-canvas font-sans font-medium text-sm rounded-pill mb-6 flex items-center justify-center gap-2 transition-colors"
+            aria-label="New Deploy"
+            title={collapsed ? 'New Deploy' : undefined}
+            className={`w-full py-2.5 ${collapsed ? 'px-0' : 'px-4'} bg-ink hover:bg-ink/90 text-canvas font-sans font-medium text-sm rounded-pill mb-6 flex items-center justify-center gap-2 transition-colors`}
           >
             <span className="text-sm font-bold leading-none">+</span>
-            <span>New Deploy</span>
+            {!collapsed && <span>New Deploy</span>}
           </button>
 
-          {/* Clean 5-Item Navigation */}
+          {/* Navigation */}
           <nav className="space-y-1 font-sans text-sm">
-            <button
-              onClick={() => setActiveTab('overview')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-control transition-all ${activeTab === 'overview'
-                  ? 'bg-surface border border-line text-gold font-medium'
-                  : 'text-text-secondary hover:text-ink hover:bg-surface'
-                }`}
-            >
-              <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            {renderNav('overview', 'Overview', <>
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-              </svg>
-              <span>Overview</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('projects')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-control transition-all ${activeTab === 'projects'
-                  ? 'bg-surface border border-line text-gold font-medium'
-                  : 'text-text-secondary hover:text-ink hover:bg-surface'
-                }`}
-            >
-              <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            </>)}
+            {renderNav('projects', 'Projects', <>
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
-              </svg>
-              <span>Projects</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('deploy')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-control transition-all ${activeTab === 'deploy'
-                  ? 'bg-surface border border-line text-gold font-medium'
-                  : 'text-text-secondary hover:text-ink hover:bg-surface'
-                }`}
-            >
-              <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            </>)}
+            {renderNav('deploy', 'Deployments', <>
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-              </svg>
-              <span>Deployments</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('billing')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-control transition-all ${activeTab === 'billing'
-                  ? 'bg-surface border border-line text-gold font-medium'
-                  : 'text-text-secondary hover:text-ink hover:bg-surface'
-                }`}
-            >
-              <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            </>)}
+            {renderNav('billing', 'Billing', <>
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-              </svg>
-              <span>Billing</span>
-            </button>
+            </>)}
           </nav>
         </div>
 
         {/* Bottom Nav */}
         <div className="pt-4 border-t border-line space-y-1 font-sans text-sm">
+            {renderNav('settings', 'Settings', <>
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </>)}
           <button
-            onClick={() => setActiveTab('settings')}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-control transition-all ${activeTab === 'settings'
-                ? 'bg-surface border border-line text-gold font-medium'
-                : 'text-text-secondary hover:text-ink hover:bg-surface'
-              }`}
+            onClick={() => setCollapsed((c) => !c)}
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            title={`${collapsed ? 'Expand' : 'Collapse'} sidebar (Ctrl/Cmd+B)`}
+            className={`w-full flex items-center ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} py-2.5 rounded-control text-text-muted hover:text-ink hover:bg-surface transition-all`}
           >
-            <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <svg className={`w-4 h-4 shrink-0 transition-transform ${collapsed ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
             </svg>
-            <span>Settings</span>
+            {!collapsed && <span>Collapse</span>}
           </button>
         </div>
       </aside>
 
       {/* Main Container Shell */}
-      <div className="lg:ml-64 flex-1 min-w-0 flex flex-col min-h-screen lg:min-h-0 bg-canvas lg:rounded-2xl lg:border lg:border-line lg:overflow-hidden">
+      <div className={`${collapsed ? 'lg:ml-16' : 'lg:ml-64'} flex-1 transition-[margin] duration-200 min-w-0 flex flex-col min-h-screen lg:min-h-0 bg-canvas lg:rounded-2xl lg:border lg:border-line lg:overflow-hidden`}>
         {/* Top Navbar */}
         <header className="h-16 bg-canvas border-b border-line px-4 sm:px-8 flex items-center justify-between gap-3 sticky top-0 z-40 select-none">
           {/* Interactive Search Box */}
