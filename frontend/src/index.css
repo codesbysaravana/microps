@@ -1,25 +1,4 @@
-:root {
-  --obsidian: #0B0D10;
-  --surface: #12161C;
-  --surface-elevated: #171C23;
-  --surface-tertiary: #1F252E;
-  --border-subtle: #2B313A;
-  --ivory: #F6F4EF;
-  --text-secondary: #C7C3BC;
-  --text-muted: #8D939C;
-  --gold: #C9982D;
-  --gold-hover: #D7AA47;
-  --success: #34C759;
-  --warning: #F4B740;
-  --error: #E05A47;
-  --info: #5E8BFF;
-
-  --neon-green: #34C759;
-  --bg-color: #0B0D10;
-  --glass-bg: rgba(18, 22, 28, 0.85);
-  --glass-border: #2B313A;
-  --text-primary: #F6F4EF;
-}
+@import './styles/tokens.css';
 
 body {
   margin: 0;
