@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { projectService, type Project } from '../services/projectService';
 import { useAuthStore } from '../store/useAuthStore';
 import { BASE_URL } from '../lib/api';
-import { Toast, EmptyState, ConfirmModal, Dialog, PageHeader, LoadError } from './ui/primitives';
+import { Toast, EmptyState, ConfirmModal, Dialog, PageHeader, LoadError, Skeleton } from './ui/primitives';
 import { BYOCSetupModal } from './byoc/BYOCSetupModal';
 
 export interface ProjectsSectionProps {
@@ -194,9 +194,24 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onNewProject }
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 space-y-4">
-        <div className="w-10 h-10 border-4 border-gold border-t-transparent rounded-full animate-spin"></div>
-        <p className="text-text-secondary font-mono text-xs">Loading active projects topology...</p>
+      <div role="status" aria-label="Loading projects">
+        <PageHeader title="Projects" description="Your deployed projects." />
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="rounded-2xl border border-line bg-surface/60 p-6 space-y-5">
+              <div className="flex items-center gap-4">
+                <Skeleton className="size-11 rounded-xl" />
+                <Skeleton className="h-4 w-40" />
+              </div>
+              <Skeleton className="h-px w-full" />
+              <div className="grid grid-cols-2 gap-4">
+                <Skeleton className="h-8 w-full" />
+                <Skeleton className="h-8 w-full" />
+              </div>
+              <Skeleton className="h-10 w-full" />
+            </div>
+          ))}
+        </div>
       </div>
     );
   }

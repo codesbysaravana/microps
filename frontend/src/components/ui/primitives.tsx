@@ -290,6 +290,13 @@ export const LoadError: React.FC<{ message: string; action?: React.ReactNode }> 
 };
 
 
+// ── Skeleton ──────────────────────────────────
+/** A quiet placeholder block shown while a list loads. */
+export const Skeleton: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <div aria-hidden className={`sheen relative overflow-hidden rounded-lg bg-white/[0.05] ${className}`} />
+);
+
+
 // ── Toast ─────────────────────────────────────
 interface ToastProps {
   message: string;

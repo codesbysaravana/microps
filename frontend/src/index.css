@@ -487,3 +487,19 @@ a:where(:not([class*="text-"])):hover {
 
 .mr-2 { margin-right: 0.5rem; }
 .italic { font-style: italic; }
+
+/* Loader sheen sweep (BrandLoader, Skeleton) */
+@keyframes sheen-sweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  animation: sheen-sweep 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheen::after { animation: none; }
+}
