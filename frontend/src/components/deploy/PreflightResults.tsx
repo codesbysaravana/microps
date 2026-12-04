@@ -11,7 +11,7 @@ export const PreflightResults: React.FC<PreflightResultsProps> = ({ report }) =>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fadeIn">
       {/* Architecture Radar */}
       <Card>
-        <h3 className="font-headline-md text-sm text-ivory mb-4 flex items-center gap-2">
+        <h3 className="text-sm text-ink mb-4 flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-gold" />
           Architecture Radar
         </h3>
@@ -33,7 +33,7 @@ export const PreflightResults: React.FC<PreflightResultsProps> = ({ report }) =>
 
       {/* Cost Oracle */}
       <Card>
-        <h3 className="font-headline-md text-sm text-ivory mb-4 flex items-center gap-2">
+        <h3 className="text-sm text-ink mb-4 flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-gold" />
           Cost Oracle
         </h3>

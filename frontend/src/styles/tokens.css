@@ -1,0 +1,56 @@
+/* MicrOps design tokens: the single source of truth for colour, type, radius and borders.
+   Colours are stored as RGB channels so Tailwind opacity utilities (bg-gold/20) keep working;
+   --name is the ready-to-use colour. Change a value here and the whole app follows. */
+:root {
+  /* Colour channels */
+  --c-obsidian: 0 0 0;
+  --c-surface: 10 10 11;
+  --c-surface-elevated: 15 15 16;
+  --c-surface-tertiary: 24 24 26;
+  --c-border-subtle: 38 38 42;
+  --c-ivory: 246 244 239;
+  --c-text-secondary: 199 195 188;
+  --c-text-muted: 141 147 156;
+  --c-gold: 212 175 55;
+  --c-gold-hover: 226 189 68;
+  --c-success: 52 199 89;
+  --c-warning: 244 183 64;
+  --c-error: 224 90 71;
+  --c-info: 94 139 255;
+
+  /* Colours */
+  --obsidian: rgb(var(--c-obsidian));
+  --surface: rgb(var(--c-surface));
+  --surface-elevated: rgb(var(--c-surface-elevated));
+  --surface-tertiary: rgb(var(--c-surface-tertiary));
+  --border-subtle: rgb(var(--c-border-subtle));
+  --ivory: rgb(var(--c-ivory));
+  --text-secondary: rgb(var(--c-text-secondary));
+  --text-muted: rgb(var(--c-text-muted));
+  --gold: rgb(var(--c-gold));
+  --gold-hover: rgb(var(--c-gold-hover));
+  --success: rgb(var(--c-success));
+  --warning: rgb(var(--c-warning));
+  --error: rgb(var(--c-error));
+  --info: rgb(var(--c-info));
+
+  /* Semantic aliases */
+  --bg-color: var(--obsidian);
+  --text-primary: var(--ivory);
+  --glass-bg: rgba(18, 22, 28, 0.85);
+  --glass-border: var(--border-subtle);
+  --neon-green: var(--success);
+  --accent: var(--gold);
+  --accent-hover: var(--gold-hover);
+
+  /* Type */
+  --font-serif: 'IBM Plex Serif', serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Radius and borders (reference values for upcoming steps; Tailwind radii unchanged) */
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+  --border-width: 1px;
+}

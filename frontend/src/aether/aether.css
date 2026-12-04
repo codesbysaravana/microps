@@ -1,0 +1,785 @@
+@import "tailwindcss";
+
+/* Hide scrollbars everywhere while keeping scroll functionality. */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+
+/*
+ * ═══════════════════════════════════════════════════════════════════════
+ * AetherCode Design System
+ * Product chrome is text-first with floating rounded panels and bento grids.
+ * Dark mode is Rich Black with Pear accents — never blue-slate or purple canvases.
+ *
+ * Tokens only: colours, radii (chip/control/surface/panel/pill), shadows and
+ * shell geometry (--shell-gap, --sidebar-*) live in this file. Components use
+ * semantic utilities (bg-canvas, rounded-surface, shadow-[var(--shadow-panel)])
+ * — never raw hex or ad-hoc rounded-[Npx] in product UI.
+ *
+ * Icon policy: labels carry navigation and actions. Glyphs only when they
+ * carry meaning (collapse, loading, destructive confirm) or when the rail
+ * is collapsed. Do not decorate dashboard stats or nav items with icons.
+ *
+ * Typography:
+ *   --font-sans: Satoshi (Primary Body / UI)
+ *   --font-mono: JetBrains Mono / Geist Mono (Code & Tables)
+ *   --font-display: Departure Mono (Accents, Eyebrows & Terminal Callouts)
+ *
+ * Color tokens live in @layer base below; components only use the semantic
+ * names (canvas, surface, ink, line, brand, success, danger, warning).
+ * Spacing: page gutters via shell padding; section gaps ~1.5–2rem; denser
+ * table rows over padded card grids.
+ * ═══════════════════════════════════════════════════════════════════════
+ */
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/satoshi/Satoshi-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/satoshi/Satoshi-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/satoshi/Satoshi-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Departure Mono';
+  src: url('/fonts/DepartureMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+
+/* dark: follows the in-app theme (data-theme on <html>), not the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+
+  /* MicrOps names used by the existing pages (values from src/styles/tokens.css). */
+  --color-obsidian: rgb(var(--c-obsidian));
+  --color-surface-elevated: rgb(var(--c-surface-elevated));
+  --color-surface-tertiary: rgb(var(--c-surface-tertiary));
+  --color-border-subtle: rgb(var(--c-border-subtle));
+  --color-ivory: rgb(var(--c-ivory));
+  --color-text-secondary: rgb(var(--c-text-secondary));
+  --color-text-muted: rgb(var(--c-text-muted));
+  --color-gold: rgb(var(--c-gold));
+  --color-gold-hover: rgb(var(--c-gold-hover));
+  --color-error: rgb(var(--c-error));
+  --color-info: rgb(var(--c-info));
+  --color-background: rgb(var(--c-obsidian));
+  --color-obsidian-deep: rgb(var(--c-obsidian));
+  --color-surface-secondary: rgb(var(--c-surface));
+  --color-surface-variant: rgb(var(--c-surface-elevated));
+  --color-card: rgb(var(--c-surface-elevated));
+  --color-outline-variant: rgb(var(--c-border-subtle));
+  --color-outline: rgb(var(--c-border-subtle));
+  --color-on-surface: rgb(var(--c-ivory));
+  --color-text-primary: rgb(var(--c-ivory));
+  --color-on-surface-variant: rgb(var(--c-text-secondary));
+  --color-slate-gray: rgb(var(--c-text-muted));
+  --color-terminal-violet: rgb(var(--c-info));
+  --font-headline-lg: var(--font-sans);
+  --font-headline-md: var(--font-sans);
+  --font-body-lg: 'Inter', sans-serif;
+  --font-body-md: 'Inter', sans-serif;
+  --font-label-mono: 'JetBrains Mono', monospace;
+  --font-label-caps: 'Inter', sans-serif;
+  --font-sans: 'Satoshi', var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', var(--font-geist-mono), ui-monospace, Menlo, Consolas, monospace;
+  --font-eyebrow: 'Departure Mono', ui-monospace, monospace;
+  /* Two faces only: Satoshi for text (the old serif token now points at it) and Departure Mono for ASCII. */
+  --font-serif: var(--font-sans);
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-sidebar: var(--sidebar);
+  --color-hover: var(--hover);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-ink: var(--brand-soft-ink);
+  --color-accent: var(--accent);
+  --color-neon: var(--neon);
+  --color-neon-text: var(--neon-text);
+  --color-coral: var(--coral);
+  --color-lavender: var(--lavender);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+
+  /* Radii — components use rounded-control / rounded-surface / rounded-panel / rounded-pill. */
+  --radius-chip: 8px;
+  --radius-control: 12px;
+  --radius-surface: 20px;
+  --radius-panel: 24px;
+  --radius-pill: 9999px;
+
+  /* Console shell geometry (floating sidebar). */
+  --shell-gap: 0.75rem;
+  --shell-header: 3rem;
+  --sidebar-expanded: 16rem;
+  --sidebar-collapsed: 4.25rem;
+
+  /* Liquid glass blur depths (dialog scrim + glass surfaces). */
+  --glass-blur: 12px;
+  --glass-blur-strong: 20px;
+
+  --shadow-hairline: var(--shadow-hairline-v);
+  --shadow-panel: var(--shadow-panel-v);
+  --shadow-overlay: var(--shadow-overlay-v);
+  --shadow-nav-active: 0 0 0 1px color-mix(in srgb, var(--brand) 38%, transparent),
+    0 10px 28px -14px color-mix(in srgb, var(--brand) 55%, transparent);
+
+  --animate-enter: enter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade: fade 200ms ease-out both;
+  --animate-pop: pop 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes sheet-in {
+    from { transform: translateX(24px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(4px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+
+/* Prefer token radii over Tailwind's default rounded-* scale in product UI. */
+@utility rounded-chip { border-radius: var(--radius-chip); }
+@utility rounded-control { border-radius: var(--radius-control); }
+@utility rounded-surface { border-radius: var(--radius-surface); }
+@utility rounded-panel { border-radius: var(--radius-panel); }
+@utility rounded-pill { border-radius: var(--radius-pill); }
+
+/* Theme toggle: circular wipe from the control (View Transitions API). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: theme-circle 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes theme-circle {
+  from {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--theme-r, 100vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+@layer base {
+  /* Dark is the default: true black canvas with off-white ink (#ededed, not
+     #fff, to avoid halation in long exams). Orchid is the brand; Citrus is a
+     decorative accent only, never a status. Status hues stay clear of Orchid. */
+  /* The last selector keeps the page behind a dark-only screen (overscroll,
+     banners) dark even when the visitor chose the light theme. */
+  :root, [data-theme="dark"], html[data-theme="light"]:has([data-force-dark]) {
+    color-scheme: dark;
+    --canvas: #000000;
+    --surface: #0e0e0e;
+    --surface-2: #161616;
+    --series-1: #d4af37;
+    --series-2: #e2bd44;
+    --series-3: #ff9f43;
+    --series-4: #5ce1e6;
+    --series-5: #b3b0ff;
+    --series-6: #ff7a95;
+    --series-7: #d4d4d4;
+    --series-8: #c9a227;
+    --sidebar: #070707;
+    --hover: #1f1f1f;
+    --ink: #ededed;
+    --ink-muted: #a3a3a3;
+    --ink-subtle: #7c7c7c;
+    --line: rgb(237 237 237 / 0.1);
+    --line-strong: rgb(237 237 237 / 0.18);
+
+    --brand: #d4af37;
+    --brand-hover: #e2bd44;
+    --brand-ink: #000000;
+    --brand-soft: rgb(212 175 55 / 0.12);
+    --brand-soft-ink: #ededed;
+    --accent: #d4af37;
+    /* Neon Lime marks live figures in the console beside Orchid: data and icons, never a status. */
+    --neon: #d4af37;
+    --neon-text: #d4af37;
+    --coral: #ff7a95;
+    --lavender: #b3b0ff;
+    --glow: rgb(237 237 237 / 0.03);
+    --glow-2: rgb(212 175 55 / 0.05);
+    --hero-aurora-1: rgb(212 175 55 / 0.07);
+    --poster-sky: linear-gradient(to bottom, #000000 0%, #0e0e0e 55%, #161616 100%);
+    --poster-ink: #ededed;
+    --poster-on-ink: #000000;
+    --horizon: linear-gradient(to top, rgb(0 0 0 / 0.95), rgb(237 237 237 / 0.03) 50%, transparent);
+
+    --success: #3ddc84;
+    --success-soft: rgb(61 220 132 / 0.12);
+    --danger: #ff5c5c;
+    --danger-soft: rgb(255 92 92 / 0.12);
+    --warning: #ffc53d;
+    --warning-soft: rgb(255 197 61 / 0.12);
+
+    --shadow-hairline-v: 0 1px 0 rgb(237 237 237 / 0.04) inset;
+    --shadow-panel-v: 0 1px 0 rgb(237 237 237 / 0.05) inset, 0 16px 40px -16px rgb(0 0 0 / 0.9);
+    --shadow-overlay-v: 0 1px 0 rgb(237 237 237 / 0.06) inset, 0 32px 80px -16px rgb(0 0 0 / 0.95);
+  }
+
+  /* Day: neutral off-white canvas, white surfaces, near-black ink. Deep Orchid
+     (#d4af37) keeps white button text at 6.7:1. */
+  [data-theme="light"] {
+    color-scheme: light;
+    --canvas: #fafaf9;
+    --surface: #ffffff;
+    --surface-2: #f4f4f2;
+    --series-1: #d4af37;
+    --series-2: #4b6b00;
+    --series-3: #c2410c;
+    --series-4: #0e7c86;
+    --series-5: #5a4fd0;
+    --series-6: #c43d5e;
+    --series-7: #0a0a0a;
+    --series-8: #8c6d1f;
+    --sidebar: #f4f4f2;
+    --hover: #ededeb;
+    --ink: #0a0a0a;
+    --ink-muted: #525252;
+    --ink-subtle: #6b6b6b;
+    --line: rgb(10 10 10 / 0.1);
+    --line-strong: rgb(10 10 10 / 0.18);
+
+    --brand: #d4af37;
+    --brand-hover: #e2bd44;
+    --brand-ink: #ffffff;
+    --brand-soft: rgb(212 175 55 / 0.1);
+    --brand-soft-ink: #0a0a0a;
+    --accent: #4b6b00;
+    --neon: #8ccf00;
+    --neon-text: #4b6b00;
+    --coral: #c43d5e;
+    --lavender: #5a4fd0;
+    --glow: rgb(10 10 10 / 0.04);
+    --glow-2: rgb(212 175 55 / 0.08);
+    --hero-aurora-1: rgb(212 175 55 / 0.1);
+    --poster-sky: linear-gradient(to bottom, #fafaf9 0%, #f4f4f2 45%, #0a0a0a 100%);
+    --poster-ink: #0a0a0a;
+    --poster-on-ink: #fafaf9;
+    --horizon: linear-gradient(to top, rgb(212 175 55 / 0.12), rgb(10 10 10 / 0.06) 45%, transparent);
+
+    --success: #047a3f;
+    --success-soft: #e2f3e8;
+    --danger: #c81e1e;
+    --danger-soft: #fbe5e5;
+    --warning: #9a5b00;
+    --warning-soft: #f8ecd6;
+
+    --shadow-hairline-v: 0 1px 2px rgb(10 10 10 / 0.06);
+    --shadow-panel-v: 0 1px 2px rgb(10 10 10 / 0.06), 0 8px 24px -12px rgb(10 10 10 / 0.14);
+    --shadow-overlay-v: 0 24px 64px -16px rgb(10 10 10 / 0.25);
+    --shadow-nav-active: 0 0 0 1.5px var(--brand),
+      0 10px 28px -12px color-mix(in srgb, var(--brand) 45%, transparent);
+  }
+
+  /* @theme resolves --color-* once at :root; re-resolve them wherever a
+     section sets its own theme, so a dark slab inside a light page is dark. */
+  [data-theme], html:has([data-force-dark]) {
+    --color-canvas: var(--canvas);
+    --color-surface: var(--surface);
+    --color-surface-2: var(--surface-2);
+    --color-sidebar: var(--sidebar);
+    --color-hover: var(--hover);
+    --color-ink: var(--ink);
+    --color-ink-muted: var(--ink-muted);
+    --color-ink-subtle: var(--ink-subtle);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-brand: var(--brand);
+    --color-brand-hover: var(--brand-hover);
+    --color-brand-ink: var(--brand-ink);
+    --color-brand-soft: var(--brand-soft);
+    --color-brand-soft-ink: var(--brand-soft-ink);
+    --color-accent: var(--accent);
+    --color-coral: var(--coral);
+    --color-lavender: var(--lavender);
+    --color-success: var(--success);
+    --color-success-soft: var(--success-soft);
+    --color-danger: var(--danger);
+    --color-danger-soft: var(--danger-soft);
+    --color-warning: var(--warning);
+    --color-warning-soft: var(--warning-soft);
+  }
+
+  .logo-light { display: none !important; }
+  .logo-dark { display: block !important; }
+  [data-theme="light"] .logo-light { display: block !important; }
+  [data-theme="light"] .logo-dark { display: none !important; }
+  /* A dark section inside a light page (the header over the hero) shows the light mark. */
+  [data-theme="light"] [data-theme="dark"] .logo-light { display: none !important; }
+  [data-theme="light"] [data-theme="dark"] .logo-dark { display: block !important; }
+
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background:
+      radial-gradient(900px 420px at 35% -160px, var(--glow), transparent 70%) no-repeat,
+      radial-gradient(900px 420px at 70% -200px, var(--glow-2), transparent 70%) no-repeat,
+      var(--canvas);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, pre, kbd, samp {
+    font-family: var(--font-mono);
+  }
+
+  /* Cinematic HackerRank Eyebrow styling */
+  .eyebrow {
+    font-family: var(--font-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+  }
+
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 30%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Display headings */
+  /* Editorial display voice: a serif at regular weight, tightly tracked. */
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
+
+  /* Staff-written Markdown */
+  .prose-exam {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--ink);
+    max-width: 68ch;
+  }
+  /* Long-form documents: serif headings come from DocumentPage; body stays sans. */
+  .prose-doc { color: var(--ink-muted); font-size: 15.5px; line-height: 1.75; }
+  .prose-doc > * + * { margin-top: 1em; }
+  .prose-doc strong { color: var(--ink); font-weight: 600; }
+  .prose-doc a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+  .prose-doc a:hover { text-decoration-color: var(--ink); }
+  .prose-doc ul { list-style: disc; padding-left: 1.2em; }
+  .prose-doc ol { list-style: decimal; padding-left: 1.2em; }
+  .prose-doc li + li { margin-top: 0.4em; }
+  .prose-doc li::marker { color: var(--ink-subtle); }
+  .prose-doc h3 { margin-top: 1.6em; color: var(--ink); font-weight: 600; font-size: 15.5px; }
+  .prose-doc code { font-family: var(--font-mono); font-size: 0.88em; background: var(--hover); border-radius: 5px; padding: 0.1em 0.35em; color: var(--ink); }
+  .prose-doc table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .prose-doc th, .prose-doc td { border-bottom: 1px solid var(--line); padding: 0.6rem 0.75rem 0.6rem 0; text-align: left; vertical-align: top; }
+  .prose-doc th { color: var(--ink); font-weight: 600; }
+
+  .prose-exam > * + * { margin-top: 0.9em; }
+  .prose-exam h1, .prose-exam h2, .prose-exam h3, .prose-exam h4 {
+    margin-top: 1.6em;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+  .prose-exam strong { font-weight: 700; }
+  .prose-exam ul { list-style: disc; padding-left: 1.25em; }
+  .prose-exam ol { list-style: decimal; padding-left: 1.25em; }
+  .prose-exam li + li { margin-top: 0.35em; }
+  .prose-exam li::marker { color: var(--ink-subtle); }
+  .prose-exam a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-exam code {
+    font-size: 0.85em;
+    padding: 0.12em 0.4em;
+    border-radius: 6px;
+    background: var(--hover);
+  }
+  .prose-exam pre {
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-control);
+    background: var(--sidebar);
+    border: 1px solid var(--line);
+    overflow-x: auto;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+  .prose-exam pre code { padding: 0; background: none; font-size: inherit; }
+  .prose-exam table { border-collapse: collapse; font-size: 0.875rem; }
+  .prose-exam th, .prose-exam td { border: 1px solid var(--line); padding: 0.4rem 0.7rem; text-align: left; }
+  .prose-exam th { background: var(--sidebar); font-weight: 600; }
+}
+
+/*
+ * ═══════════════════════════════════════════════════════════════════════
+ * Logo Loader: Glossy Reflection Animation
+ * Sweeps diagonally (120deg) across the mark, strictly masked to its shape.
+ * ═══════════════════════════════════════════════════════════════════════
+ */
+
+@keyframes logoSheen {
+  0% {
+    transform: translateX(-150%) translateY(-150%);
+  }
+  50%, 100% {
+    transform: translateX(150%) translateY(150%);
+  }
+}
+
+.logo-sheen-slide-light {
+  width: 250%;
+  height: 250%;
+  top: -75%;
+  left: -75%;
+  background: linear-gradient(
+    135deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.6) 48%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 255, 255, 0.6) 52%,
+    transparent 58%
+  );
+  animation: logoSheen 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.logo-sheen-slide-dark {
+  width: 250%;
+  height: 250%;
+  top: -75%;
+  left: -75%;
+  background: linear-gradient(
+    135deg,
+    transparent 42%,
+    rgba(5, 199, 112, 0.5) 47%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(174, 249, 108, 0.5) 53%,
+    transparent 58%
+  );
+  animation: logoSheen 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-sheen-slide-light,
+  .logo-sheen-slide-dark {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+
+
+
+
+
+
+
+/* Section headings: one voice everywhere below the hero. */
+@layer components {
+  .heading {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+}
+
+/* ASCII style for the landing page: monospace everywhere, headings
+   included, copy set on marker highlights, and text-drawn art sized so its
+   columns fill the width. */
+@layer components {
+  /* Newsreader at its display optical size for headings (an editorial serif,
+     set light and large), Satoshi for reading and UI, Departure Mono as the
+     one ASCII face. */
+  .ascii {
+    --font-mono: "Departure Mono", ui-monospace, monospace;
+    font-family: var(--font-sans);
+  }
+  .ascii .heading,
+  .ascii .display,
+  .ascii [data-statement] {
+    font-family: var(--font-display-serif), Georgia, serif;
+    font-weight: 400;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+  /* The quieter second line of a two-tone heading is set in italic. */
+  .ascii .heading em,
+  .ascii .display em,
+  .ascii .heading .text-ink-subtle {
+    font-style: italic;
+    letter-spacing: -0.01em;
+  }
+  .marker {
+    background: var(--brand);
+    color: var(--brand-ink);
+    border-radius: 0.2em;
+    padding: 0.04em 0.28em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .aurora {
+    filter: blur(24px);
+    will-change: transform;
+    animation: aurora-drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes aurora-drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(8%, 6%, 0) scale(1.15); }
+  }
+  .ascii-art {
+    font-family: var(--font-mono);
+    font-size: calc(min(100vw, 1100px) / var(--columns, 140) / 0.6);
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: pre;
+  }
+  /* Hero pieces rise into focus in order on load (delays set inline). */
+  .hero-rise {
+    animation: hero-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translateY(18px); filter: blur(10px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+}
+
+@keyframes line-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .hero-rise { animation: none; }
+}
+
+/* ASCII field layers: more visible on the warm light canvas. */
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Liquid Glass — real Apple-style refraction with SVG displacement.
+   The <LiquidGlass> component applies backdrop-filter: url(#filter) in
+   Chromium. These CSS classes provide the universal fallback (blur-based
+   glassmorphism) and the shared edge/rim styling that both paths use.
+   ═══════════════════════════════════════════════════════════════════════ */
+.glass,
+.liquid-glass {
+  background: rgb(255 255 255 / 0.45);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+  border: 1px solid rgb(0 0 0 / 0.06);
+  box-shadow:
+    inset 0 0.5px 0 0 rgb(255 255 255 / 0.60),
+    inset 0 -0.5px 0 0 rgb(0 0 0 / 0.04),
+    0 1px 3px rgb(0 0 0 / 0.04),
+    0 8px 32px -8px rgb(0 0 0 / 0.08);
+}
+[data-theme="dark"] .glass,
+[data-theme="dark"] .liquid-glass {
+  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.10);
+  box-shadow:
+    inset 0 0.5px 0 0 rgb(255 255 255 / 0.12),
+    inset 0 -0.5px 0 0 rgb(0 0 0 / 0.30),
+    0 1px 3px rgb(0 0 0 / 0.15),
+    0 8px 32px -8px rgb(0 0 0 / 0.50);
+}
+.glass-strong,
+.liquid-glass-strong {
+  background: rgb(255 255 255 / 0.55);
+  backdrop-filter: blur(var(--glass-blur-strong)) saturate(1.8);
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(1.8);
+  border: 1px solid rgb(0 0 0 / 0.05);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.70),
+    inset 0 -1px 0 0 rgb(0 0 0 / 0.04),
+    0 2px 4px rgb(0 0 0 / 0.03),
+    0 12px 40px -12px rgb(0 0 0 / 0.10);
+}
+[data-theme="dark"] .glass-strong,
+[data-theme="dark"] .liquid-glass-strong {
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 0 0 rgb(0 0 0 / 0.40),
+    0 2px 4px rgb(0 0 0 / 0.12),
+    0 12px 40px -12px rgb(0 0 0 / 0.60);
+}
+
+/* Modal / sheet scrim: liquid-glass frost over the page behind the dialog. */
+.dialog-scrim {
+  background: color-mix(in srgb, var(--canvas) 42%, transparent);
+  backdrop-filter: blur(var(--glass-blur-strong)) saturate(1.8);
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(1.8);
+}
+[data-theme="dark"] .dialog-scrim {
+  background: color-mix(in srgb, var(--canvas) 55%, transparent);
+}
+
+/* The public and sign-in pages scroll without a visible scrollbar; the app keeps its scrollbars. */
+html:has(.ascii) {
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+html:has(.ascii)::-webkit-scrollbar {
+  display: none;
+}
+
+/* The public and sign-in pages' cursor: a curved arrow filled with ASCII,
+   orchid by default and citrus over anything clickable; fields keep the
+   normal text cursor. Static, so it costs nothing. */
+.ascii {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3CclipPath id='c'%3E%3Cpath d='M3 3C11 4 20 7.500 27 12.500C22 13 18 14.500 16.500 16.500C14.500 18.500 13 22.500 12.500 27C7.500 20 4 11 3 3Z'/%3E%3C/clipPath%3E%3Cpath d='M3 3C11 4 20 7.500 27 12.500C22 13 18 14.500 16.500 16.500C14.500 18.500 13 22.500 12.500 27C7.500 20 4 11 3 3Z' fill='none' stroke='%23000' stroke-opacity='.65' stroke-width='3.200' stroke-linejoin='round'/%3E%3Cpath d='M3 3C11 4 20 7.500 27 12.500C22 13 18 14.500 16.500 16.500C14.500 18.500 13 22.500 12.500 27C7.500 20 4 11 3 3Z' fill='%233d3208'/%3E%3Cg clip-path='url%28%23c%29' fill='%23f3d98a' font-family='monospace' font-size='4.200' font-weight='700'%3E%3Ctext x='2.0' y='6.0' textLength='27' lengthAdjust='spacingAndGlyphs'%3E%26lt%3B%26gt%3B/%7B%7D01%26lt%3B%26gt%3B/%7B%3C/text%3E%3Ctext x='3.1' y='9.1' textLength='27' lengthAdjust='spacingAndGlyphs'%3E01%7B%7D%26lt%3B/%26gt%3B=%2B10%3C/text%3E%3Ctext x='2.0' y='12.2' textLength='27' lengthAdjust='spacingAndGlyphs'%3E/%26gt%3B=10%7B%7D%26lt%3B%26gt%3B/0%3C/text%3E%3Ctext x='3.1' y='15.3' textLength='27' lengthAdjust='spacingAndGlyphs'%3E%7B%7D01/%26lt%3B%26gt%3B=%7B%7D1%3C/text%3E%3Ctext x='2.0' y='18.4' textLength='27' lengthAdjust='spacingAndGlyphs'%3E1%26lt%3B/%26gt%3B%7B%7D01%2B%26lt%3B%26gt%3B%3C/text%3E%3Ctext x='3.1' y='21.5' textLength='27' lengthAdjust='spacingAndGlyphs'%3E=%2B10%26lt%3B%26gt%3B/%7B%7D01%3C/text%3E%3Ctext x='2.0' y='24.6' textLength='27' lengthAdjust='spacingAndGlyphs'%3E%26lt%3B%26gt%3B%7B%7D=01%26lt%3B/%26gt%3B%7B%3C/text%3E%3Ctext x='3.1' y='27.7' textLength='27' lengthAdjust='spacingAndGlyphs'%3E01/%26lt%3B%26gt%3B%7B%7D%2B=10%3C/text%3E%3C/g%3E%3Cpath d='M3 3C11 4 20 7.500 27 12.500C22 13 18 14.500 16.500 16.500C14.500 18.500 13 22.500 12.500 27C7.500 20 4 11 3 3Z' fill='none' stroke='%23fff1c2' stroke-width='1.300' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto;
+}
+.ascii a,
+.ascii a *,
+.ascii button,
+.ascii button *,
+.ascii summary,
+.ascii [role="tab"],
+html:has(.ascii) [data-consent] a,
+html:has(.ascii) [data-consent] button,
+html:has(.ascii) [data-consent] button *,
+html:has(.ascii) [data-consent] summary {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3CclipPath id='c'%3E%3Cpath d='M3 3C11 4 20 7.500 27 12.500C22 13 18 14.500 16.500 16.500C14.500 18.500 13 22.500 12.500 27C7.500 20 4 11 3 3Z'/%3E%3C/clipPath%3E%3Cpath d='M3 3C11 4 20 7.500 27 12.500C22 13 18 14.500 16.500 16.500C14.500 18.500 13 22.500 12.500 27C7.500 20 4 11 3 3Z' fill='none' stroke='%23000' stroke-opacity='.65' stroke-width='3.200' stroke-linejoin='round'/%3E%3Cpath d='M3 3C11 4 20 7.500 27 12.500C22 13 18 14.500 16.500 16.500C14.500 18.500 13 22.500 12.500 27C7.500 20 4 11 3 3Z' fill='%233d3208'/%3E%3Cg clip-path='url%28%23c%29' fill='%23ffe9a0' font-family='monospace' font-size='4.200' font-weight='700'%3E%3Ctext x='2.0' y='6.0' textLength='27' lengthAdjust='spacingAndGlyphs'%3E%26lt%3B%26gt%3B/%7B%7D01%26lt%3B%26gt%3B/%7B%3C/text%3E%3Ctext x='3.1' y='9.1' textLength='27' lengthAdjust='spacingAndGlyphs'%3E01%7B%7D%26lt%3B/%26gt%3B=%2B10%3C/text%3E%3Ctext x='2.0' y='12.2' textLength='27' lengthAdjust='spacingAndGlyphs'%3E/%26gt%3B=10%7B%7D%26lt%3B%26gt%3B/0%3C/text%3E%3Ctext x='3.1' y='15.3' textLength='27' lengthAdjust='spacingAndGlyphs'%3E%7B%7D01/%26lt%3B%26gt%3B=%7B%7D1%3C/text%3E%3Ctext x='2.0' y='18.4' textLength='27' lengthAdjust='spacingAndGlyphs'%3E1%26lt%3B/%26gt%3B%7B%7D01%2B%26lt%3B%26gt%3B%3C/text%3E%3Ctext x='3.1' y='21.5' textLength='27' lengthAdjust='spacingAndGlyphs'%3E=%2B10%26lt%3B%26gt%3B/%7B%7D01%3C/text%3E%3Ctext x='2.0' y='24.6' textLength='27' lengthAdjust='spacingAndGlyphs'%3E%26lt%3B%26gt%3B%7B%7D=01%26lt%3B/%26gt%3B%7B%3C/text%3E%3Ctext x='3.1' y='27.7' textLength='27' lengthAdjust='spacingAndGlyphs'%3E01/%26lt%3B%26gt%3B%7B%7D%2B=10%3C/text%3E%3C/g%3E%3Cpath d='M3 3C11 4 20 7.500 27 12.500C22 13 18 14.500 16.500 16.500C14.500 18.500 13 22.500 12.500 27C7.500 20 4 11 3 3Z' fill='none' stroke='%23fff1c2' stroke-width='1.300' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, pointer;
+}
+.ascii input,
+.ascii textarea {
+  cursor: text;
+}
+
+/* Long-form text on the public pages: brand dot bullets and underlines, and
+   tables that scroll inside the column on a narrow screen. */
+.ascii .prose-doc { font-size: 16px; line-height: 1.8; }
+.ascii .prose-doc ul { list-style: none; padding-left: 0; }
+.ascii .prose-doc ul > li { position: relative; padding-left: 1.5em; }
+.ascii .prose-doc ul > li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 6px; height: 6px; border-radius: 9999px; background: var(--brand); }
+.ascii .prose-doc a { text-decoration-color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@media (max-width: 767px) {
+  .ascii .prose-doc table { display: block; overflow-x: auto; }
+}
+
+@keyframes flow-fill {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes flow-press {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-brand) 50%, transparent); }
+  50% { transform: scale(0.94); }
+  100% { transform: scale(1); box-shadow: 0 0 0 10px transparent; }
+}
+@keyframes flow-bar {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Scrollbars in the app: square, thin, hairline track and an ink thumb that turns Pear on hover.
+   The public pages keep theirs hidden (html:has(.ascii) above). */
+@supports not selector(::-webkit-scrollbar) {
+  html:not(:has(.ascii)),
+  html:not(:has(.ascii)) * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-subtle) transparent;
+  }
+}
+html:not(:has(.ascii))::-webkit-scrollbar,
+html:not(:has(.ascii)) *::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background: transparent;
+}
+html:not(:has(.ascii))::-webkit-scrollbar-track,
+html:not(:has(.ascii)) *::-webkit-scrollbar-track {
+  background: transparent;
+  border-left: 1px solid var(--line);
+}
+html:not(:has(.ascii))::-webkit-scrollbar-thumb,
+html:not(:has(.ascii)) *::-webkit-scrollbar-thumb {
+  background: var(--ink-subtle);
+  border: 2px solid var(--canvas);
+  border-radius: 0;
+}
+html:not(:has(.ascii))::-webkit-scrollbar-thumb:hover,
+html:not(:has(.ascii)) *::-webkit-scrollbar-thumb:hover {
+  background: var(--brand);
+}
+html:not(:has(.ascii))::-webkit-scrollbar-corner,
+html:not(:has(.ascii)) *::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Saved sign-ins keep the field's own colours instead of the browser's tint. */
+.ascii input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 100px var(--surface) inset;
+}

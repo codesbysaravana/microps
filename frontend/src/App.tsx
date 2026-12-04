@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { Landing } from './pages/Landing';
+import { AetherLanding } from './aether/Landing';
+import { PublicLayout } from './aether/Layout';
 import { Login } from './pages/Login';
 import { Signup } from './pages/Signup';
 import { Dashboard } from './pages/Dashboard';
@@ -14,13 +15,13 @@ function App() {
     <BrowserRouter>
       <Routes>
         {/* Public Routes */}
-        <Route path="/" element={<Landing />} />
+        <Route path="/" element={<PublicLayout><AetherLanding /></PublicLayout>} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-        <Route path="/docs" element={<Docs />} />
-        <Route path="/reviews" element={<Reviews />} />
-        <Route path="/policy" element={<Policy />} />
-        <Route path="/integrations" element={<Integrations />} />
+        <Route path="/docs" element={<PublicLayout><Docs /></PublicLayout>} />
+        <Route path="/reviews" element={<PublicLayout><Reviews /></PublicLayout>} />
+        <Route path="/policy" element={<PublicLayout><Policy /></PublicLayout>} />
+        <Route path="/integrations" element={<PublicLayout><Integrations /></PublicLayout>} />
         
         {/* Protected Routes */}
         <Route element={<ProtectedRoute />}>

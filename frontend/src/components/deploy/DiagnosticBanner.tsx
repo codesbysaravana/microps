@@ -14,10 +14,10 @@ export const DiagnosticBanner: React.FC<DiagnosticBannerProps> = ({
   if (!diagnosticReport) return null;
 
   return (
-    <div className="bg-surface-elevated border-b-2 border-error/60 p-5 shrink-0 animate-fadeIn">
+    <div className="bg-surface-elevated border border-error/40 rounded-surface p-5 shrink-0 animate-fadeIn">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h4 className="font-headline-md text-lg text-error font-bold flex items-center gap-2">
+          <h4 className="text-lg text-error font-semibold flex items-center gap-2">
             <span>{diagnosticReport.failureTitle || '❌ Container build failure detected.'}</span>
           </h4>
           <p className="font-mono text-xs text-ivory mt-1">
@@ -37,15 +37,15 @@ export const DiagnosticBanner: React.FC<DiagnosticBannerProps> = ({
             <button
               onClick={handleApplyFixClick}
               disabled={applyingFix}
-              className="px-6 py-3 bg-gradient-to-r from-gold to-gold-hover text-obsidian font-mono text-xs font-bold uppercase tracking-wider rounded-lg shadow-[0_0_20px_rgba(201,152,45,0.4)] hover:brightness-110 flex items-center gap-2"
+              className="px-6 py-3 bg-ink text-canvas font-sans text-sm font-medium rounded-pill hover:brightness-110 flex items-center gap-2"
             >
               {applyingFix ? (
                 <>
-                  <span className="w-4 h-4 border-2 border-obsidian border-t-transparent rounded-full animate-spin"></span>
+                  <span className="w-4 h-4 border-2 border-canvas border-t-transparent rounded-full animate-spin"></span>
                   <span>Applying Fix...</span>
                 </>
               ) : (
-                <span>⚡ Apply Fix</span>
+                <span>Apply Fix</span>
               )}
             </button>
           </div>

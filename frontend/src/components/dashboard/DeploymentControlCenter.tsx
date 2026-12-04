@@ -8,7 +8,6 @@ import { DiagnosticBanner } from '../deploy/DiagnosticBanner';
 import { PipelineView } from '../deploy/PipelineView';
 import { LogConsole } from '../deploy/LogConsole';
 import { InfraTimeline } from '../deploy/InfraTimeline';
-import { HealthSummary } from '../deploy/HealthSummary';
 
 interface DeploymentControlCenterProps {
   repoUrl: string;
@@ -98,12 +97,9 @@ export const DeploymentControlCenter: React.FC<DeploymentControlCenterProps> = (
             buildLogs={buildLogs}
           />
 
-          <LogConsole buildLogs={buildLogs} />
+          <LogConsole buildLogs={buildLogs} live={isDeploying} />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <InfraTimeline buildLogs={buildLogs} isDeploying={isDeploying} />
-            <HealthSummary />
-          </div>
+          <InfraTimeline buildLogs={buildLogs} isDeploying={isDeploying} />
         </div>
       )}
     </div>

@@ -16,44 +16,43 @@ export const DeployHeader: React.FC<DeployHeaderProps> = ({
   isDeploying,
   diagnosticReport,
 }) => {
-  const repoName = repoUrl ? repoUrl.split('/').pop() || 'Microservice' : 'New Deployment';
+  const repoName = repoUrl ? repoUrl.split('/').pop() || 'Deployment' : 'New Deployment';
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-border-subtle">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-line">
       <div>
-        <div className="flex items-center gap-2 text-[11px] font-mono text-text-muted uppercase tracking-widest mb-1">
+        <div className="flex items-center gap-2 text-[10px] font-eyebrow text-text-muted uppercase tracking-widest mb-1">
           <span>Deployments</span>
           <span className="text-border-subtle">/</span>
           <span className="text-gold">{viewMode === 'config' ? 'Configure' : 'Execute'}</span>
         </div>
         <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-headline-md text-ivory font-bold tracking-tight">
+          <h1 className="text-[26px] leading-tight text-ink font-semibold tracking-[-0.02em]">
             {repoName}
           </h1>
           {isDeploying && <StatusBadge status="deploying" />}
           {diagnosticReport && <StatusBadge status="failed" label="Build Failed" />}
-          {!isDeploying && !diagnosticReport && repoUrl && <StatusBadge status="success" label="Ready" />}
         </div>
       </div>
 
       {/* Mode Switcher */}
-      <div className="flex items-center bg-surface rounded-lg border border-border-subtle p-1 font-mono text-xs">
+      <div className="flex items-center bg-surface rounded-pill border border-line p-1 font-sans text-sm">
         <button
           onClick={() => setViewMode('config')}
-          className={`px-4 py-2 rounded-md transition-all ${
+          className={`px-4 py-1.5 rounded-pill transition-all ${
             viewMode === 'config'
-              ? 'bg-gold text-obsidian font-bold'
-              : 'text-text-secondary hover:text-ivory'
+              ? 'bg-ink text-canvas font-medium'
+              : 'text-text-secondary hover:text-ink'
           }`}
         >
           Configure
         </button>
         <button
           onClick={() => setViewMode('execution')}
-          className={`px-4 py-2 rounded-md transition-all ${
+          className={`px-4 py-1.5 rounded-pill transition-all ${
             viewMode === 'execution'
-              ? 'bg-gold text-obsidian font-bold'
-              : 'text-text-secondary hover:text-ivory'
+              ? 'bg-ink text-canvas font-medium'
+              : 'text-text-secondary hover:text-ink'
           }`}
         >
           Execution
