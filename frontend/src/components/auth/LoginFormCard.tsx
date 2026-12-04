@@ -44,14 +44,14 @@ export const LoginFormCard: React.FC = () => {
   };
 
   return (
-    <div className="w-full bg-surface-elevated/60 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-10 relative z-10">
+    <div className="w-full relative z-10">
       {/* Welcome Header */}
       <div className="mb-8">
-        <h2 className="font-headline-md text-2xl sm:text-3xl font-semibold text-ivory mb-2">
+        <h2 className="font-headline-md text-4xl sm:text-5xl font-semibold text-ivory mb-4">
           Welcome back
         </h2>
         <p className="font-body-md text-sm sm:text-base text-neutral-400 opacity-80">
-          Sign in to your deployments.
+          Sign in to see your deployments and build logs.
         </p>
       </div>
 
@@ -71,7 +71,7 @@ export const LoginFormCard: React.FC = () => {
         <div className="group">
           <label
             htmlFor="login-email"
-            className="font-mono text-[11px] uppercase tracking-widest text-neutral-400 block mb-2 group-focus-within:text-gold transition-colors"
+            className="font-body-md text-sm text-neutral-300 block mb-2  transition-colors"
           >
             Email Address
           </label>
@@ -80,7 +80,7 @@ export const LoginFormCard: React.FC = () => {
             type="email"
             placeholder="name@company.com"
             autoComplete="email"
-            className="w-full bg-black/40 border border-white/10 focus:border-gold/60 focus:outline-none rounded-xl px-4 py-3 text-ivory placeholder:text-neutral-600 font-mono text-sm transition-colors"
+            className="w-full bg-surface-elevated border border-white/10 focus:border-gold/70 focus:ring-2 focus:ring-gold/20 focus:outline-none rounded-xl px-4 py-3.5 text-ivory placeholder:text-neutral-600 font-mono text-sm transition-colors"
             {...register('email')}
           />
           {errors.email && (
@@ -95,7 +95,7 @@ export const LoginFormCard: React.FC = () => {
           <div className="flex justify-between items-center mb-2">
             <label
               htmlFor="login-password"
-              className="font-mono text-[11px] uppercase tracking-widest text-neutral-400 group-focus-within:text-gold transition-colors"
+              className="font-body-md text-sm text-neutral-300 transition-colors"
             >
               Password
             </label>
@@ -115,7 +115,7 @@ export const LoginFormCard: React.FC = () => {
             type="password"
             placeholder="••••••••"
             autoComplete="current-password"
-            className="w-full bg-black/40 border border-white/10 focus:border-gold/60 focus:outline-none rounded-xl px-4 py-3 text-ivory placeholder:text-neutral-600 font-mono text-sm transition-colors"
+            className="w-full bg-surface-elevated border border-white/10 focus:border-gold/70 focus:ring-2 focus:ring-gold/20 focus:outline-none rounded-xl px-4 py-3.5 text-ivory placeholder:text-neutral-600 font-mono text-sm transition-colors"
             {...register('password')}
           />
           {errors.password && (
@@ -130,7 +130,7 @@ export const LoginFormCard: React.FC = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3.5 sm:py-4 bg-gold hover:bg-gold-hover text-[#131313] font-mono text-sm font-bold uppercase tracking-wider transition-all rounded-full shadow-[0_0_14px_rgba(212,175,55,0.12)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-gold hover:bg-gold-hover text-[#131313] font-mono text-sm font-bold uppercase tracking-wider transition-all rounded-xl active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             <span>{isSubmitting ? 'Authenticating...' : 'Sign In'}</span>
           </button>
@@ -151,7 +151,7 @@ export const LoginFormCard: React.FC = () => {
         <button
           type="button"
           onClick={() => window.location.href = 'https://microps.in/api/v1/github/auth'}
-          className="flex items-center justify-center py-3 border border-white/10 rounded-full hover:border-white/25 transition-colors group text-neutral-200 hover:text-white font-mono text-xs sm:text-sm gap-2.5"
+          className="flex items-center justify-center py-3 border border-white/10 rounded-xl hover:border-white/25 transition-colors group text-neutral-200 hover:text-white font-mono text-xs sm:text-sm gap-2.5"
         >
           <svg className="w-4 h-4 text-neutral-400 group-hover:text-gold transition-colors shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -162,7 +162,7 @@ export const LoginFormCard: React.FC = () => {
         <button
           type="button"
           onClick={() => window.location.href = 'https://microps.in/api/v1/google/auth'}
-          className="flex items-center justify-center py-3 border border-white/10 rounded-full hover:border-white/25 transition-colors group text-neutral-200 hover:text-white font-mono text-xs sm:text-sm gap-2.5"
+          className="flex items-center justify-center py-3 border border-white/10 rounded-xl hover:border-white/25 transition-colors group text-neutral-200 hover:text-white font-mono text-xs sm:text-sm gap-2.5"
         >
           <svg className="w-4 h-4 text-neutral-400 group-hover:text-gold transition-colors shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
