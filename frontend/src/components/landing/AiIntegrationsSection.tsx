@@ -23,7 +23,7 @@ export const AiIntegrationsSection: React.FC = () => {
               <span className="font-mono text-xs text-[#D4AF37] uppercase tracking-wider font-bold block mb-2">
                 Cost Oracle Telemetry
               </span>
-              <h3 className="font-headline-md text-2xl text-[#F5F5F0] mb-4">
+              <h3 className="font-body-md text-2xl text-[#F5F5F0] mb-4">
                 Predictive Resource Sharding
               </h3>
               <p className="font-body-md text-sm text-neutral-400 leading-relaxed mb-6">
@@ -41,7 +41,7 @@ export const AiIntegrationsSection: React.FC = () => {
               <span className="font-mono text-xs text-[#D4AF37] uppercase tracking-wider font-bold block mb-2">
                 Autonomous Healing
               </span>
-              <h3 className="font-headline-md text-2xl text-[#F5F5F0] mb-4">
+              <h3 className="font-body-md text-2xl text-[#F5F5F0] mb-4">
                 Neural-Link Anomaly Resolution
               </h3>
               <p className="font-body-md text-sm text-neutral-400 leading-relaxed mb-6">
@@ -58,7 +58,7 @@ export const AiIntegrationsSection: React.FC = () => {
 
       {/* Cloud Integrations Sub-section */}
       <div className="text-center space-y-8">
-        <h3 className="font-headline-md text-xl sm:text-2xl text-neutral-300">
+        <h3 className="font-body-md text-xl sm:text-2xl text-neutral-300">
           Native integration across all major infrastructure providers
         </h3>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 sm:gap-6 font-mono text-xs font-bold text-neutral-400">

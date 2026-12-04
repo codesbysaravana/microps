@@ -64,7 +64,7 @@ export const VisualInfrastructure: React.FC = () => {
               <div className="absolute top-0 left-0 w-8 h-full bg-[#D4AF37] shadow-[0_0_12px_#D4AF37] animate-[ping_2s_cubic-bezier(0,0,0.2,1)_infinite]"></div>
             </div>
             {/* Packet traveler indicator */}
-            <div className="absolute w-2 h-2 rounded-full bg-[#D4AF37] shadow-[0_0_10px_#D4AF37] animate-pulse"></div>
+            <div className="absolute w-2 h-2 rounded-full bg-[#D4AF37] shadow-[0_0_6px_rgba(212,175,55,0.5)] animate-pulse"></div>
           </div>
 
           {/* Node 2: CORE ORCHESTRATOR (Centerpiece) */}

@@ -43,7 +43,7 @@ export const LandingFaqSection: React.FC = () => {
               onClick={() => setOpenIndex(openIndex === index ? null : index)}
               className="w-full p-6 text-left flex justify-between items-center gap-4 hover:bg-[#1C1B1B]/40 transition-colors"
             >
-              <span className="font-headline-md text-lg sm:text-xl text-[#F5F5F0] font-medium">
+              <span className="font-body-md text-lg sm:text-xl text-[#F5F5F0] font-medium">
                 {faq.question}
               </span>
               <span className={`text-[#D4AF37] font-mono text-xl transition-transform duration-300 shrink-0 ${openIndex === index ? 'rotate-45' : ''}`}>

@@ -20,9 +20,9 @@ export const LandingPricingSection: React.FC = () => {
         {/* Hobby */}
         <div className="bg-[#131313] border border-[#2A2A2A] rounded-2xl p-8 flex flex-col justify-between">
           <div>
-            <h3 className="font-headline-md text-2xl font-semibold text-[#F5F5F0] mb-2">Hobby</h3>
+            <h3 className="font-body-md text-2xl font-semibold text-[#F5F5F0] mb-2">Hobby</h3>
             <div className="flex items-baseline gap-1 my-4">
-              <span className="font-headline-lg text-4xl font-bold text-white">$0</span>
+              <span className="font-body-md text-4xl font-bold text-white">$0</span>
               <span className="font-mono text-xs text-neutral-500">/mo</span>
             </div>
             <p className="font-body-md text-sm text-neutral-400 mb-6">For personal experiments and exploration.</p>
@@ -46,12 +46,12 @@ export const LandingPricingSection: React.FC = () => {
             Most Popular
           </span>
           <div>
-            <h3 className="font-headline-md text-2xl font-semibold text-[#F5F5F0] mb-2 flex items-center gap-2">
+            <h3 className="font-body-md text-2xl font-semibold text-[#F5F5F0] mb-2 flex items-center gap-2">
               <span>Pro</span>
               <span className="w-2 h-2 rounded-full bg-[#D4AF37]"></span>
             </h3>
             <div className="flex items-baseline gap-1 my-4">
-              <span className="font-headline-lg text-4xl font-bold text-white">$29</span>
+              <span className="font-body-md text-4xl font-bold text-white">$29</span>
               <span className="font-mono text-xs text-neutral-400">/mo usage est.</span>
             </div>
             <p className="font-body-md text-sm text-neutral-400 mb-6">Autonomous scaling for production engineering.</p>
@@ -72,9 +72,9 @@ export const LandingPricingSection: React.FC = () => {
         {/* Enterprise */}
         <div className="bg-[#131313] border border-[#2A2A2A] rounded-2xl p-8 flex flex-col justify-between">
           <div>
-            <h3 className="font-headline-md text-2xl font-semibold text-[#F5F5F0] mb-2">Enterprise</h3>
+            <h3 className="font-body-md text-2xl font-semibold text-[#F5F5F0] mb-2">Enterprise</h3>
             <div className="flex items-baseline gap-1 my-4">
-              <span className="font-headline-lg text-4xl font-bold text-white">Custom</span>
+              <span className="font-body-md text-4xl font-bold text-white">Custom</span>
             </div>
             <p className="font-body-md text-sm text-neutral-400 mb-6">Dedicated infrastructure and strict compliance.</p>
             <ul className="space-y-3 font-mono text-xs text-neutral-300 mb-8">

@@ -3,11 +3,11 @@
    --name is the ready-to-use colour. Change a value here and the whole app follows. */
 :root {
   /* Colour channels */
-  --c-obsidian: 11 13 16;
-  --c-surface: 18 22 28;
-  --c-surface-elevated: 23 28 35;
-  --c-surface-tertiary: 31 37 46;
-  --c-border-subtle: 43 49 58;
+  --c-obsidian: 0 0 0;
+  --c-surface: 10 10 11;
+  --c-surface-elevated: 15 15 16;
+  --c-surface-tertiary: 24 24 26;
+  --c-border-subtle: 38 38 42;
   --c-ivory: 246 244 239;
   --c-text-secondary: 199 195 188;
   --c-text-muted: 141 147 156;

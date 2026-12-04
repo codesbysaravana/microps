@@ -26,7 +26,7 @@ export const PlatformOverviewSection: React.FC = () => {
             </svg>
           </div>
           <div>
-            <h3 className="font-headline-md text-2xl font-semibold text-[#F5F5F0] mb-3">
+            <h3 className="font-body-md text-2xl font-semibold text-[#F5F5F0] mb-3">
               Declarative Mesh
             </h3>
             <p className="font-body-md text-sm text-neutral-400 leading-relaxed">
@@ -47,7 +47,7 @@ export const PlatformOverviewSection: React.FC = () => {
             </svg>
           </div>
           <div>
-            <h3 className="font-headline-md text-2xl font-semibold text-[#F5F5F0] mb-3">
+            <h3 className="font-body-md text-2xl font-semibold text-[#F5F5F0] mb-3">
               Instant Failover
             </h3>
             <p className="font-body-md text-sm text-neutral-400 leading-relaxed">
@@ -68,7 +68,7 @@ export const PlatformOverviewSection: React.FC = () => {
             </svg>
           </div>
           <div>
-            <h3 className="font-headline-md text-2xl font-semibold text-[#F5F5F0] mb-3">
+            <h3 className="font-body-md text-2xl font-semibold text-[#F5F5F0] mb-3">
               Zero-Trust Core
             </h3>
             <p className="font-body-md text-sm text-neutral-400 leading-relaxed">

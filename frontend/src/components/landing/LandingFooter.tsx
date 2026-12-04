@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export const LandingFooter: React.FC = () => {
   return (
-    <footer className="border-t border-[#1C1B1B] bg-[#0E0E0E] py-20 px-6 sm:px-12 max-w-6xl mx-auto select-none">
+    <footer className="border-t border-[#1C1B1B] bg-[#000000] py-20 px-6 sm:px-12 max-w-6xl mx-auto select-none">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12">
         {/* Brand Column */}
         <div className="lg:col-span-2 space-y-4">

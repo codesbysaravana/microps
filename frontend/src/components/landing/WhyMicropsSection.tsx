@@ -20,7 +20,7 @@ export const WhyMicropsSection: React.FC = () => {
               <span className="w-2.5 h-2.5 rounded-full bg-red-500"></span>
               <span>Legacy Infrastructure Sprawl</span>
             </div>
-            <h3 className="font-headline-md text-2xl text-neutral-300 mb-6">
+            <h3 className="font-body-md text-2xl text-neutral-300 mb-6">
               Manual provisioning & unmanaged state drift
             </h3>
             <ul className="space-y-4 font-mono text-xs text-neutral-400">
@@ -52,7 +52,7 @@ export const WhyMicropsSection: React.FC = () => {
               <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] shadow-[0_0_8px_#D4AF37]"></span>
               <span>The MicrOps Operating System</span>
             </div>
-            <h3 className="font-headline-md text-2xl text-[#F5F5F0] mb-6">
+            <h3 className="font-body-md text-2xl text-[#F5F5F0] mb-6">
               Surgical automation & autonomous scaling
             </h3>
             <ul className="space-y-4 font-mono text-xs text-neutral-200">

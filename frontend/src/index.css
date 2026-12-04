@@ -166,12 +166,12 @@ body {
   gap: 1.5rem;
 }
 
-a {
+a:where(:not([class*="text-"])) {
   color: var(--neon-green);
   text-decoration: none;
 }
 
-a:hover {
+a:where(:not([class*="text-"])):hover {
   text-decoration: underline;
 }
 

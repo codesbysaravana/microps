@@ -67,7 +67,7 @@ export const TerminalScaleSection: React.FC = () => {
         </div>
 
         {/* Right Terminal Simulator Window */}
-        <div className="bg-[#0E0E0E] border border-[#2A2A2A] rounded-xl shadow-2xl overflow-hidden font-mono text-xs sm:text-sm">
+        <div className="bg-[#000000] border border-[#2A2A2A] rounded-xl shadow-2xl overflow-hidden font-mono text-xs sm:text-sm">
           {/* Terminal Title Bar */}
           <div className="bg-[#161616] border-b border-[#2A2A2A] px-4 py-3 flex items-center justify-between select-none">
             <div className="flex items-center gap-2">

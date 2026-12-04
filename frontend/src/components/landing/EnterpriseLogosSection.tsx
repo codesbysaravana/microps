@@ -19,17 +19,17 @@ export const EnterpriseLogosSection: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
         <div className="bg-[#131313] border border-[#2A2A2A] p-8 rounded-2xl">
           <span className="font-mono text-xs text-neutral-400 font-bold block mb-3">CERTIFIED</span>
-          <h3 className="font-headline-md text-xl font-semibold text-[#F5F5F0] mb-2">SOC2 Type II & ISO 27001</h3>
+          <h3 className="font-body-md text-xl font-semibold text-[#F5F5F0] mb-2">SOC2 Type II & ISO 27001</h3>
           <p className="font-body-md text-sm text-neutral-400">Continuous cryptographic logging with automated compliance reporting and tamper-proof audit rails.</p>
         </div>
         <div className="bg-[#131313] border border-[#2A2A2A] p-8 rounded-2xl">
           <span className="font-mono text-xs text-[#D4AF37] font-bold block mb-3">ISOLATED</span>
-          <h3 className="font-headline-md text-xl font-semibold text-[#F5F5F0] mb-2">Single-Tenant Bare Metal</h3>
+          <h3 className="font-body-md text-xl font-semibold text-[#F5F5F0] mb-2">Single-Tenant Bare Metal</h3>
           <p className="font-body-md text-sm text-neutral-400">Deploy your infrastructure on dedicated bare-metal nodes with zero shared kernel resources.</p>
         </div>
         <div className="bg-[#131313] border border-[#2A2A2A] p-8 rounded-2xl">
           <span className="font-mono text-xs text-purple-400 font-bold block mb-3">CUSTOM SLAs</span>
-          <h3 className="font-headline-md text-xl font-semibold text-[#F5F5F0] mb-2">99.999% Guaranteed SLA</h3>
+          <h3 className="font-body-md text-xl font-semibold text-[#F5F5F0] mb-2">99.999% Guaranteed SLA</h3>
           <p className="font-body-md text-sm text-neutral-400">Backed by custom engineering escalation contracts and dedicated 24/7 solutions architects.</p>
         </div>
       </div>

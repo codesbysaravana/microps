@@ -13,12 +13,12 @@ export const HeroSection: React.FC = () => {
           speed={0.2}
           direction="forward"
           scale={1.7}
-          opacity={5.12}
+          opacity={1.6}
           mouseInteractive={false}
         />
         {/* Soft radial mask and overlay so Plasma fades naturally into obsidian background */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_0%,rgba(14,14,14,0.68)_55%,#0E0E0E_92%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0E0E0E] via-transparent to-[#0E0E0E]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_0%,rgba(0,0,0,0.68)_55%,#000000_92%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#000000] via-transparent to-[#000000]" />
       </div>
 
       {/* Ambient Glow */}
@@ -32,10 +32,10 @@ export const HeroSection: React.FC = () => {
             <span className="block text-[#F5F5F0] pb-3 -mb-3 overflow-visible">
               <ShinyText text="The Operating System" color="#F5F5F0" shineColor="#ffffff" speed={6} delay={10} spread={100} className="pb-3 -mb-3" />
             </span>
-            <span className="block text-[#D4AF37] drop-shadow-[0_0_25px_rgba(212,175,55,0.25)]">
+            <span className="block text-[#D4AF37] ">
               for Cloud
             </span>
-            <span className="block text-[#D4AF37] drop-shadow-[0_0_25px_rgba(212,175,55,0.25)]">
+            <span className="block text-[#D4AF37] ">
               Deployments.
             </span>
           </h1>
@@ -50,7 +50,7 @@ export const HeroSection: React.FC = () => {
         <div className="animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-300">
           <Link
             to="/signup"
-            className="inline-flex items-center gap-3 px-9 py-4 rounded bg-[#D4AF37] hover:bg-[#e2bd44] text-[#131313] font-mono text-xs sm:text-sm font-bold tracking-widest uppercase shadow-[0_0_30px_rgba(212,175,55,0.3)] hover:shadow-[0_0_45px_rgba(212,175,55,0.55)] transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0"
+            className="inline-flex items-center gap-3 px-9 py-4 rounded bg-[#D4AF37] hover:bg-[#e2bd44] text-[#131313] font-mono text-xs sm:text-sm font-bold tracking-widest uppercase shadow-[0_0_14px_rgba(212,175,55,0.12)] hover:shadow-[0_0_22px_rgba(212,175,55,0.22)] transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0"
           >
             <span>START DEPLOYING</span>
             <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
