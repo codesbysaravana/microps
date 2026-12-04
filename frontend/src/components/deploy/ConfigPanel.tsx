@@ -11,11 +11,7 @@ export const ConfigPanel: React.FC<ConfigPanelProps> = ({ onDeploy, isDeploying,
   const [branch, setBranch] = useState('main');
   const [installCommand, setInstallCommand] = useState('npm install --legacy-peer-deps');
   const [buildCommand, setBuildCommand] = useState('npm run build');
-  const [startCommand, setStartCommand] = useState('npm start');
-  const [environment, setEnvironment] = useState('Production');
   const [containerImage, setContainerImage] = useState('node:20-alpine');
-  const [computeSpec, setComputeSpec] = useState('0.25 vCPU / 512MB');
-  const [replicas, setReplicas] = useState(3);
   const [envVars, setEnvVars] = useState([
     { key: 'NODE_ENV', value: 'production' },
     { key: 'PORT', value: '8000' },
@@ -26,7 +22,7 @@ export const ConfigPanel: React.FC<ConfigPanelProps> = ({ onDeploy, isDeploying,
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Source & Build */}
         <Card>
-          <h3 className="font-headline-md text-base text-ivory font-semibold mb-1">Source & Build</h3>
+          <h3 className="text-base text-ink font-semibold mb-1">Source & Build</h3>
           <p className="text-xs text-text-secondary font-mono mb-5">Git tracking and build instructions</p>
 
           <div className="space-y-4">
@@ -45,27 +41,15 @@ export const ConfigPanel: React.FC<ConfigPanelProps> = ({ onDeploy, isDeploying,
             <FormField label="Build Command">
               <Input value={buildCommand} onChange={(e) => setBuildCommand(e.target.value)} />
             </FormField>
-
-            <FormField label="Start Command">
-              <Input value={startCommand} onChange={(e) => setStartCommand(e.target.value)} />
-            </FormField>
           </div>
         </Card>
 
-        {/* Infrastructure */}
+        {/* Runtime */}
         <Card>
-          <h3 className="font-headline-md text-base text-ivory font-semibold mb-1">Infrastructure</h3>
-          <p className="text-xs text-text-secondary font-mono mb-5">Container and compute allocation</p>
+          <h3 className="text-base text-ink font-semibold mb-1">Runtime</h3>
+          <p className="text-xs text-text-secondary font-mono mb-5">Container image used for the build</p>
 
           <div className="space-y-4">
-            <FormField label="Environment">
-              <Select value={environment} onChange={(e) => setEnvironment(e.target.value)}>
-                <option value="Production">Production (High Availability)</option>
-                <option value="Staging">Staging (Pre-release)</option>
-                <option value="Development">Development (Spot)</option>
-              </Select>
-            </FormField>
-
             <FormField label="Container Image">
               <Select value={containerImage} onChange={(e) => setContainerImage(e.target.value)}>
                 <option value="node:20-alpine">Node.js 20 Alpine</option>
@@ -73,22 +57,6 @@ export const ConfigPanel: React.FC<ConfigPanelProps> = ({ onDeploy, isDeploying,
                 <option value="python:3.11-slim">Python 3.11 Slim</option>
                 <option value="dockerfile">Custom Dockerfile</option>
               </Select>
-            </FormField>
-
-            <FormField label="Compute">
-              <Select value={computeSpec} onChange={(e) => setComputeSpec(e.target.value)}>
-                <option value="0.25 vCPU / 512MB">0.25 vCPU / 512MB — $14.68/mo</option>
-                <option value="0.5 vCPU / 1GB">0.5 vCPU / 1GB — $29/mo</option>
-                <option value="1.0 vCPU / 2GB">1.0 vCPU / 2GB — $58/mo</option>
-              </Select>
-            </FormField>
-
-            <FormField label={`Replicas — ${replicas}`}>
-              <input
-                type="range" min="1" max="10" value={replicas}
-                onChange={(e) => setReplicas(Number(e.target.value))}
-                className="w-full accent-gold cursor-pointer"
-              />
             </FormField>
           </div>
         </Card>
@@ -98,13 +66,13 @@ export const ConfigPanel: React.FC<ConfigPanelProps> = ({ onDeploy, isDeploying,
       <Card>
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="font-headline-md text-base text-ivory font-semibold">Environment Variables</h3>
-            <p className="text-xs text-text-secondary font-mono">Injected at runtime via encrypted vault</p>
+            <h3 className="text-base text-ink font-semibold">Environment Variables</h3>
+            <p className="text-xs text-text-secondary font-mono">Passed to the build with your deployment</p>
           </div>
           <button
             type="button"
             onClick={() => setEnvVars([...envVars, { key: '', value: '' }])}
-            className="px-3 py-1.5 bg-surface-elevated border border-border-subtle text-gold hover:border-gold rounded text-[11px] font-mono transition-colors"
+            className="px-3 py-1.5 bg-surface-elevated border border-line text-gold hover:border-gold rounded-pill text-xs font-sans transition-colors"
           >
             + Add
           </button>
@@ -135,7 +103,7 @@ export const ConfigPanel: React.FC<ConfigPanelProps> = ({ onDeploy, isDeploying,
               <button
                 type="button"
                 onClick={() => setEnvVars(envVars.filter((_, i) => i !== idx))}
-                className="px-3 bg-obsidian border border-border-subtle text-error hover:border-error rounded transition-colors"
+                className="px-3 bg-canvas border border-line text-error hover:border-error rounded-control transition-colors"
               >
                 ×
               </button>
@@ -145,9 +113,9 @@ export const ConfigPanel: React.FC<ConfigPanelProps> = ({ onDeploy, isDeploying,
       </Card>
 
       {/* Deploy Action Bar */}
-      <div className="bg-surface-elevated border border-gold/30 rounded-xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-surface-elevated border border-line rounded-surface p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <h4 className="text-base text-ivory font-semibold">Ready to Deploy</h4>
+          <h4 className="text-base text-ink font-semibold">Ready to Deploy</h4>
           <p className="text-xs font-mono text-text-secondary mt-0.5">
             Pipeline will stream logs upon launch.
           </p>
@@ -167,9 +135,9 @@ export const ConfigPanel: React.FC<ConfigPanelProps> = ({ onDeploy, isDeploying,
             });
           }}
           disabled={isDeploying || !repoUrl}
-          className="w-full sm:w-auto px-8 py-3.5 bg-gold hover:bg-gold-hover text-obsidian font-mono text-sm font-bold uppercase tracking-wider rounded-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+          className="w-full sm:w-auto px-8 py-3 bg-ink hover:bg-ink/90 text-canvas font-sans text-sm font-medium rounded-pill transition-all disabled:opacity-50 flex items-center justify-center gap-2"
         >
-          🚀 Execute Deployment
+          Deploy
         </button>
       </div>
     </div>

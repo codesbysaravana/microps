@@ -101,19 +101,11 @@ export const PipelineView: React.FC<PipelineViewProps> = ({
       return 'pending';
     };
 
-    // If we have no logs yet and not deploying, default to idle/done or pending
+    // No logs yet and not deploying: nothing has run, so every step is pending.
     if (!isDeploying && buildLogs.length === 0) {
-      return [
-        { name: 'Pre-flight', status: 'done', duration: '2s' },
-        { name: 'Build', status: 'done', duration: '12s' },
-        { name: 'Containerize', status: 'done', duration: '16s' },
-        { name: 'Push', status: 'done', duration: '8s' },
-        { name: 'Provision', status: 'done', duration: '18s' },
-        { name: 'Deploy', status: 'done', duration: '14s' },
-        { name: 'Health', status: 'done', duration: '5s' },
-        { name: 'Traffic', status: 'done', duration: '3s' },
-        { name: 'Complete', status: 'done', duration: '1s' },
-      ];
+      return ['Pre-flight', 'Build', 'Containerize', 'Push', 'Provision', 'Deploy', 'Health', 'Traffic', 'Complete'].map(
+        (name): PipelineStep => ({ name, status: 'pending', duration: '-' })
+      );
     }
 
     const preflightStatus = getStatus(hasPreflightStart, hasPreflightDone, hasBuildStart);
@@ -127,37 +119,37 @@ export const PipelineView: React.FC<PipelineViewProps> = ({
     const completeStatus = hasComplete ? 'done' : hasError ? 'error' : 'pending';
 
     return [
-      { name: 'Pre-flight', status: preflightStatus, duration: preflightStatus === 'done' ? '2.4s' : preflightStatus === 'active' ? 'Running...' : '-' },
-      { name: 'Build', status: buildStatus, duration: buildStatus === 'done' ? '14.2s' : buildStatus === 'active' ? 'Compiling...' : '-' },
-      { name: 'Containerize', status: containerizeStatus, duration: containerizeStatus === 'done' ? '18.1s' : containerizeStatus === 'active' ? 'Packaging...' : '-' },
-      { name: 'Push', status: pushStatus, duration: pushStatus === 'done' ? '9.5s' : pushStatus === 'active' ? 'Pushing ECR...' : '-' },
-      { name: 'Provision', status: provisionStatus, duration: provisionStatus === 'done' ? '21.0s' : provisionStatus === 'active' ? 'Allocating ECS...' : '-' },
-      { name: 'Deploy', status: deployStatus, duration: deployStatus === 'done' ? '15.3s' : deployStatus === 'active' ? 'Updating Task...' : '-' },
-      { name: 'Health', status: healthStatus, duration: healthStatus === 'done' ? '5.8s' : healthStatus === 'active' ? 'Probing...' : '-' },
-      { name: 'Traffic', status: trafficStatus, duration: trafficStatus === 'done' ? '3.2s' : trafficStatus === 'active' ? 'Routing ALB...' : '-' },
-      { name: 'Complete', status: completeStatus, duration: completeStatus === 'done' ? 'Live 🚀' : '-' },
+      { name: 'Pre-flight', status: preflightStatus, duration: preflightStatus === 'done' ? 'Done' : preflightStatus === 'active' ? 'Running...' : '-' },
+      { name: 'Build', status: buildStatus, duration: buildStatus === 'done' ? 'Done' : buildStatus === 'active' ? 'Compiling...' : '-' },
+      { name: 'Containerize', status: containerizeStatus, duration: containerizeStatus === 'done' ? 'Done' : containerizeStatus === 'active' ? 'Packaging...' : '-' },
+      { name: 'Push', status: pushStatus, duration: pushStatus === 'done' ? 'Done' : pushStatus === 'active' ? 'Pushing ECR...' : '-' },
+      { name: 'Provision', status: provisionStatus, duration: provisionStatus === 'done' ? 'Done' : provisionStatus === 'active' ? 'Allocating ECS...' : '-' },
+      { name: 'Deploy', status: deployStatus, duration: deployStatus === 'done' ? 'Done' : deployStatus === 'active' ? 'Updating Task...' : '-' },
+      { name: 'Health', status: healthStatus, duration: healthStatus === 'done' ? 'Done' : healthStatus === 'active' ? 'Probing...' : '-' },
+      { name: 'Traffic', status: trafficStatus, duration: trafficStatus === 'done' ? 'Done' : trafficStatus === 'active' ? 'Routing ALB...' : '-' },
+      { name: 'Complete', status: completeStatus, duration: completeStatus === 'done' ? 'Live' : '-' },
     ];
   }, [buildLogs, isDeploying, diagnosticReport]);
 
   const getCardStyles = (status: PipelineStep['status']) => {
     switch (status) {
       case 'done':
-        return 'bg-surface border-success/40 text-ivory hover:border-success/70 shadow-sm';
+        return 'bg-surface border-line-strong text-ink';
       case 'active':
-        return 'bg-gradient-to-br from-gold/15 via-surface to-surface border-gold text-ivory shadow-[0_0_20px_rgba(201,152,45,0.2)] scale-[1.02] ring-1 ring-gold/40';
+        return 'bg-surface border-gold text-ink';
       case 'error':
-        return 'bg-error/15 border-error text-ivory shadow-[0_0_20px_rgba(239,68,68,0.25)]';
+        return 'bg-error/10 border-error text-ink';
       case 'pending':
       default:
-        return 'bg-obsidian/60 border-border-subtle/50 text-text-muted opacity-60';
+        return 'bg-canvas border-line text-text-muted opacity-60';
     }
   };
 
   return (
-    <div className="bg-surface border border-border-subtle rounded-xl p-6 transition-all duration-300">
+    <div className="bg-surface border border-line rounded-surface p-6 transition-all duration-300">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <h3 className="font-headline-md text-base text-ivory font-semibold">
+          <h3 className="text-base text-ink font-semibold">
             Execution Pipeline
           </h3>
           {isDeploying && !diagnosticReport && (
@@ -166,7 +158,7 @@ export const PipelineView: React.FC<PipelineViewProps> = ({
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-gold"></span>
               </span>
-              LIVE STREAMING
+              LIVE
             </span>
           )}
         </div>
@@ -175,11 +167,11 @@ export const PipelineView: React.FC<PipelineViewProps> = ({
         </span>
       </div>
 
-      <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5 font-mono text-[11px]">
+      <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5 font-sans text-[11px]">
         {steps.map((step, idx) => (
           <div
             key={idx}
-            className={`p-3 rounded-lg border flex flex-col justify-between min-h-[76px] transition-all duration-300 ease-out ${getCardStyles(
+            className={`p-3 rounded-control border flex flex-col justify-between min-h-[76px] transition-all duration-300 ease-out ${getCardStyles(
               step.status
             )}`}
           >

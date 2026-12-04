@@ -11,11 +11,11 @@ export const InfraTimeline: React.FC<InfraTimelineProps> = ({ buildLogs = [], is
     if (!buildLogs || buildLogs.length === 0) {
       if (!isDeploying) {
         return [
-          { time: 'Ready', evt: 'AWS ECS Cluster Standby — Waiting for trigger', status: 'pending' },
+          { time: '', evt: 'Waiting for a deployment', status: 'pending' },
         ];
       }
       return [
-        { time: 'Live', evt: 'Initializing Cloud Deployment Pipeline...', status: 'active' },
+        { time: '', evt: 'Initializing Cloud Deployment Pipeline...', status: 'active' },
       ];
     }
 
@@ -71,18 +71,18 @@ export const InfraTimeline: React.FC<InfraTimelineProps> = ({ buildLogs = [], is
   return (
     <Card className="transition-all duration-300">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="font-headline-md text-base text-ivory font-semibold">
-          Infrastructure Lifecycle Events
+        <h3 className="text-base text-ink font-semibold">
+          Deployment events
         </h3>
         {isDeploying && (
           <span className="text-[10px] font-mono text-gold flex items-center gap-1.5 font-bold">
             <span className="w-2 h-2 rounded-full bg-gold animate-ping" />
-            REAL-TIME EVENTS
+            LIVE
           </span>
         )}
       </div>
 
-      <div className="relative border-l border-border-subtle ml-2 pl-6 space-y-3.5 font-mono text-xs">
+      <div className="relative border-l border-line ml-2 pl-6 space-y-3.5 font-mono text-xs">
         {timelineEvents.map((item, idx) => (
           <div
             key={idx}
@@ -90,13 +90,13 @@ export const InfraTimeline: React.FC<InfraTimelineProps> = ({ buildLogs = [], is
           >
             {/* Timeline node */}
             <span
-              className={`absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full ring-4 ring-obsidian transition-all ${
+              className={`absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full ring-4 ring-surface transition-all ${
                 item.status === 'active'
                   ? 'bg-gold ring-gold/20 scale-125'
                   : item.status === 'error'
                   ? 'bg-error ring-error/20'
                   : item.status === 'done'
-                  ? 'bg-success'
+                  ? 'bg-gold/60'
                   : 'bg-border-subtle'
               }`}
             />
@@ -115,9 +115,6 @@ export const InfraTimeline: React.FC<InfraTimelineProps> = ({ buildLogs = [], is
               </p>
             </div>
 
-            <span className="text-text-muted text-[10px] shrink-0 font-medium">
-              {item.time}
-            </span>
           </div>
         ))}
       </div>
