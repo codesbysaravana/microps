@@ -42,10 +42,20 @@ jobs:
           tar czf fe.tgz -C frontend-dist .
           scp -i ~/.ssh/key fe.tgz ubuntu@${{ secrets.EC2_HOST }}:/tmp/
       - name: Build, health-check, roll back on failure
+        env:
+          GRAFANA_PW: ${{ secrets.GRAFANA_ADMIN_PASSWORD }}
         run: |
-          ssh -i ~/.ssh/key ubuntu@${{ secrets.EC2_HOST }} '
-            set -e
-            rm -rf /opt/microps/src && mkdir -p /opt/microps/src && tar xzf /tmp/src.tgz -C /opt/microps/src
-            cp /opt/microps/src/infra/aws/{docker-compose.yml,deploy.sh} /opt/microps/
-            tar xzf /tmp/fe.tgz -C /var/www/microps-frontend
-            cd /opt/microps && sudo ./deploy.sh'
+          cat > remote.sh <<'REMOTE'
+          set -e
+          rm -rf /opt/microps/src && mkdir -p /opt/microps/src && tar xzf /tmp/src.tgz -C /opt/microps/src
+          cp /opt/microps/src/infra/aws/{docker-compose.yml,deploy.sh} /opt/microps/
+          tar xzf /tmp/fe.tgz -C /var/www/microps-frontend
+          if [ -n "$GRAFANA_PW" ] && ! sudo grep -q "^GRAFANA_ADMIN_PASSWORD=" /opt/microps/.env; then
+            printf '\nGRAFANA_ADMIN_PASSWORD=%s\n' "$GRAFANA_PW" | sudo tee -a /opt/microps/.env >/dev/null
+          fi
+          cd /opt/microps && sudo ./deploy.sh
+          REMOTE
+          sed -i 's/^          //' remote.sh
+          { echo "GRAFANA_PW='$GRAFANA_PW'"; cat remote.sh; } > remote-run.sh
+          scp -i ~/.ssh/key remote-run.sh ubuntu@${{ secrets.EC2_HOST }}:/tmp/remote-run.sh
+          ssh -i ~/.ssh/key ubuntu@${{ secrets.EC2_HOST }} 'bash /tmp/remote-run.sh; rc=$?; rm -f /tmp/remote-run.sh; exit $rc'
