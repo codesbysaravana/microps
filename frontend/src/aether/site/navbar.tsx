@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { ARTWORK, type ArtworkSlot } from "@/assets/cinematic";
 import { cn } from "@/lib/utils";
+import { LogoMark } from '../../components/ui/LogoMark';
 
 /** Where a picture's subject is: its centre as fractions of the picture, and the picture's width in the preview, in percent. */
 type Focus = { x: number; y: number; size: number };
@@ -132,7 +133,7 @@ export function Navbar() {
           )}
         >
           <Link href="/" onClick={done} className="flex items-center gap-2.5 text-[15.5px] font-semibold tracking-[-0.01em]">
-            <span aria-hidden className="size-[18px] rounded-[5px] bg-brand" />
+            <LogoMark size={20} className="shrink-0" />
             MicrOps
           </Link>
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import heroArt from '../../aether/assets/cinematic/sign-in.webp';
+import { LogoMark } from '../ui/LogoMark';
 
 interface Props {
   title: string;
@@ -32,7 +33,7 @@ export const AuthSplitLayout: React.FC<Props> = ({ title, subtitle, blurb, child
     <main className="flex flex-col px-6 sm:px-12 py-8 relative">
       <div className="flex items-center justify-between select-none">
         <Link to="/" className="flex items-center gap-3 group text-ivory">
-          <div className="size-5 rounded-[5px] bg-gold"></div>
+          <LogoMark size={22} className="shrink-0" />
           <span className="text-lg font-semibold tracking-tight text-ink">MicrOps</span>
         </Link>
         <Link to="/" className="font-sans text-sm text-neutral-400 hover:text-neutral-200 transition-colors">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoMark } from '../../components/ui/LogoMark';
 
 const FOOTER_COLUMNS = [
   {
@@ -43,7 +44,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-4 lg:grid-cols-[1.7fr_repeat(4,1fr)]">
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span aria-hidden className="size-[22px] rounded-[6px] bg-brand" />
+              <LogoMark size={24} className="shrink-0" />
               <span className="text-[18px] font-semibold tracking-[-0.01em] text-ink">MicrOps</span>
             </Link>
             <p className="mt-4 max-w-[28ch] text-[15px] leading-relaxed text-ink-muted">Paste a Git repo. MicrOps builds it and runs it on AWS.</p>
