@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://microps.in">microps.in</a> &nbsp;|&nbsp;
+  <a href="https://saravanapriyanc.vercel.app/go/microps">Live demo</a> &nbsp;|&nbsp;
   <a href="#what-it-does">What it does</a> &nbsp;|&nbsp;
   <a href="#architecture">Architecture</a> &nbsp;|&nbsp;
   <a href="#local-development">Run it locally</a> &nbsp;|&nbsp;
@@ -34,8 +34,7 @@ This README describes what the code does today, including what does not work yet
 
 ## Status
 
-- **Live again on AWS (ap-south-1, Mumbai).** `microps.in` runs on one EC2 instance in its own VPC with an Elastic IP (nginx, the Express API, PostgreSQL and Redis in Docker Compose), behind Cloudflare for DNS and HTTPS. Tenant apps build on ephemeral GitHub Actions runners (AWS access through OIDC, no stored keys), are pushed to ECR and run on ECS Fargate behind an ALB at `tenant-{userId}-{project}.microps.in`. Idle tenants scale to zero after 15 minutes, so the first request after idle is slow. Stripe, email and GitHub/Google login are not configured on this instance.
-- **I am rebuilding MicrOps in Java** (Netty + Spring Boot, microservices) as a separate project: [codesbysaravana/microps_microservices](https://github.com/codesbysaravana/microps_microservices). This TypeScript repo is the original, working version.
+- **Deployed on AWS (ap-south-1, Mumbai), stopped when not in use to control cost.** `microps.in` runs on one EC2 instance in its own VPC with an Elastic IP (nginx, the Express API, PostgreSQL and Redis in Docker Compose), behind Cloudflare for DNS and HTTPS. When the instance is stopped, `microps.in` does not respond; the landing page and product tour stay up at [microps-development.vercel.app](https://microps-development.vercel.app/), but sign-in and deploys need the main host. Tenant apps build on ephemeral GitHub Actions runners (AWS access through OIDC, no stored keys), are pushed to ECR and run on ECS Fargate behind an ALB at `tenant-{userId}-{project}.microps.in`. Idle tenants scale to zero after 15 minutes, so the first request after idle is slow. Stripe, email and GitHub/Google login are not configured on this instance. Last checked: 5 December 2026.
 - **Known issues are listed at the bottom of this README.** This README describes what the code actually does, not what I want it to do.
 
 ## The app
@@ -262,8 +261,8 @@ An earlier version of this README claimed "38 automated tests, zero failures, pa
 
 ## License
 
-This repository has no LICENSE file yet. Until one is added, all rights are reserved by the author.
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Saravana Priyan C.
 
 ---
 
-*Built solo as a working proof that deployment tooling can be a product, not a pile of YAML. Now being rebuilt properly in Java: [microps_microservices](https://github.com/codesbysaravana/microps_microservices).*
+*Built solo as a working proof that deployment tooling can be a product, not a pile of YAML.*
