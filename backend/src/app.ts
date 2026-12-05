@@ -5,11 +5,16 @@ import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import v1Routes from './routes/v1';
 import webhookRoutes from './routes/v1/webhook.routes';
+import { httpMetrics, metricsHandler } from './utils/metrics';
 
 const app: Express = express();
 
 // Trust Cloudflare and AWS ALB proxy headers (X-Forwarded-Proto, CF-Connecting-IP)
 app.set('trust proxy', 1);
+
+// Prometheus metrics (internal only, scraped over the docker network)
+app.get('/metrics', metricsHandler);
+app.use(httpMetrics);
 
 // Security and utility middlewares
 app.use(helmet());
