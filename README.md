@@ -2,6 +2,10 @@
   <img src="docs/assets/hero.jpg" alt="MicrOps landing page: paste a repo, get a running service" width="100%">
 </p>
 
+<p align="center">
+  <img src="docs/assets/logo/option-3-deploy.svg" alt="MicrOps logo" width="64" height="64">
+</p>
+
 <h1 align="center">MicrOps</h1>
 
 <p align="center">
