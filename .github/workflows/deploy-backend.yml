@@ -3,7 +3,7 @@ name: Deploy to AWS EC2 (ap-south-1)
 on:
   push:
     branches: [ main ]
-    paths: [ 'backend/**', 'frontend/**', 'infra/aws/**', '.github/workflows/deploy-backend.yml' ]
+    paths: [ 'backend/**', 'frontend/**', 'infra/aws/**', 'infra/monitoring/**', '.github/workflows/deploy-backend.yml' ]
   workflow_dispatch:
 
 jobs:
