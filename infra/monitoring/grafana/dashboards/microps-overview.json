@@ -959,7 +959,7 @@
      }
     },
     {
-     "expr": "process_resident_memory_bytes",
+     "expr": "process_resident_memory_bytes{job=\"microps-backend\"}",
      "legendFormat": "RSS",
      "refId": "B",
      "datasource": {
