@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/hero.png" alt="MicrOps landing page: paste a repo, get a running service" width="100%">
+  <img src="docs/assets/hero.jpg" alt="MicrOps landing page: paste a repo, get a running service" width="100%">
 </p>
 
 <h1 align="center">MicrOps</h1>
@@ -36,14 +36,10 @@ This README describes what the code does today, including what does not work yet
 
 ## The app
 
-<p align="center">
-  <img src="docs/assets/dashboard-overview.png" alt="MicrOps dashboard overview" width="100%">
-</p>
-
 <table>
   <tr>
-    <td width="50%"><img src="docs/assets/dashboard-projects.png" alt="Projects view"></td>
-    <td width="50%"><img src="docs/assets/dashboard-billing.png" alt="Billing view"></td>
+    <td width="50%"><img src="docs/assets/dashboard-overview.png" alt="Overview: usage and recent projects"></td>
+    <td width="50%"><img src="docs/assets/dashboard-projects.png" alt="Projects"></td>
   </tr>
 </table>
 
