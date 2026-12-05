@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { buildInitializer } from '../services/build/builder.service';
 import { buildBus } from '../utils/eventBus';
+import { sseConnections } from '../utils/metrics';
 import { ecryptAESnGCM } from '../utils/encryptEnv';
 import { applyProjectFixDB } from '../repository/project.repository';
 
@@ -78,10 +79,12 @@ export const handleBuildStream = async (req: Request, res: Response): Promise<vo
     };
 
     buildBus.on('build-progress', listener);
+    sseConnections.inc();
 
     req.on('close', () => {
       clearInterval(heartbeatInterval);
       buildBus.off('build-progress', listener);
+      sseConnections.dec();
     });
   } catch (err: any) {
     console.error('SSE Error:', err);

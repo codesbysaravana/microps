@@ -1,3 +1,4 @@
+import { instrumentBuilds } from '../../utils/metrics';
 import { Queue, Worker } from 'bullmq';
 import { runBuildPipeline } from './github-actions.provider';
 import { projectsDB, applyProjectFixDB } from '../../repository/project.repository';
@@ -417,3 +418,5 @@ export const buildWorker = new Worker('tenant-builds', async (job) => {
     throw error;
   }
 }, { connection: redisClient, concurrency: 5 });
+
+instrumentBuilds(buildQueue, buildWorker);
