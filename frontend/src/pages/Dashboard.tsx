@@ -11,6 +11,7 @@ import { DeploymentControlCenter } from '../components/dashboard/DeploymentContr
 import { SettingsSection } from '../components/settings/SettingsSection';
 import { Toast } from '../components/ui/primitives';
 import { useNavigate } from 'react-router-dom';
+import { LogoMark } from '../components/ui/LogoMark';
 
 type TabType = 'overview' | 'projects' | 'deploy' | 'billing' | 'settings';
 
@@ -195,7 +196,7 @@ export const Dashboard: React.FC = () => {
               className="cursor-pointer flex items-center gap-3"
               title="MicrOps"
             >
-              <div className="size-5 rounded-[5px] bg-gold" />
+              <LogoMark size={22} className="shrink-0" />
               {!collapsed && <div className="text-lg font-semibold text-ink tracking-tight leading-none">MicrOps</div>}
             </div>
           </div>

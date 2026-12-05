@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="MicrOps">
+  <rect width="512" height="512" rx="112" fill="#d4af37"/>
+  <path d="M160 352L352 160M200 160h152v152" fill="none" stroke="#000" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
