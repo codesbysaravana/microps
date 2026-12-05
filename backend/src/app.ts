@@ -35,7 +35,7 @@ const apiLimiter = rateLimit({
   standardHeaders: true, // Return rate limit info in `RateLimit-*` headers
   legacyHeaders: false, // Disable `X-RateLimit-*` headers
   // Skip rate limiting for health check endpoint
-  skip: (req) => req.path === '/api/v1/health',
+  skip: (req) => req.path === '/health' || req.originalUrl.split('?')[0] === '/api/v1/health',
 });
 
 // Stricter rate limit for auth endpoints: 10 requests per 15 minutes per IP
